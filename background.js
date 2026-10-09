@@ -1,5 +1,7 @@
 const snapshotsKey = 'tabGroupSnapshots';
 const savedGroupsKey = 'savedTabGroups';
+const collectionsKey = 'savedTabCollections';
+const collectionOriginsKey = 'activeCollectionGroups';
 let eventQueue = Promise.resolve();
 let removalRefreshTimer;
 
@@ -36,13 +38,28 @@ async function snapshotActiveGroups() {
 }
 
 async function archiveRemovedGroup(groupId) {
-  const stored = await chrome.storage.local.get([snapshotsKey, savedGroupsKey, 'savedTabCollections']);
+  const stored = await chrome.storage.local.get([snapshotsKey, savedGroupsKey, collectionsKey, collectionOriginsKey]);
   const snapshots = stored[snapshotsKey] ?? {};
   const snapshot = snapshots[groupId];
-  const collectionGroups = (stored.savedTabCollections ?? []).flatMap((collection) => collection.groups);
+  const collections = stored[collectionsKey] ?? [];
+  const origins = stored[collectionOriginsKey] ?? {};
+  const origin = origins[groupId];
+  const collectionGroups = collections.flatMap((collection) => collection.groups);
   const isSavedInCollection = collectionGroups.some((group) => group.sourceGroupId === groupId);
 
-  if (snapshot?.tabs.length && !isSavedInCollection) {
+  if (origin && snapshot?.tabs.length) {
+    const collection = collections.find((item) => item.id === origin.collectionId);
+    const savedGroup = collection?.groups.find((group) => group.id === origin.groupId);
+    if (savedGroup) {
+      Object.assign(savedGroup, {
+        title: snapshot.title,
+        color: snapshot.color,
+        collapsed: snapshot.collapsed,
+        tabs: snapshot.tabs
+      });
+      await chrome.storage.local.set({ [collectionsKey]: collections });
+    }
+  } else if (!origin && snapshot?.tabs.length && !isSavedInCollection) {
     const savedGroups = stored[savedGroupsKey] ?? [];
     savedGroups.unshift({
       id: `${Date.now()}-${groupId}`,
@@ -55,8 +72,12 @@ async function archiveRemovedGroup(groupId) {
     await chrome.storage.local.set({ [savedGroupsKey]: savedGroups });
   }
 
+  delete origins[groupId];
   delete snapshots[groupId];
-  await chrome.storage.local.set({ [snapshotsKey]: snapshots });
+  await chrome.storage.local.set({
+    [snapshotsKey]: snapshots,
+    [collectionOriginsKey]: origins
+  });
 }
 
 chrome.runtime.onInstalled.addListener(() => {
