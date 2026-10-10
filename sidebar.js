@@ -9,10 +9,14 @@ const collectionNameInput = document.querySelector('#collection-name');
 const collectionOptionsElement = document.querySelector('#collection-options');
 const collectionErrorElement = document.querySelector('#collection-error');
 const collectionSubmitButton = collectionForm.querySelector('[type="submit"]');
-const snapshotsKey = 'savedTabGroups';
-const collectionsKey = 'savedTabCollections';
-const collectionOriginsKey = 'activeCollectionGroups';
+const cancelCollectionButton = document.querySelector('#cancel-collection');
+const statusElement = document.querySelector('#archive-status');
 let editingCollectionId = null;
+let dialogWindowId = null;
+let mutationPending = false;
+let choicesLoading = false;
+let loadSequence = 0;
+let dialogSequence = 0;
 
 const fallbackColors = {
   grey: '#64748b',
@@ -26,10 +30,72 @@ const fallbackColors = {
   orange: '#f97316'
 };
 
+async function sendCommand(action, payload = {}) {
+  const response = await chrome.runtime.sendMessage({ type: 'tab-archive', action, ...payload });
+  if (!response?.ok) throw new Error(response?.error || 'The archive could not complete this action. Reload the extension and try again.');
+  return response.result;
+}
+
+function errorMessage(error) {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function showStatus(message = '', isError = false) {
+  statusElement.textContent = message;
+  statusElement.hidden = !message;
+  statusElement.classList.toggle('error', isError);
+}
+
+function updateControls() {
+  for (const button of document.querySelectorAll('button')) button.disabled = mutationPending;
+  for (const input of collectionForm.querySelectorAll('input')) input.disabled = mutationPending;
+  collectionSubmitButton.disabled = mutationPending || choicesLoading || (collectionDialog.open && dialogWindowId === null);
+  collectionForm.setAttribute('aria-busy', String(mutationPending || choicesLoading));
+}
+
+async function getWindowId() {
+  const window = await chrome.windows.getCurrent();
+  if (!Number.isInteger(window?.id)) throw new Error('The browser window is no longer available.');
+  return window.id;
+}
+
 async function loadSavedGroups() {
-  const stored = await chrome.storage.local.get([snapshotsKey, collectionsKey]);
-  renderSavedGroups(stored[snapshotsKey] ?? []);
-  renderCollections(stored[collectionsKey] ?? []);
+  const sequence = ++loadSequence;
+  try {
+    const state = await sendCommand('getState');
+    if (sequence !== loadSequence) return;
+    renderSavedGroups(state.savedGroups);
+    renderCollections(state.collections);
+    updateControls();
+  } catch (error) {
+    if (sequence === loadSequence) throw error;
+  }
+}
+
+async function refreshSavedGroups() {
+  try {
+    await loadSavedGroups();
+  } catch (error) {
+    showStatus(`Unable to load saved groups: ${errorMessage(error)}`, true);
+  }
+}
+
+async function runAction(operation, successMessage) {
+  if (mutationPending) return;
+  mutationPending = true;
+  showStatus();
+  updateControls();
+  try {
+    const result = await operation();
+    showStatus(result?.warning || successMessage);
+    await loadSavedGroups();
+  } catch (error) {
+    showStatus(errorMessage(error), true);
+    await refreshSavedGroups();
+  } finally {
+    mutationPending = false;
+    updateControls();
+  }
 }
 
 function renderSavedGroups(savedGroups) {
@@ -53,13 +119,16 @@ function renderSavedGroups(savedGroups) {
 
     const name = document.createElement('span');
     name.className = 'saved-group-name';
-    name.textContent = savedGroup.title;
+    name.textContent = savedGroup.title || 'Unnamed group';
 
     const restoreButton = document.createElement('button');
     restoreButton.className = 'restore-button';
     restoreButton.type = 'button';
     restoreButton.textContent = 'Restore';
-    restoreButton.addEventListener('click', () => restoreGroup(savedGroup));
+    restoreButton.addEventListener('click', () => runAction(
+      async () => sendCommand('restoreGroup', { groupId: savedGroup.id, windowId: await getWindowId() }),
+      'Group restored.'
+    ));
 
     const deleteButton = createDeleteButton(`Delete ${savedGroup.title}`, () => deleteSavedGroup(savedGroup.id));
 
@@ -114,7 +183,10 @@ function renderCollections(collections) {
     restoreButton.className = 'restore-button';
     restoreButton.type = 'button';
     restoreButton.textContent = 'Restore all';
-    restoreButton.addEventListener('click', () => restoreCollection(collection.id));
+    restoreButton.addEventListener('click', () => runAction(
+      async () => sendCommand('restoreCollection', { collectionId: collection.id, windowId: await getWindowId() }),
+      'Collection restored.'
+    ));
 
     const editButton = document.createElement('button');
     editButton.className = 'secondary-button';
@@ -138,7 +210,7 @@ function renderCollections(collections) {
 
       const summary = document.createElement('summary');
       summary.className = 'collection-group-summary';
-      summary.textContent = `${group.title} · ${group.tabs.length} tab${group.tabs.length === 1 ? '' : 's'}`;
+      summary.textContent = `${group.title || 'Unnamed group'} · ${group.tabs.length} tab${group.tabs.length === 1 ? '' : 's'}`;
 
       const tabsList = document.createElement('ul');
       tabsList.className = 'saved-tabs';
@@ -152,7 +224,12 @@ function renderCollections(collections) {
       openButton.className = 'restore-button';
       openButton.type = 'button';
       openButton.textContent = 'Open';
-      openButton.addEventListener('click', () => openCollectionGroup(collection, group, openButton));
+      openButton.addEventListener('click', () => runAction(
+        async () => sendCommand('openCollectionGroup', {
+          collectionId: collection.id, groupId: group.id, windowId: await getWindowId()
+        }),
+        'Group opened.'
+      ));
 
       const deleteGroupButton = createDeleteButton(
         `Delete ${group.title} from ${collection.title}`,
@@ -181,67 +258,16 @@ function createDeleteButton(label, onClick) {
   return button;
 }
 
-async function deleteSavedGroup(groupId) {
-  const stored = await chrome.storage.local.get(snapshotsKey);
-  const savedGroups = (stored[snapshotsKey] ?? []).filter((group) => group.id !== groupId);
-  await chrome.storage.local.set({ [snapshotsKey]: savedGroups });
+function deleteSavedGroup(groupId) {
+  return runAction(() => sendCommand('deleteSavedGroup', { groupId }), 'Saved group deleted.');
 }
 
-async function deleteCollection(collectionId) {
-  const stored = await chrome.storage.local.get(collectionsKey);
-  const collections = (stored[collectionsKey] ?? []).filter((collection) => collection.id !== collectionId);
-  await chrome.storage.local.set({ [collectionsKey]: collections });
+function deleteCollection(collectionId) {
+  return runAction(() => sendCommand('deleteCollection', { collectionId }), 'Collection deleted.');
 }
 
-async function deleteCollectionGroup(collectionId, groupId) {
-  const stored = await chrome.storage.local.get(collectionsKey);
-  const collections = stored[collectionsKey] ?? [];
-  const collection = collections.find((item) => item.id === collectionId);
-  if (!collection) return;
-
-  collection.groups = collection.groups.filter((group) => group.id !== groupId);
-  const updatedCollections = collection.groups.length
-    ? collections
-    : collections.filter((item) => item.id !== collectionId);
-  await chrome.storage.local.set({ [collectionsKey]: updatedCollections });
-}
-
-async function getCollectionChoices(collection = null) {
-  const [tabs, stored] = await Promise.all([
-    chrome.tabs.query({ currentWindow: true }),
-    chrome.storage.local.get(snapshotsKey)
-  ]);
-  const windowId = tabs[0]?.windowId;
-  const groups = windowId === undefined ? [] : await chrome.tabGroups.query({ windowId });
-  const openGroups = groups.map((group) => {
-    const groupTabs = tabs
-      .filter((tab) => tab.groupId === group.id && tab.url)
-      .sort((first, second) => first.index - second.index);
-    return {
-      key: `open-${group.id}`,
-      groupId: group.id,
-      title: group.title || 'Unnamed group',
-      color: group.color,
-      collapsed: group.collapsed,
-      tabIds: groupTabs.map((tab) => tab.id),
-      tabs: groupTabs.map((tab) => ({ title: tab.title || tab.url, url: tab.url }))
-    };
-  }).filter((group) => group.tabs.length > 0);
-  const savedGroups = (stored[snapshotsKey] ?? []).map((group) => ({
-    key: `saved-${group.id}`,
-    savedGroupId: group.id,
-    title: group.title,
-    color: group.color,
-    collapsed: group.collapsed,
-    tabs: group.tabs
-  }));
-  const collectionGroups = (collection?.groups ?? []).map((group) => ({
-    ...group,
-    key: `collection-${group.id}`,
-    collectionGroupId: group.id
-  }));
-
-  return { openGroups, savedGroups, collectionGroups };
+function deleteCollectionGroup(collectionId, groupId) {
+  return runAction(() => sendCommand('deleteCollectionGroup', { collectionId, groupId }), 'Group removed from collection.');
 }
 
 function renderCollectionChoices(choices) {
@@ -278,7 +304,7 @@ function renderCollectionChoices(choices) {
       checkbox.checked = checked;
 
       const title = document.createElement('span');
-      title.textContent = `${group.title} (${group.tabs.length})`;
+      title.textContent = `${group.title || 'Unnamed group'} (${group.tabs.length})`;
 
       label.append(checkbox, title);
       fieldset.append(label);
@@ -288,60 +314,12 @@ function renderCollectionChoices(choices) {
   }
 }
 
-async function saveCollection(name, selectedKeys, collectionId = null) {
-  const stored = await chrome.storage.local.get([collectionsKey, snapshotsKey]);
-  const collections = stored[collectionsKey] ?? [];
-  const collection = collectionId === null
-    ? null
-    : collections.find((item) => item.id === collectionId);
-  if (collectionId !== null && !collection) throw new Error('This collection no longer exists.');
-
-  const choices = await getCollectionChoices(collection);
-  const availableGroups = [...choices.collectionGroups, ...choices.openGroups, ...choices.savedGroups];
-  const selectedGroups = selectedKeys.map((key) => availableGroups.find((group) => group.key === key));
-  if (selectedGroups.some((group) => !group)) throw new Error('A selected group is no longer available.');
-  if (selectedGroups.length === 0) throw new Error('Select at least one group.');
-
-  const collectionGroups = selectedGroups.map((group, index) => group.collectionGroupId
-    ? collection.groups.find((item) => item.id === group.collectionGroupId)
-    : {
-      id: `collection-group-${Date.now()}-${index}`,
-      title: group.title,
-      color: group.color,
-      collapsed: group.collapsed,
-      ...(group.groupId === undefined ? {} : { sourceGroupId: group.groupId }),
-      tabs: group.tabs
-    });
-  const updatedCollection = {
-    ...(collection ?? {}),
-    id: collection?.id ?? `collection-${Date.now()}`,
-    title: name,
-    groups: collectionGroups,
-    ...(collection ? {} : { savedAt: Date.now() })
-  };
-  if (collection) {
-    collections[collections.indexOf(collection)] = updatedCollection;
-  } else {
-    collections.unshift(updatedCollection);
-  }
-  const selectedSavedGroupIds = new Set(
-    selectedGroups
-      .filter((group) => group.savedGroupId !== undefined)
-      .map((group) => group.savedGroupId)
-  );
-  const savedGroups = (stored[snapshotsKey] ?? [])
-    .filter((group) => !selectedSavedGroupIds.has(group.id));
-  await chrome.storage.local.set({
-    [collectionsKey]: collections,
-    [snapshotsKey]: savedGroups
-  });
-
-  const tabIdsToClose = selectedGroups.flatMap((group) => group.tabIds ?? []);
-  if (tabIdsToClose.length > 0) await chrome.tabs.remove(tabIdsToClose);
-}
-
-function showCollectionDialog(collection = null) {
+async function showCollectionDialog(collection = null) {
+  if (mutationPending || collectionDialog.open) return;
+  const sequence = ++dialogSequence;
   editingCollectionId = collection?.id ?? null;
+  dialogWindowId = null;
+  choicesLoading = true;
   collectionDialogTitle.textContent = collection ? 'Edit collection' : 'New collection';
   collectionSubmitButton.textContent = collection ? 'Save changes' : 'Save';
   collectionNameInput.value = collection?.title ?? '';
@@ -349,99 +327,77 @@ function showCollectionDialog(collection = null) {
   collectionOptionsElement.textContent = 'Loading groups...';
   collectionDialog.showModal();
   collectionNameInput.focus();
-  getCollectionChoices(collection).then(renderCollectionChoices).catch((error) => {
-    collectionErrorElement.textContent = error.message;
-    collectionOptionsElement.replaceChildren();
-  });
-}
-
-async function restoreGroup(savedGroup) {
-  await openSavedGroup(savedGroup);
-  const stored = await chrome.storage.local.get(snapshotsKey);
-  const savedGroups = (stored[snapshotsKey] ?? []).filter((group) => group.id !== savedGroup.id);
-  await chrome.storage.local.set({ [snapshotsKey]: savedGroups });
-  await loadSavedGroups();
-}
-
-async function openSavedGroup(savedGroup) {
-  const restoredTabs = [];
-  for (const tab of savedGroup.tabs) {
-    const createdTab = await chrome.tabs.create({ url: tab.url, active: false });
-    restoredTabs.push(createdTab.id);
-  }
-
-  if (restoredTabs.length === 0) return null;
-
-  const groupId = await chrome.tabs.group({ tabIds: restoredTabs });
-  await chrome.tabGroups.update(groupId, {
-    title: savedGroup.title,
-    color: savedGroup.color,
-    collapsed: savedGroup.collapsed
-  });
-  return groupId;
-}
-
-async function openCollectionGroup(collection, group, button) {
-  button.disabled = true;
+  updateControls();
   try {
-    const groupId = await openSavedGroup(group);
-    if (groupId === null) return;
-    const stored = await chrome.storage.local.get(collectionOriginsKey);
-    const origins = stored[collectionOriginsKey] ?? {};
-    origins[groupId] = { collectionId: collection.id, groupId: group.id };
-    await chrome.storage.local.set({ [collectionOriginsKey]: origins });
+    const windowId = await getWindowId();
+    if (sequence !== dialogSequence || !collectionDialog.open) return;
+    const choices = await sendCommand('getChoices', { windowId, collectionId: editingCollectionId });
+    if (sequence !== dialogSequence || !collectionDialog.open) return;
+    dialogWindowId = windowId;
+    renderCollectionChoices(choices);
   } catch (error) {
-    collectionErrorElement.textContent = error.message;
+    if (sequence !== dialogSequence || !collectionDialog.open) return;
+    collectionErrorElement.textContent = errorMessage(error);
+    collectionOptionsElement.replaceChildren();
   } finally {
-    button.disabled = false;
+    if (sequence === dialogSequence) {
+      choicesLoading = false;
+      updateControls();
+    }
   }
 }
 
-async function restoreCollection(collectionId) {
-  const stored = await chrome.storage.local.get(collectionsKey);
-  const collection = (stored[collectionsKey] ?? []).find((item) => item.id === collectionId);
-  if (!collection) return;
-
-  for (const group of collection.groups) {
-    await openSavedGroup(group);
-
-    const latest = await chrome.storage.local.get(collectionsKey);
-    const collections = latest[collectionsKey] ?? [];
-    const current = collections.find((item) => item.id === collectionId);
-    if (!current) continue;
-
-    current.groups = current.groups.filter((item) => item.id !== group.id);
-    const updatedCollections = current.groups.length
-      ? collections
-      : collections.filter((item) => item.id !== collectionId);
-    await chrome.storage.local.set({ [collectionsKey]: updatedCollections });
-  }
-
-  await loadSavedGroups();
-}
-
-refreshButton.addEventListener('click', loadSavedGroups);
+refreshButton.addEventListener('click', refreshSavedGroups);
 saveWindowButton.addEventListener('click', () => showCollectionDialog());
 
-document.querySelector('#cancel-collection').addEventListener('click', () => collectionDialog.close());
+cancelCollectionButton.addEventListener('click', () => {
+  if (!mutationPending) collectionDialog.close();
+});
+collectionDialog.addEventListener('cancel', (event) => {
+  if (mutationPending) event.preventDefault();
+});
+collectionDialog.addEventListener('close', () => {
+  if (collectionDialog.open) return;
+  ++dialogSequence;
+  editingCollectionId = null;
+  dialogWindowId = null;
+  choicesLoading = false;
+  updateControls();
+});
 
 collectionForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (mutationPending || choicesLoading || dialogWindowId === null) return;
   const name = collectionNameInput.value.trim();
-  if (!name) return;
+  if (!name) {
+    collectionErrorElement.textContent = 'Enter a collection name.';
+    collectionNameInput.focus();
+    return;
+  }
   const selectedKeys = Array.from(collectionForm.querySelectorAll('input[name="collection-group"]:checked'))
     .map((checkbox) => checkbox.value);
+  if (!selectedKeys.length) {
+    collectionErrorElement.textContent = 'Select at least one group.';
+    return;
+  }
 
-  const submitButton = collectionForm.querySelector('[type="submit"]');
-  submitButton.disabled = true;
+  mutationPending = true;
+  showStatus();
+  collectionErrorElement.textContent = '';
+  updateControls();
   try {
-    await saveCollection(name, selectedKeys, editingCollectionId);
+    const result = await sendCommand('saveCollection', {
+      windowId: dialogWindowId, name, selectedKeys, collectionId: editingCollectionId
+    });
     collectionDialog.close();
-    await loadSavedGroups();
+    showStatus(result?.warning || 'Collection saved.');
+    await refreshSavedGroups();
   } catch (error) {
-    collectionErrorElement.textContent = error.message;
+    collectionErrorElement.textContent = errorMessage(error);
+    await refreshSavedGroups();
   } finally {
-    submitButton.disabled = false;
+    mutationPending = false;
+    updateControls();
   }
 });
 
@@ -450,9 +406,7 @@ collectionForm.addEventListener('change', () => {
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === 'local' && (changes[snapshotsKey] || changes[collectionsKey])) loadSavedGroups();
+  if (areaName === 'local' && (changes.savedTabGroups || changes.savedTabCollections)) refreshSavedGroups();
 });
 
-loadSavedGroups().catch((error) => {
-  savedGroupsElement.textContent = `Unable to load saved groups: ${error.message}`;
-});
+refreshSavedGroups();

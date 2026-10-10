@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Comet Tab Archive",
   "version": "2.3.0",
-  "description": "Shows my open tab groups in a sidebar.",
+  "description": "Save, organize, and restore tab groups from the browser side panel.",
   "icons": {
     "16": "icon16.png",
     "32": "icon32.png",

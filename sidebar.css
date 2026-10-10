@@ -79,7 +79,7 @@ h1 {
   background: #f0aa7c;
 }
 
-.command-button:disabled {
+button:disabled {
   cursor: wait;
   opacity: 0.65;
 }
@@ -355,4 +355,19 @@ dialog::backdrop {
   color: #aab1a8;
   font: 13px/1.5 ui-sans-serif, system-ui, sans-serif;
   text-align: center;
+}
+
+.archive-status {
+  margin: 12px 18px;
+  padding: 10px;
+  border: 1px solid #566159;
+  border-radius: 4px;
+  color: #d2d5cc;
+  font: 12px/1.5 ui-sans-serif, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.archive-status.error {
+  border-color: #a65d55;
+  color: #f0aaa1;
 }
