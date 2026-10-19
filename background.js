@@ -4,9 +4,11 @@ const collectionsKey = 'savedTabCollections';
 const collectionOriginsKey = 'activeCollectionGroups';
 const storageKeys = [snapshotsKey, savedGroupsKey, collectionsKey, collectionOriginsKey];
 const colors = new Set(['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange']);
+const restorableProtocols = new Set(['http:', 'https:', 'file:', 'chrome:', 'chrome-extension:', 'edge:', 'brave:', 'opera:', 'vivaldi:', 'comet:', 'data:']);
 let eventQueue = Promise.resolve();
 let sessionId;
 let initialized = false;
+let initializationError = '';
 let removalRefreshTimer;
 let removalGeneration = 0;
 const removingTabs = new Set();
@@ -16,9 +18,19 @@ const rollbackGroups = new Set();
 
 // The service worker is the only writer. Commands and browser events share this
 // queue, including the read/modify/write portion of each storage operation.
-function enqueue(operation) {
+function enqueue(operation, allowInitializationFailure = false) {
   const result = eventQueue.then(async () => {
-    if (!initialized) await initialize();
+    if (!initialized) {
+      try {
+        await initialize();
+        initializationError = '';
+      } catch (error) {
+        initializationError = error.message;
+        // Quota exhaustion must not hide the archive or block deletion of an
+        // entry to free space. These operations still validate all stored data.
+        if (!allowInitializationFailure) throw error;
+      }
+    }
     return operation();
   });
   eventQueue = result.catch((error) => console.error('Tab archive:', error));
@@ -58,6 +70,28 @@ async function readState() {
     checkIds(collection.groups);
   }
   data.original = structuredClone(stored);
+  return data;
+}
+
+async function readTrackingState() {
+  const data = await readState();
+  const invalid = (kind) => {
+    initialized = false;
+    throw new Error(`Saved ${kind} tracking data is invalid. It has been left unchanged.`);
+  };
+  for (const [id, snapshot] of Object.entries(data.snapshots)) {
+    if (!/^\d+$/.test(id) || !isRecord(snapshot) || !Array.isArray(snapshot.tabs) ||
+        snapshot.tabs.some((tab) => !isRecord(tab) || typeof tab.url !== 'string' || !tab.url.trim())) {
+      invalid('tab');
+    }
+  }
+  for (const [id, origin] of Object.entries(data.origins)) {
+    if (!/^\d+$/.test(id) || !isRecord(origin) || typeof origin.collectionId !== 'string' ||
+        typeof origin.groupId !== 'string' ||
+        (origin.closing !== undefined && typeof origin.closing !== 'boolean')) {
+      invalid('collection');
+    }
+  }
   return data;
 }
 
@@ -152,13 +186,14 @@ function archiveSnapshot(data, groupId) {
 }
 
 async function initialize() {
+  requireArchiveAPIs();
   const session = await chrome.storage.session.get('archiveSessionId');
   sessionId = session.archiveSessionId;
   if (!sessionId) {
     sessionId = crypto.randomUUID();
     await chrome.storage.session.set({ archiveSessionId: sessionId });
   }
-  const data = await readState();
+  const data = await readTrackingState();
   const [groups, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
   const priorSnapshots = Object.entries(data.snapshots);
   const fingerprint = (group) => JSON.stringify(groupContent(group));
@@ -196,7 +231,7 @@ async function initialize() {
 }
 
 async function snapshotActiveGroups(settleGeneration = null) {
-  const data = await readState();
+  const data = await readTrackingState();
   const [groups, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
   for (const group of groups) {
     if (removedGroups.has(group.id) || rollbackGroups.has(group.id)) continue;
@@ -224,6 +259,14 @@ function reconcileRemoved(data, groupId, tabs) {
     const origin = data.origins[groupId];
     const target = origin?.sessionId === sessionId ? originTarget(data, origin) : null;
     if (target && !origin.closing) Object.assign(target, groupContent(snapshot));
+    // A move/ungroup and a close can arrive together. Live tabs should not be
+    // archived, but their survival must not discard siblings that did close.
+    const closedTabs = snapshot.tabs.filter((old) => !surviving.some((tab) => tab.id === old.id));
+    if (closedTabs.length && (!target || origin.closing)) {
+      data.snapshots[groupId] = { ...snapshot, tabs: closedTabs };
+      archiveSnapshot(data, groupId);
+      return;
+    }
     const newGroupId = surviving[0].groupId;
     const targetTabs = tabs.filter((tab) => tab.groupId === newGroupId);
     const wholeGroupMoved = surviving.length === snapshot.tabs.length &&
@@ -240,25 +283,43 @@ function reconcileRemoved(data, groupId, tabs) {
 }
 
 async function archiveRemovedGroup(group) {
-  const data = await readState();
-  const [groups, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
-  const liveGroup = groups.find((item) => item.id === group.id);
-  if (rollbackGroups.has(group.id)) {
-    delete data.snapshots[group.id];
-    delete data.origins[group.id];
-    rollbackGroups.delete(group.id);
-  } else if (liveGroup) {
-    data.snapshots[group.id] = captureGroup(liveGroup, tabs, data.snapshots[group.id]);
-  } else {
-    reconcileRemoved(data, group.id, tabs);
+  try {
+    const data = await readTrackingState();
+    const [groups, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
+    const liveGroup = groups.find((item) => item.id === group.id);
+    if (rollbackGroups.has(group.id)) {
+      delete data.snapshots[group.id];
+      delete data.origins[group.id];
+      rollbackGroups.delete(group.id);
+    } else if (liveGroup) {
+      data.snapshots[group.id] = captureGroup(liveGroup, tabs, data.snapshots[group.id]);
+    } else {
+      reconcileRemoved(data, group.id, tabs);
+    }
+    await persist(data);
+  } finally {
+    // A failed read/write must not permanently hide this group from the next
+    // reconciliation. Its durable snapshot remains available for a retry.
+    removedGroups.delete(group.id);
   }
-  await persist(data);
-  removedGroups.delete(group.id);
+}
+
+async function retryCapture(operation) {
+  try { return await operation(); }
+  catch {
+    // Capture updates are idempotent. Retry once in the same queue position so
+    // a transient storage failure cannot drop the last edit before a close.
+    return operation();
+  }
 }
 
 async function recordGroup(group) {
+  return retryCapture(() => recordGroupOnce(group));
+}
+
+async function recordGroupOnce(group) {
   if (rollbackGroups.has(group.id)) return;
-  const data = await readState();
+  const data = await readTrackingState();
   const previous = data.snapshots[group.id];
   data.snapshots[group.id] = {
     ...previous, title: group.title ?? '', color: group.color,
@@ -270,8 +331,12 @@ async function recordGroup(group) {
 }
 
 async function recordTab(tab) {
+  return retryCapture(() => recordTabOnce(tab));
+}
+
+async function recordTabOnce(tab) {
   if (tab.groupId < 0 || rollbackGroups.has(tab.groupId)) return snapshotActiveGroups();
-  const data = await readState();
+  const data = await readTrackingState();
   let snapshot = data.snapshots[tab.groupId];
   if (!snapshot) {
     let group;
@@ -288,7 +353,7 @@ async function recordTab(tab) {
 }
 
 async function recordMove(tabId, info) {
-  const data = await readState();
+  const data = await readTrackingState();
   // Preserve the event's order even if the group closes before a query runs.
   for (const snapshot of Object.values(data.snapshots)) {
     if (snapshot?.windowId !== info.windowId || !Array.isArray(snapshot.tabs)) continue;
@@ -345,7 +410,7 @@ async function saveCollection({ name, selectedKeys, collectionId = null, windowI
   name = typeof name === 'string' ? name.trim() : '';
   if (!name || name.length > 80) throw new Error('Enter a collection name of 1–80 characters.');
   if (!Array.isArray(selectedKeys) || !selectedKeys.length) throw new Error('Select at least one group.');
-  const data = await readState();
+  const data = await readTrackingState();
   const choices = await collectionChoices(data, windowId, collectionId);
   const available = [...choices.collectionGroups, ...choices.openGroups, ...choices.savedGroups];
   const selected = [...new Set(selectedKeys)].map((key) => available.find((group) => group.key === key));
@@ -361,12 +426,11 @@ async function saveCollection({ name, selectedKeys, collectionId = null, windowI
     if (!choice.tabs.length || (choice.liveTabs && choice.tabs.length !== choice.liveTabs.length)) {
       throw new Error('A selected group has tabs whose addresses are unavailable. Wait for them to load and try again.');
     }
-    if (choice.groupId === undefined) {
-      const original = choice.savedGroupId === undefined
-        ? collection?.groups?.find((group) => group?.id === choice.collectionGroupId)
-        : data.savedGroups.find((group) => group?.id === choice.savedGroupId);
-      validateRestore(original);
-    }
+    const original = choice.groupId !== undefined ? choice : choice.savedGroupId === undefined
+      ? collection?.groups?.find((group) => group?.id === choice.collectionGroupId)
+      : data.savedGroups.find((group) => group?.id === choice.savedGroupId);
+    // Never close a live group after saving addresses we cannot reopen.
+    validateRestore(original);
     const origin = data.origins[choice.groupId];
     const groupId = choice.collectionGroupId ??
       (origin?.sessionId === sessionId && origin.collectionId === id ? origin.groupId : crypto.randomUUID());
@@ -421,7 +485,7 @@ async function saveCollection({ name, selectedKeys, collectionId = null, windowI
     // Also detach surviving tabs after an early failure (e.g. creating the
     // replacement tab). Their later edits must remain eligible for archiving.
     try {
-      const latest = await readState();
+      const latest = await readTrackingState();
       const [groups, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
       for (const choice of open) {
         delete latest.origins[choice.groupId];
@@ -444,7 +508,12 @@ function validateRestore(group) {
     try {
       if (typeof tab?.url !== 'string' || !tab.url.trim()) throw new Error();
       const url = new URL(tab.url);
-      if (url.protocol === 'javascript:') throw new Error();
+      if (url.protocol === 'view-source:') {
+        const source = new URL(tab.url.slice(tab.url.indexOf(':') + 1));
+        if (!['http:', 'https:', 'file:'].includes(source.protocol)) throw new Error();
+      } else if (url.protocol === 'about:') {
+        if (!['blank', 'newtab'].includes(url.pathname)) throw new Error();
+      } else if (!restorableProtocols.has(url.protocol)) throw new Error();
     } catch {
       throw new Error('This group contains an invalid tab address. The saved copy was kept.');
     }
@@ -453,11 +522,23 @@ function validateRestore(group) {
 
 async function rollbackRestore(created) {
   if (created.groupId !== undefined) rollbackGroups.add(created.groupId);
-  await Promise.allSettled(created.tabIds.map((id) => chrome.tabs.remove(id)));
+  await Promise.allSettled(created.tabIds.map(async (id) => {
+    const live = await chrome.tabs.get(id);
+    const original = created.tabs.get(id);
+    // The user may have adopted a new tab while a later restore step failed.
+    // Leave moved or navigated tabs alone instead of deleting their new work.
+    if (live.windowId !== original.windowId ||
+        live.groupId !== (created.groupId ?? -1) ||
+        (live.pendingUrl || live.url) !== original.url) return;
+    await chrome.tabs.remove(id);
+  }));
   const remaining = (await chrome.tabs.query({})).filter((tab) => created.tabIds.includes(tab.id));
   if (remaining.length) {
-    rollbackGroups.delete(created.groupId);
-    return ' Some newly opened tabs could not be closed; the saved copy is still available.';
+    // Only a survivor in the restored group needs tracking resumed. Tabs the
+    // user moved elsewhere must not make queued removal events archive the
+    // siblings we deliberately rolled back into their existing saved source.
+    if (remaining.some((tab) => tab.groupId === created.groupId)) rollbackGroups.delete(created.groupId);
+    return ' Some newly opened tabs changed or could not be closed and were left open; the saved copy is still available.';
   }
   return '';
 }
@@ -468,6 +549,7 @@ async function createRestoredGroup(group, windowId, created) {
   for (const tab of group.tabs) {
     const live = await chrome.tabs.create({ windowId, url: tab.url, active: false });
     created.tabIds.push(live.id);
+    created.tabs.set(live.id, { windowId, url: live.pendingUrl || live.url || tab.url, title: typeof tab.title === 'string' ? tab.title : '' });
   }
   created.groupId = await chrome.tabs.group({ tabIds: created.tabIds, createProperties: { windowId } });
   const content = groupContent(group);
@@ -480,9 +562,10 @@ async function createRestoredGroup(group, windowId, created) {
   }
   return {
     ...content, sessionId, windowId,
-    tabs: liveTabs.sort((a, b) => a.index - b.index).map((tab, index) => ({
-      id: tab.id, index: tab.index, ...group.tabs[index]
-    }))
+    tabs: liveTabs.sort((a, b) => a.index - b.index).map((tab) => {
+      const source = created.tabs.get(tab.id);
+      return { ...tabSnapshot(tab, source), title: tab.title || source.title || source.url };
+    })
   };
 }
 
@@ -498,13 +581,13 @@ async function findOpenCopy(data, collectionId, groupId) {
 }
 
 async function restoreEntry({ windowId, groupId, collectionId = null }, keepInCollection = false) {
-  const data = await readState();
+  const data = await readTrackingState();
   const collection = collectionId === null ? null : data.collections.find((item) => item?.id === collectionId);
   const source = collectionId === null ? data.savedGroups : collection?.groups;
   const group = Array.isArray(source) ? source.find((item) => item?.id === groupId) : null;
   if (!group) throw new Error('This saved group no longer exists.');
   const existing = collectionId === null ? null : await findOpenCopy(data, collectionId, groupId);
-  const created = { tabIds: [] };
+  const created = { tabIds: [], tabs: new Map() };
   try {
     if (existing) {
       const tabs = await chrome.tabs.query({ groupId: existing.id });
@@ -539,6 +622,7 @@ async function handleCommand(message) {
     case 'getState': {
       const data = await readState();
       return {
+        warning: initializationError ? `Automatic archiving is paused: ${initializationError} Saved entries are still available.` : '',
         savedGroups: data.savedGroups.filter(isRecord).map(groupView),
         collections: data.collections.filter(isRecord).map((collection) => ({
           id: collection.id, title: typeof collection.title === 'string' ? collection.title : 'Unnamed collection',
@@ -584,35 +668,74 @@ async function handleCommand(message) {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type !== 'tab-archive' || sender.id !== chrome.runtime.id) return false;
-  enqueue(() => handleCommand(message)).then(
+  const archiveOnly = ['getState', 'deleteSavedGroup', 'deleteCollection', 'deleteCollectionGroup'].includes(message.action);
+  enqueue(() => handleCommand(message), archiveOnly).then(
     (result) => sendResponse({ ok: true, result }),
     (error) => sendResponse({ ok: false, error: error.message })
   );
   return true;
 });
 
-function configurePanel() {
-  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch((error) => console.error('Side panel:', error));
+function requireArchiveAPIs() {
+  // Some Chromium-based browsers expose only part of Chrome's extension API.
+  // Keep the message listener alive so the panel receives an actionable error.
+  const methods = [
+    [chrome.storage?.local, ['get', 'set']],
+    [chrome.storage?.session, ['get', 'set']],
+    [chrome.tabGroups, ['query', 'get', 'update']],
+    [chrome.tabs, ['query', 'get', 'create', 'remove', 'group', 'update']],
+    [chrome.windows, ['get', 'update']]
+  ];
+  const requiredEvents = [
+    chrome.tabGroups?.onCreated, chrome.tabGroups?.onUpdated, chrome.tabGroups?.onRemoved,
+    chrome.tabs?.onCreated, chrome.tabs?.onUpdated, chrome.tabs?.onRemoved,
+    chrome.tabs?.onMoved, chrome.tabs?.onAttached, chrome.tabs?.onDetached,
+    chrome.windows?.onRemoved
+  ];
+  if (methods.some(([api, names]) => names.some((name) => typeof api?.[name] !== 'function')) ||
+      requiredEvents.some((event) => typeof event?.addListener !== 'function')) {
+    throw new Error('This browser does not provide the tab-group and storage APIs the archive needs. Update to Chrome 114 or newer, or a compatible browser, then reload the extension. Your saved archive has not been changed.');
+  }
+}
+
+function listen(event, listener) {
+  if (typeof event?.addListener === 'function') event.addListener(listener);
+}
+
+async function configurePanel() {
+  try {
+    await chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true });
+  } catch (error) {
+    console.error('Side panel:', error);
+  }
+}
+
+function startArchive() {
+  configurePanel();
   enqueue(snapshotActiveGroups);
 }
-chrome.runtime.onInstalled.addListener(configurePanel);
-chrome.runtime.onStartup.addListener(configurePanel);
-chrome.tabGroups.onCreated.addListener((group) => enqueue(() => recordGroup(group)));
-chrome.tabGroups.onUpdated.addListener((group) => enqueue(() => recordGroup(group)));
-chrome.tabGroups.onMoved.addListener(() => enqueue(snapshotActiveGroups));
-chrome.tabGroups.onRemoved.addListener((group) => {
+listen(chrome.runtime.onInstalled, startArchive);
+listen(chrome.runtime.onStartup, startArchive);
+listen(chrome.tabGroups?.onCreated, (group) => enqueue(() => recordGroup(group)));
+listen(chrome.tabGroups?.onUpdated, (group) => enqueue(() => recordGroup(group)));
+listen(chrome.tabGroups?.onMoved, () => enqueue(snapshotActiveGroups));
+listen(chrome.tabGroups?.onRemoved, (group) => {
   removedGroups.add(group.id);
-  enqueue(() => archiveRemovedGroup(group));
+  enqueue(() => archiveRemovedGroup(group)).catch(() => {
+    // Initialization can fail before archiveRemovedGroup reaches its finally.
+    // The next event must still be able to reconcile the persisted snapshot.
+    removedGroups.delete(group.id);
+  });
 });
-chrome.tabs.onCreated.addListener((tab) => enqueue(() => recordTab(tab)));
-chrome.tabs.onUpdated.addListener((id, changes, tab) => {
+listen(chrome.tabs?.onCreated, (tab) => enqueue(() => recordTab(tab)));
+listen(chrome.tabs?.onUpdated, (id, changes, tab) => {
   if (['url', 'pendingUrl', 'title', 'groupId', 'status'].some((key) => key in changes)) enqueue(() => recordTab(tab));
 });
-chrome.tabs.onMoved.addListener((tabId, info) => enqueue(() => recordMove(tabId, info)));
-chrome.tabs.onAttached.addListener(() => enqueue(snapshotActiveGroups));
-chrome.tabs.onDetached.addListener(() => scheduleRemovalRefresh());
-chrome.tabs.onReplaced.addListener((addedId, removedId) => enqueue(async () => {
-  const data = await readState();
+listen(chrome.tabs?.onMoved, (tabId, info) => enqueue(() => recordMove(tabId, info)));
+listen(chrome.tabs?.onAttached, () => enqueue(snapshotActiveGroups));
+listen(chrome.tabs?.onDetached, () => scheduleRemovalRefresh());
+listen(chrome.tabs?.onReplaced, (addedId, removedId) => enqueue(async () => {
+  const data = await readTrackingState();
   for (const snapshot of Object.values(data.snapshots)) {
     const entry = snapshot?.tabs?.find((tab) => tab.id === removedId);
     if (entry) entry.id = addedId;
@@ -623,20 +746,25 @@ chrome.tabs.onReplaced.addListener((addedId, removedId) => enqueue(async () => {
 function scheduleRemovalRefresh() {
   clearTimeout(removalRefreshTimer);
   const generation = ++removalGeneration;
-  removalRefreshTimer = setTimeout(() => enqueue(async () => {
-    if (generation !== removalGeneration) return;
-    await snapshotActiveGroups(generation);
-    if (generation === removalGeneration) removingTabs.clear();
-  }), 250);
+  removalRefreshTimer = setTimeout(() => {
+    const settle = async () => {
+      if (generation === removalGeneration) await snapshotActiveGroups(generation);
+    };
+    enqueue(settle).catch(() => enqueue(settle)).finally(() => {
+      // A failed query/write (or initialization) must not preserve individually
+      // closed tabs forever. Keep newer removals protected until their timer.
+      if (generation === removalGeneration) removingTabs.clear();
+    }).catch(() => {}); // enqueue already reports the failure.
+  }, 250);
 }
-chrome.tabs.onRemoved.addListener((tabId, info) => {
+listen(chrome.tabs?.onRemoved, (tabId, info) => {
   removingTabs.add(tabId);
   if (info.isWindowClosing) closingWindows.add(info.windowId);
   scheduleRemovalRefresh();
 });
-chrome.windows.onRemoved.addListener((windowId) => enqueue(async () => {
-  await snapshotActiveGroups();
-  closingWindows.delete(windowId);
-}));
+listen(chrome.windows?.onRemoved, (windowId) => {
+  enqueue(snapshotActiveGroups).finally(() => closingWindows.delete(windowId)).catch(() => {});
+});
 // MV3 workers can restart without onStartup/onInstalled firing.
+configurePanel();
 enqueue(() => {});

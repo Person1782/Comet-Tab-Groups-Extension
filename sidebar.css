@@ -348,6 +348,7 @@ dialog::backdrop {
   padding: 0 12px 10px 24px;
   color: #aab1a8;
   font: 12px/1.5 ui-sans-serif, system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
 
 .empty-state {
@@ -370,4 +371,17 @@ dialog::backdrop {
 .archive-status.error {
   border-color: #a65d55;
   color: #f0aaa1;
+}
+
+@media (max-width: 360px) {
+  .header,
+  .collection-header,
+  .saved-group-header {
+    flex-wrap: wrap;
+  }
+
+  .saved-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
 }

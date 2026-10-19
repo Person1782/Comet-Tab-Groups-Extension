@@ -10,6 +10,7 @@ const collectionOptionsElement = document.querySelector('#collection-options');
 const collectionErrorElement = document.querySelector('#collection-error');
 const collectionSubmitButton = collectionForm.querySelector('[type="submit"]');
 const cancelCollectionButton = document.querySelector('#cancel-collection');
+const reloadCollectionButton = document.querySelector('#reload-collection');
 const statusElement = document.querySelector('#archive-status');
 let editingCollectionId = null;
 let dialogWindowId = null;
@@ -17,6 +18,14 @@ let mutationPending = false;
 let choicesLoading = false;
 let loadSequence = 0;
 let dialogSequence = 0;
+let archiveLoading = false;
+let archiveLoaded = false;
+let choicesReady = false;
+let statusRevision = 0;
+let statusKind = '';
+
+const readCommands = new Set(['getState', 'getChoices']);
+const connectionFailure = /receiving end does not exist|could not establish connection|message (?:port|channel) closed|message channel closed|asynchronous response.*channel closed/i;
 
 const fallbackColors = {
   grey: '#64748b',
@@ -31,16 +40,61 @@ const fallbackColors = {
 };
 
 async function sendCommand(action, payload = {}) {
-  const response = await chrome.runtime.sendMessage({ type: 'tab-archive', action, ...payload });
-  if (!response?.ok) throw new Error(response?.error || 'The archive could not complete this action. Reload the extension and try again.');
-  return response.result;
+  // Only reads can be retried: a disconnected response does not prove a
+  // mutation failed, and repeating it could open the same tabs twice.
+  const isRead = readCommands.has(action);
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      if (!globalThis.chrome?.runtime?.id) throw new Error('Extension context invalidated.');
+      const request = chrome.runtime.sendMessage({ ...payload, type: 'tab-archive', action });
+      response = await (isRead ? withReadTimeout(request) : request);
+    } catch (error) {
+      if (isRead && attempt < 2 && connectionFailure.test(errorMessage(error))) {
+        await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+        continue;
+      }
+      throw new Error(connectionErrorMessage(error, isRead));
+    }
+    if (!response?.ok) throw new Error(response?.error || 'The archive returned an invalid response. Refresh and try again.');
+    return response.result;
+  }
+}
+
+async function withReadTimeout(request) {
+  let timer;
+  try {
+    return await Promise.race([
+      request,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('The archive is taking too long to respond. Wait a moment, then refresh.')), 15000);
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function connectionErrorMessage(error, isRead) {
+  const message = errorMessage(error);
+  if (/extension context invalidated/i.test(message)) {
+    return 'The extension was reloaded or updated. Close this sidebar and reopen it from the extension button.';
+  }
+  if (connectionFailure.test(message)) {
+    return isRead
+      ? 'The archive background service is unavailable. Try Refresh. If it still fails, reload the extension on the browser Extensions page and reopen this sidebar.'
+      : 'The connection to the archive was interrupted. This action may have completed; refresh to check before trying again.';
+  }
+  return message;
 }
 
 function errorMessage(error) {
-  return error instanceof Error ? error.message : String(error);
+  return typeof error?.message === 'string' ? error.message : String(error);
 }
 
-function showStatus(message = '', isError = false) {
+function showStatus(message = '', isError = false, kind = 'action') {
+  ++statusRevision;
+  statusKind = message ? kind : '';
   statusElement.textContent = message;
   statusElement.hidden = !message;
   statusElement.classList.toggle('error', isError);
@@ -48,35 +102,71 @@ function showStatus(message = '', isError = false) {
 
 function updateControls() {
   for (const button of document.querySelectorAll('button')) button.disabled = mutationPending;
-  for (const input of collectionForm.querySelectorAll('input')) input.disabled = mutationPending;
+  for (const input of collectionForm.querySelectorAll('input')) {
+    input.disabled = mutationPending || (choicesLoading && input.type === 'checkbox');
+  }
   collectionSubmitButton.disabled = mutationPending || choicesLoading || (collectionDialog.open && dialogWindowId === null);
+  refreshButton.disabled = mutationPending || archiveLoading;
+  reloadCollectionButton.disabled = mutationPending || choicesLoading;
+  savedGroupsElement.setAttribute('aria-busy', String(archiveLoading));
+  savedCollectionsElement.setAttribute('aria-busy', String(archiveLoading));
   collectionForm.setAttribute('aria-busy', String(mutationPending || choicesLoading));
 }
 
 async function getWindowId() {
   const window = await chrome.windows.getCurrent();
-  if (!Number.isInteger(window?.id)) throw new Error('The browser window is no longer available.');
+  if (!Number.isInteger(window?.id) || window.id < 0) throw new Error('The browser window is no longer available.');
   return window.id;
 }
 
-async function loadSavedGroups() {
-  const sequence = ++loadSequence;
-  try {
-    const state = await sendCommand('getState');
-    if (sequence !== loadSequence) return;
-    renderSavedGroups(state.savedGroups);
-    renderCollections(state.collections);
-    updateControls();
-  } catch (error) {
-    if (sequence === loadSequence) throw error;
-  }
+function validateGroups(groups) {
+  return Array.isArray(groups) && groups.every((group) => group && typeof group === 'object' &&
+    Array.isArray(group.tabs) && group.tabs.every((tab) => tab && typeof tab === 'object'));
 }
 
-async function refreshSavedGroups() {
+function renderArchiveUnavailable(element, message) {
+  const emptyState = document.createElement('p');
+  emptyState.className = 'empty-state';
+  emptyState.textContent = message;
+  element.replaceChildren(emptyState);
+}
+
+async function refreshSavedGroups({ preserveStatus = false } = {}) {
+  const sequence = ++loadSequence;
+  const revision = statusRevision;
+  archiveLoading = true;
+  updateControls();
   try {
-    await loadSavedGroups();
+    const state = await sendCommand('getState');
+    if (sequence !== loadSequence) return false;
+    if (!validateGroups(state?.savedGroups) || !Array.isArray(state?.collections) ||
+        !state.collections.every((collection) => collection && validateGroups(collection.groups))) {
+      throw new Error('The archive returned invalid saved data. Reload the extension and try again.');
+    }
+    renderSavedGroups(state.savedGroups);
+    renderCollections(state.collections);
+    archiveLoaded = true;
+    if (revision === statusRevision && (!preserveStatus || statusKind !== 'action' || !statusElement.textContent)) {
+      showStatus(typeof state.warning === 'string' ? state.warning : '', Boolean(state.warning), 'service-warning');
+    }
+    return true;
   } catch (error) {
-    showStatus(`Unable to load saved groups: ${errorMessage(error)}`, true);
+    if (sequence !== loadSequence) return false;
+    if (!archiveLoaded) {
+      renderArchiveUnavailable(savedGroupsElement, 'Saved groups could not be loaded. Use Refresh to try again.');
+      renderArchiveUnavailable(savedCollectionsElement, 'Collections could not be loaded.');
+    }
+    if (revision === statusRevision) {
+      const previous = preserveStatus && statusKind === 'action' ? statusElement.textContent : '';
+      showStatus(`${previous ? `${previous} ` : ''}Unable to load saved groups: ${errorMessage(error)}`,
+        true, previous ? 'action' : 'load-error');
+    }
+    return false;
+  } finally {
+    if (sequence === loadSequence) {
+      archiveLoading = false;
+      updateControls();
+    }
   }
 }
 
@@ -88,10 +178,10 @@ async function runAction(operation, successMessage) {
   try {
     const result = await operation();
     showStatus(result?.warning || successMessage);
-    await loadSavedGroups();
+    await refreshSavedGroups({ preserveStatus: true });
   } catch (error) {
     showStatus(errorMessage(error), true);
-    await refreshSavedGroups();
+    await refreshSavedGroups({ preserveStatus: true });
   } finally {
     mutationPending = false;
     updateControls();
@@ -270,7 +360,7 @@ function deleteCollectionGroup(collectionId, groupId) {
   return runAction(() => sendCommand('deleteCollectionGroup', { collectionId, groupId }), 'Group removed from collection.');
 }
 
-function renderCollectionChoices(choices) {
+function renderCollectionChoices(choices, selectedKeys = null) {
   collectionOptionsElement.replaceChildren();
 
   for (const [heading, groups, checked] of [
@@ -301,7 +391,7 @@ function renderCollectionChoices(choices) {
       checkbox.type = 'checkbox';
       checkbox.name = 'collection-group';
       checkbox.value = group.key;
-      checkbox.checked = checked;
+      checkbox.checked = selectedKeys ? selectedKeys.has(group.key) : Boolean(checked);
 
       const title = document.createElement('span');
       title.textContent = `${group.title || 'Unnamed group'} (${group.tabs.length})`;
@@ -316,10 +406,9 @@ function renderCollectionChoices(choices) {
 
 async function showCollectionDialog(collection = null) {
   if (mutationPending || collectionDialog.open) return;
-  const sequence = ++dialogSequence;
   editingCollectionId = collection?.id ?? null;
   dialogWindowId = null;
-  choicesLoading = true;
+  choicesReady = false;
   collectionDialogTitle.textContent = collection ? 'Edit collection' : 'New collection';
   collectionSubmitButton.textContent = collection ? 'Save changes' : 'Save';
   collectionNameInput.value = collection?.title ?? '';
@@ -327,18 +416,35 @@ async function showCollectionDialog(collection = null) {
   collectionOptionsElement.textContent = 'Loading groups...';
   collectionDialog.showModal();
   collectionNameInput.focus();
+  await loadCollectionChoices();
+}
+
+async function loadCollectionChoices() {
+  if (mutationPending || choicesLoading || !collectionDialog.open) return;
+  const sequence = ++dialogSequence;
+  const selectedKeys = choicesReady
+    ? new Set(Array.from(collectionForm.querySelectorAll('input[name="collection-group"]:checked')).map((checkbox) => checkbox.value))
+    : null;
+  dialogWindowId = null;
+  choicesLoading = true;
+  collectionErrorElement.textContent = '';
   updateControls();
   try {
     const windowId = await getWindowId();
     if (sequence !== dialogSequence || !collectionDialog.open) return;
     const choices = await sendCommand('getChoices', { windowId, collectionId: editingCollectionId });
     if (sequence !== dialogSequence || !collectionDialog.open) return;
+    if (!choices || !['collectionGroups', 'openGroups', 'savedGroups'].every((key) =>
+      validateGroups(choices[key]) && choices[key].every((group) => typeof group.key === 'string'))) {
+      throw new Error('The archive returned invalid group choices. Refresh groups and try again.');
+    }
     dialogWindowId = windowId;
-    renderCollectionChoices(choices);
+    renderCollectionChoices(choices, selectedKeys);
+    choicesReady = true;
   } catch (error) {
     if (sequence !== dialogSequence || !collectionDialog.open) return;
-    collectionErrorElement.textContent = errorMessage(error);
-    collectionOptionsElement.replaceChildren();
+    collectionErrorElement.textContent = connectionErrorMessage(error, true);
+    if (!choicesReady) collectionOptionsElement.replaceChildren();
   } finally {
     if (sequence === dialogSequence) {
       choicesLoading = false;
@@ -349,6 +455,7 @@ async function showCollectionDialog(collection = null) {
 
 refreshButton.addEventListener('click', refreshSavedGroups);
 saveWindowButton.addEventListener('click', () => showCollectionDialog());
+reloadCollectionButton.addEventListener('click', loadCollectionChoices);
 
 cancelCollectionButton.addEventListener('click', () => {
   if (!mutationPending) collectionDialog.close();
@@ -362,6 +469,7 @@ collectionDialog.addEventListener('close', () => {
   editingCollectionId = null;
   dialogWindowId = null;
   choicesLoading = false;
+  choicesReady = false;
   updateControls();
 });
 
@@ -369,8 +477,8 @@ collectionForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (mutationPending || choicesLoading || dialogWindowId === null) return;
   const name = collectionNameInput.value.trim();
-  if (!name) {
-    collectionErrorElement.textContent = 'Enter a collection name.';
+  if (!name || name.length > 80) {
+    collectionErrorElement.textContent = 'Enter a collection name of 1–80 characters.';
     collectionNameInput.focus();
     return;
   }
@@ -391,10 +499,10 @@ collectionForm.addEventListener('submit', async (event) => {
     });
     collectionDialog.close();
     showStatus(result?.warning || 'Collection saved.');
-    await refreshSavedGroups();
+    await refreshSavedGroups({ preserveStatus: true });
   } catch (error) {
     collectionErrorElement.textContent = errorMessage(error);
-    await refreshSavedGroups();
+    await refreshSavedGroups({ preserveStatus: true });
   } finally {
     mutationPending = false;
     updateControls();
@@ -405,8 +513,10 @@ collectionForm.addEventListener('change', () => {
   collectionErrorElement.textContent = '';
 });
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === 'local' && (changes.savedTabGroups || changes.savedTabCollections)) refreshSavedGroups();
+globalThis.chrome?.storage?.onChanged?.addListener((changes, areaName) => {
+  if (areaName === 'local' && (changes.savedTabGroups || changes.savedTabCollections)) {
+    refreshSavedGroups({ preserveStatus: true });
+  }
 });
 
 refreshSavedGroups();

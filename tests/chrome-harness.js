@@ -16,7 +16,7 @@ function event() {
   };
 }
 
-function createHarness({ tabs = [], groups = [], storage = {}, session = { archiveSessionId: 'test-session' } } = {}) {
+function createHarness({ tabs = [], groups = [], storage = {}, session = { archiveSessionId: 'test-session' }, configureChrome } = {}) {
   const local = clone(storage);
   const sessionData = clone(session);
   const liveTabs = new Map(tabs.map((tab, index) => [tab.id, {
@@ -222,6 +222,7 @@ function createHarness({ tabs = [], groups = [], storage = {}, session = { archi
   chrome.windows.getAll = api('windows.getAll', () => [...windowIds].map((id) => ({ id, type: 'normal' })));
   chrome.windows.update = api('windows.update', (id, changes) => ({ id, ...changes }));
 
+  if (configureChrome) configureChrome(chrome);
   const context = vm.createContext({
     chrome, crypto: webcrypto, URL, structuredClone,
     console: { error: (...args) => errors.push(args), warn: (...args) => errors.push(args), log() {} },

@@ -469,3 +469,159 @@ test('a new browser session adopts a unique exact live copy despite changed grou
   assert.deepEqual(tabURLs(collections(restarted)[0].groups[0]), [url('after-session-restore'), url('two')]);
   assert.deepEqual(savedGroups(restarted), []);
 });
+
+for (const address of ['mailto:person@example.com', 'tel:1234567', 'custom-app://open/item', 'javascript:alert(1)', 'blob:https://example.com/expired']) {
+  test(`nonrestorable addresses cannot consume saved groups or close live tabs (${address})`, async () => {
+    const source = { ...saved('source'), tabs: [{ title: 'Unsupported', url: address }] };
+    const harness = await createHarness({
+      groups: [group(10)], tabs: [tab(1, 10, 'unsupported', { url: address })],
+      storage: { savedTabGroups: [source] }
+    }).start();
+    const restored = await harness.command('restoreGroup', { windowId: 1, groupId: 'source' });
+    assert.equal(restored.ok, false);
+    const savedResult = await harness.command('saveCollection', { windowId: 1, name: 'Unsupported', selectedKeys: ['open-10'] });
+    assert.equal(savedResult.ok, false);
+    assert.equal(harness.liveTabs.size, 1);
+    assert.equal(harness.liveTabs.get(1).url, address);
+    assert.deepEqual(savedGroups(harness), [source]);
+    assert.deepEqual(collections(harness), []);
+  });
+}
+
+for (const address of ['https://example.com/page', 'http://localhost:3000/', 'file:///tmp/document.html', 'chrome://newtab/', 'about:blank', 'view-source:https://example.com/', 'data:text/plain,hello']) {
+  test(`ordinary browser addresses remain restorable (${address})`, async () => {
+    const harness = await createHarness({ storage: { savedTabGroups: [{
+      ...saved('source'), tabs: [{ title: 'Address', url: address }]
+    }] } }).start();
+    const response = await harness.command('restoreGroup', { windowId: 1, groupId: 'source' });
+    assert.equal(response.ok, true, response.error);
+    assert.deepEqual([...harness.liveTabs.values()].map((item) => item.url), [address]);
+  });
+}
+
+for (const mutation of ['move', 'navigate', 'ungroup']) {
+  test(`failed restore cleanup retains newly opened tabs the user changes (${mutation})`, async () => {
+    const harness = await createHarness({ storage: { savedTabGroups: [saved('source', ['one', 'two'])] } }).start();
+    const update = harness.chrome.tabGroups.update;
+    harness.chrome.tabGroups.update = async (id, changes) => {
+      const result = await update(id, changes);
+      const firstId = [...harness.liveTabs.keys()][0];
+      if (mutation === 'move') await harness.chrome.tabs.move(firstId, { windowId: 2, index: 0 });
+      if (mutation === 'navigate') await harness.chrome.tabs.update(firstId, { url: url('user-changed') });
+      if (mutation === 'ungroup') await harness.chrome.tabs.ungroup(firstId);
+      throw new Error('Group setup failed after user changed a tab');
+    };
+    const response = await harness.command('restoreGroup', { windowId: 1, groupId: 'source' });
+    assert.equal(response.ok, false);
+    assert.equal(harness.liveTabs.size, 1, 'only unchanged tabs belong to rollback');
+    assert.equal([...harness.liveTabs.values()][0].url, mutation === 'navigate' ? url('user-changed') : url('one'));
+    assert.deepEqual(savedGroups(harness).map((item) => item.id), ['source'], 'rollback must not archive a duplicate of the saved source');
+    assert.match(response.error, /left open/);
+  });
+}
+
+test('saved tab metadata cannot override the actual restored tab IDs or positions', async () => {
+  const harness = await createHarness({ storage: { savedTabGroups: [{
+    ...saved('source', ['one', 'two']), tabs: [
+      { id: 9998, index: 9998, title: 'one', url: url('one') },
+      { id: 9999, index: 9999, title: 'two', url: url('two') }
+    ]
+  }] } }).start();
+  let persisted;
+  harness.chrome.storage.onChanged.addListener((changes) => {
+    if (changes.savedTabGroups?.newValue?.length === 0) persisted = structuredClone(harness.local.tabGroupSnapshots);
+  });
+  const response = await harness.command('restoreGroup', { windowId: 1, groupId: 'source' });
+  assert.equal(response.ok, true, response.error);
+  const liveTabs = [...harness.liveTabs.values()];
+  assert.deepEqual(Object.values(persisted)[0].tabs.map((item) => item.id), liveTabs.map((item) => item.id));
+  assert.deepEqual(Object.values(persisted)[0].tabs.map((item) => item.index), liveTabs.map((item) => item.index));
+});
+
+test('restored snapshots map original content by tab identity after tabs reorder during setup', async () => {
+  const harness = await createHarness({ storage: { savedTabGroups: [saved('source', ['one', 'two'])] } }).start();
+  const update = harness.chrome.tabGroups.update;
+  harness.chrome.tabGroups.update = async (id, changes) => {
+    const result = await update(id, changes);
+    const tabs = [...harness.liveTabs.values()];
+    tabs[0].index = 1;
+    tabs[1].index = 0;
+    return result;
+  };
+  let persisted;
+  harness.chrome.storage.onChanged.addListener((changes) => {
+    if (changes.savedTabGroups?.newValue?.length === 0) persisted = structuredClone(harness.local.tabGroupSnapshots);
+  });
+  const response = await harness.command('restoreGroup', { windowId: 1, groupId: 'source' });
+  assert.equal(response.ok, true, response.error);
+  assert.deepEqual(Object.values(persisted)[0].tabs.map((item) => item.url), [url('two'), url('one')]);
+});
+
+for (const mutation of ['move', 'ungroup']) {
+  test(`closing some group tabs while others ${mutation} preserves the closed siblings`, async () => {
+    const harness = await createHarness({
+      groups: [group(10)], tabs: [tab(1, 10, 'survives'), tab(2, 10, 'closed')]
+    }).start();
+    if (mutation === 'move') await harness.chrome.tabs.move(1, { windowId: 2, index: 0 });
+    else await harness.chrome.tabs.ungroup(1);
+    await harness.chrome.tabs.remove(2);
+    await harness.flush();
+    assert.equal(harness.liveTabs.has(1), true);
+    assert.deepEqual(savedGroups(harness).map(tabURLs), [[url('closed')]]);
+  });
+}
+
+for (const change of ['navigation', 'group metadata']) {
+  test(`a transient snapshot write failure preserves the final ${change} before closure`, async () => {
+    const harness = await createHarness({ groups: [group(10)], tabs: [tab(1, 10, 'original')] }).start();
+    if (change === 'navigation') {
+      harness.failNext('storage.local.set', (values) => values.tabGroupSnapshots?.[10]?.tabs?.[0]?.url === url('final'));
+      await harness.chrome.tabs.update(1, { url: url('final'), title: 'Final tab' });
+    } else {
+      harness.failNext('storage.local.set', (values) => values.tabGroupSnapshots?.[10]?.title === 'Final group');
+      await harness.chrome.tabGroups.update(10, { title: 'Final group', color: 'green' });
+    }
+    await harness.chrome.tabs.remove(1);
+    await harness.flush();
+    assert.equal(savedGroups(harness).length, 1);
+    if (change === 'navigation') assert.deepEqual(tabURLs(savedGroups(harness)[0]), [url('final')]);
+    else assert.equal(savedGroups(harness)[0].title, 'Final group');
+  });
+}
+
+test('capture retries are bounded when storage remains unavailable', async () => {
+  const harness = await createHarness({ groups: [group(10)], tabs: [tab(1, 10, 'original')] }).start();
+  const set = harness.chrome.storage.local.set;
+  let failedWrites = 0;
+  harness.chrome.storage.local.set = async (values) => {
+    if (values.tabGroupSnapshots?.[10]?.tabs?.[0]?.url === url('final')) {
+      failedWrites++;
+      throw new Error('Storage remains unavailable');
+    }
+    return set(values);
+  };
+  await harness.chrome.tabs.update(1, { url: url('final') });
+  await harness.flush();
+  assert.equal(failedWrites, 2);
+  const state = await harness.command('getState');
+  assert.equal(state.ok, true, 'a failed capture must not poison the command queue');
+});
+
+for (const malformed of [
+  { tabGroupSnapshots: { 10: { sessionId: 'test-session', tabs: 'invalid' } } },
+  { tabGroupSnapshots: { 10: { sessionId: 'test-session', tabs: [null] } } },
+  { tabGroupSnapshots: { 10: null } },
+  { activeCollectionGroups: { 10: null } },
+  { activeCollectionGroups: { 10: { collectionId: 'collection', groupId: 'entry', closing: 'false' } } }
+]) {
+  test(`invalid tracking internals are preserved while archived groups remain accessible (${JSON.stringify(malformed)})`, async () => {
+    const original = { savedTabGroups: [saved('safe')], savedTabCollections: [collection()], ...malformed };
+    const harness = await createHarness({ storage: original }).start();
+    const response = await harness.command('getState');
+    assert.equal(response.ok, true, response.error);
+    assert.match(response.result.warning, /tracking data is invalid/);
+    assert.equal(response.result.savedGroups[0].id, 'safe');
+    assert.deepEqual(harness.local, original);
+    assert.equal(harness.calls.some((call) => call.name === 'storage.local.set'), false);
+  });
+}
