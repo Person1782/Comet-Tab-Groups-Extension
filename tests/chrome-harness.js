@@ -30,6 +30,7 @@ function createHarness({ tabs = [], groups = [], storage = {}, session = { archi
   const errors = [];
   const failures = [];
   const timers = new Map();
+  const alarms = new Map();
   let nextTimer = 1;
   let nextTabId = Math.max(100, ...liveTabs.keys()) + 1;
   let nextGroupId = Math.max(100, ...liveGroups.keys()) + 1;
@@ -52,6 +53,11 @@ function createHarness({ tabs = [], groups = [], storage = {}, session = { archi
       id: 'test-extension', getURL: (resource) => `chrome-extension://test-extension/${resource}`
     },
     storage: { onChanged: event() },
+    alarms: {
+      onAlarm: event(),
+      get: api('alarms.get', (name) => alarms.get(name)),
+      create: api('alarms.create', (name, options) => { alarms.set(name, { name, ...options }); })
+    },
     sidePanel: { setPanelBehavior: api('sidePanel.setPanelBehavior', () => undefined) },
     tabs: {
       TAB_ID_NONE: -1,
@@ -225,6 +231,9 @@ function createHarness({ tabs = [], groups = [], storage = {}, session = { archi
   if (configureChrome) configureChrome(chrome);
   const context = vm.createContext({
     chrome, crypto: webcrypto, URL, structuredClone,
+    importScripts: (...files) => files.forEach((file) => vm.runInContext(
+      fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file }
+    )),
     console: { error: (...args) => errors.push(args), warn: (...args) => errors.push(args), log() {} },
     setTimeout: (callback, delay) => {
       const id = nextTimer++;

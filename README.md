@@ -9,6 +9,8 @@ A Chrome extension for saving, organizing, and restoring tab groups from the bro
 - Close selected open groups after adding them to a collection.
 - Restore a saved group or restore every group in a collection.
 - Automatically save a snapshot when an open tab group is closed.
+- Continuously save open-group changes, with periodic recovery for missed events.
+- Combine duplicate and near-duplicate saved groups while keeping their differing tabs.
 - Keep saved data in Chrome's local extension storage.
 
 ## Install
@@ -31,15 +33,35 @@ Use **Edit** on a collection to rename it, remove groups, or add open and saved 
 
 Groups closed outside the collection workflow are automatically added to **Saved groups** when they have tabs to archive.
 
+Open groups are automatically snapshotted as tabs change; you do not need to save manually before a normal browser or computer restart. Collection groups also refresh their saved contents while open. Recovery runs when the background worker starts and on a repeating one-minute browser alarm. The browser may delay alarms during sleep or heavy load. A storage failure keeps existing saved data and is reported when the sidebar next reads the archive; later browser activity or the recovery alarm retries saving.
+
+The archive lives in the same browser profile on this computer. It survives browser restarts, computer restarts, and extension reloads. It does not sync to another computer or browser profile. Uninstalling the extension removes its archive. Recovery can only recover writes the browser completed; a power failure before a write finishes can lose the latest edit. See Chrome's [storage documentation](https://developer.chrome.com/docs/extensions/reference/api/storage) and [alarm behavior](https://developer.chrome.com/docs/extensions/reference/api/alarms).
+
+### Duplicate groups
+
+Duplicate consolidation is automatic within **Saved groups** and separately within each collection, including existing archives on startup. Named collections remain separate. Live groups are not reorganized until you use the archive's save or open actions.
+
+Exact URL matches consolidate even if names, colors, or tab order differ. Near matches require at least two shared tabs and at least 80% overlap with the larger group. Groups with the same nonempty name can also match when each differs by at most one tab and at least two-thirds of their tabs overlap. A name or website domain alone does not cause a merge. Query parameters, fragments, HTTP versus HTTPS, and meaningful path differences stay distinct.
+
+The survivor keeps its name, color, and tab order, with additional tabs appended. Repeated copies of one URL are preserved up to the largest count in either source. Saved merge history prevents a chain of slightly different groups from gradually absorbing unrelated groups. Opening an already-live member of a merged entry adds missing saved pages before a restore can consume the archive.
+
 Opening an already-open collection group focuses its existing copy. Failed restores keep the saved entry and attempt to close tabs created by that attempt; the sidebar reports incomplete cleanup. If **Restore all** stops on an error, successful groups stay open and the remaining entries stay saved. Ungrouping tabs or moving a group between windows does not archive still-open tabs.
 
 If tabs created by a failed restore have been moved, ungrouped, or navigated, cleanup leaves those tabs open. Unsupported addresses, including external application links and temporary `blob:` addresses, are rejected before a collection save closes its selected tabs.
 
 ## Development
 
-Run `npm test` with Node.js 18 or newer. The dependency-free regression suite uses a simulated Chrome API and a small DOM harness for the shipped sidebar. It checks saving, restoration, concurrent events, storage failures, session recovery, worker startup, unavailable APIs, connection retries, stale UI replies, and collection-dialog recovery without touching browser tabs. Browser API failures and storage quota errors are injected; native layout, real worker termination, and browser-process crashes require browser testing.
+Run `npm test` with Node.js 18 or newer. The dependency-free regression suite uses a simulated Chrome API and a small DOM harness for the shipped sidebar. It includes 1,000 deterministic integration scenarios across ten workflow families, over 1,200 duplicate-matching cases, and focused failure and race regressions. These check autosave, restoration, concurrent events, storage failures, session recovery, worker startup, unavailable APIs, connection retries, stale UI replies, and collection-dialog recovery without touching your browser tabs.
 
-After changing the extension, reload it from `chrome://extensions` and reopen its side panel. For a browser smoke check, create a group with several tabs, save it to a collection, open it, change a tab, and close the group. Confirm that the collection contains the updated tabs in the correct order. Also check **Restore all** in a second window.
+Version 2.4.1 adds another 7,000 deterministic cases, bringing the main suite to 9,365 tests: 2,000 merge cases, 2,000 lifecycle cases, 2,000 transaction cases, and 1,000 sidebar schedules. Fixtures vary tab counts, identities, windows, URL semantics, repeated tabs, failure positions, and event ordering. The new cases check simple workflows through interrupted writes, rapid tab exchanges, native group-ID changes, reordered restart recovery, stale asynchronous replies, and malformed response identities. They reproduced and now guard fixes for restore-time navigation loss, replacement-event retry, stale group membership, collection handoff order, stalled window lookup, and ambiguous sidebar data.
+
+Run `npm run test:mutations` to check whether the tests detect ten deliberate faults in temporary source copies. Every unmodified control must pass, every modified source must remain syntactically valid, and each seeded fault must trigger a behavioral assertion. The script never edits the working extension. This checks test sensitivity to known faults; it does not establish that unknown faults are absent.
+
+For real Chromium integration checks with Node.js 20 or newer, run `npm ci`, `npx playwright install chromium`, then `npm run test:browser`. These checks use a disposable profile and local fixture pages. They exercise the actual extension, collection dialogs, merging, autosave, restore, a browser-process restart, an abrupt browser crash, exchanged tabs, and user navigation during restore setup. They do not access your normal browser profile. A real operating-system restart and power loss still require separate manual testing; passing tests cannot establish that any app has zero bugs.
+
+The same checks can run against an installed Chromium-based browser by setting `TAB_ARCHIVE_BROWSER_EXECUTABLE`. On macOS, the Comet command is `TAB_ARCHIVE_BROWSER_EXECUTABLE='/Applications/Comet.app/Contents/MacOS/Comet' npm run test:browser`. Phase 1 was verified with both bundled Chromium and the installed Comet browser using separate test profiles.
+
+After changing the extension, reload it from `chrome://extensions` (`comet://extensions` in Comet) and reopen its side panel. Version 2.4 adds the `alarms` permission for periodic recovery. For a browser smoke check, create a group with several tabs, save it to a collection, open it, change a tab, and close the group. Confirm that the collection contains the updated tabs in the correct order. Also check **Restore all** in a second window.
 
 ## Connection and recovery
 
@@ -55,3 +77,6 @@ If automatic archiving cannot initialize, valid saved entries remain readable an
 - `tabGroups`: read and recreate tab groups.
 - `sidePanel`: display the extension interface in Chrome's side panel.
 - `storage`: store snapshots and collections locally in the browser.
+- `alarms`: periodically retry automatic snapshots and recover missed group-close events.
+
+AI-based tab grouping is reserved for phase 2 and is not implemented in this release.

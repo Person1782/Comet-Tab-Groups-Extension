@@ -23,6 +23,9 @@ let archiveLoaded = false;
 let choicesReady = false;
 let statusRevision = 0;
 let statusKind = '';
+let statusMessage = '';
+let statusIsError = false;
+let serviceWarning = '';
 
 const readCommands = new Set(['getState', 'getChoices']);
 const connectionFailure = /receiving end does not exist|could not establish connection|message (?:port|channel) closed|message channel closed|asynchronous response.*channel closed/i;
@@ -48,7 +51,7 @@ async function sendCommand(action, payload = {}) {
     try {
       if (!globalThis.chrome?.runtime?.id) throw new Error('Extension context invalidated.');
       const request = chrome.runtime.sendMessage({ ...payload, type: 'tab-archive', action });
-      response = await (isRead ? withReadTimeout(request) : request);
+      response = await withCommandTimeout(request, isRead);
     } catch (error) {
       if (isRead && attempt < 2 && connectionFailure.test(errorMessage(error))) {
         await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
@@ -61,13 +64,16 @@ async function sendCommand(action, payload = {}) {
   }
 }
 
-async function withReadTimeout(request) {
+async function withCommandTimeout(request, isRead) {
   let timer;
   try {
     return await Promise.race([
       request,
       new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error('The archive is taking too long to respond. Wait a moment, then refresh.')), 15000);
+        timer = setTimeout(() => reject(new Error(isRead
+          ? 'The archive is taking too long to respond. Wait a moment, then refresh.'
+          : 'The archive is taking too long to confirm this action. It may have completed; refresh to check before trying again.')),
+        isRead ? 15000 : 30000);
       })
     ]);
   } finally {
@@ -95,9 +101,16 @@ function errorMessage(error) {
 function showStatus(message = '', isError = false, kind = 'action') {
   ++statusRevision;
   statusKind = message ? kind : '';
+  statusMessage = message;
+  statusIsError = isError;
+  renderStatus();
+}
+
+function renderStatus() {
+  const message = [statusMessage, serviceWarning].filter(Boolean).join(' ');
   statusElement.textContent = message;
   statusElement.hidden = !message;
-  statusElement.classList.toggle('error', isError);
+  statusElement.classList.toggle('error', statusIsError || Boolean(serviceWarning));
 }
 
 function updateControls() {
@@ -114,14 +127,25 @@ function updateControls() {
 }
 
 async function getWindowId() {
-  const window = await chrome.windows.getCurrent();
+  const window = await withCommandTimeout(chrome.windows.getCurrent(), true);
   if (!Number.isInteger(window?.id) || window.id < 0) throw new Error('The browser window is no longer available.');
   return window.id;
 }
 
-function validateGroups(groups) {
-  return Array.isArray(groups) && groups.every((group) => group && typeof group === 'object' &&
-    Array.isArray(group.tabs) && group.tabs.every((tab) => tab && typeof tab === 'object'));
+function isDataRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function hasUniqueIdentities(entries, key) {
+  return Array.isArray(entries) && entries.every((entry) => isDataRecord(entry) &&
+    typeof entry[key] === 'string' && entry[key].length > 0) &&
+    new Set(entries.map((entry) => entry[key])).size === entries.length;
+}
+
+function validateGroups(groups, requireIds = false) {
+  return Array.isArray(groups) && groups.every((group) => isDataRecord(group) &&
+    Array.isArray(group.tabs) && group.tabs.every(isDataRecord)) &&
+    (!requireIds || hasUniqueIdentities(groups, 'id'));
 }
 
 function renderArchiveUnavailable(element, message) {
@@ -139,15 +163,17 @@ async function refreshSavedGroups({ preserveStatus = false } = {}) {
   try {
     const state = await sendCommand('getState');
     if (sequence !== loadSequence) return false;
-    if (!validateGroups(state?.savedGroups) || !Array.isArray(state?.collections) ||
-        !state.collections.every((collection) => collection && validateGroups(collection.groups))) {
+    if (!validateGroups(state?.savedGroups, true) || !hasUniqueIdentities(state?.collections, 'id') ||
+        !state.collections.every((collection) => validateGroups(collection.groups, true))) {
       throw new Error('The archive returned invalid saved data. Reload the extension and try again.');
     }
     renderSavedGroups(state.savedGroups);
     renderCollections(state.collections);
     archiveLoaded = true;
-    if (revision === statusRevision && (!preserveStatus || statusKind !== 'action' || !statusElement.textContent)) {
-      showStatus(typeof state.warning === 'string' ? state.warning : '', Boolean(state.warning), 'service-warning');
+    if (revision === statusRevision) {
+      serviceWarning = typeof state.warning === 'string' ? state.warning : '';
+      if (preserveStatus && statusKind === 'action' && statusMessage) renderStatus();
+      else showStatus('', false, 'service-warning');
     }
     return true;
   } catch (error) {
@@ -157,7 +183,7 @@ async function refreshSavedGroups({ preserveStatus = false } = {}) {
       renderArchiveUnavailable(savedCollectionsElement, 'Collections could not be loaded.');
     }
     if (revision === statusRevision) {
-      const previous = preserveStatus && statusKind === 'action' ? statusElement.textContent : '';
+      const previous = preserveStatus && statusKind === 'action' ? statusMessage : '';
       showStatus(`${previous ? `${previous} ` : ''}Unable to load saved groups: ${errorMessage(error)}`,
         true, previous ? 'action' : 'load-error');
     }
@@ -434,8 +460,9 @@ async function loadCollectionChoices() {
     if (sequence !== dialogSequence || !collectionDialog.open) return;
     const choices = await sendCommand('getChoices', { windowId, collectionId: editingCollectionId });
     if (sequence !== dialogSequence || !collectionDialog.open) return;
-    if (!choices || !['collectionGroups', 'openGroups', 'savedGroups'].every((key) =>
-      validateGroups(choices[key]) && choices[key].every((group) => typeof group.key === 'string'))) {
+    const sections = ['collectionGroups', 'openGroups', 'savedGroups'];
+    if (!choices || !sections.every((key) => validateGroups(choices[key])) ||
+        !hasUniqueIdentities(sections.flatMap((key) => choices[key]), 'key')) {
       throw new Error('The archive returned invalid group choices. Refresh groups and try again.');
     }
     dialogWindowId = windowId;
