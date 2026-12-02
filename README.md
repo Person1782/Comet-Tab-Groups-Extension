@@ -12,6 +12,7 @@ A Chrome extension for saving, organizing, and restoring tab groups from the bro
 - Continuously save open-group changes, with periodic recovery for missed events.
 - Combine duplicate and near-duplicate saved groups while keeping their differing tabs.
 - Keep saved data in Chrome's local extension storage.
+- Neutral Comet-style interface with matching light and dark themes, consistent rounded corners, and reduced-motion support.
 
 ## Install
 
@@ -32,6 +33,8 @@ The archive is saved before tabs are closed. Tabs that navigate or move while sa
 Use **Edit** on a collection to rename it, remove groups, or add open and saved groups. Use **Open** on a group inside a collection to open just that group while keeping it in the collection. When you close the opened group, its saved tabs are refreshed in the collection. Use **Restore all** to reopen every group and consume the collection entries as they are restored. Use **Restore** on an individual saved group to reopen it. Delete controls remove a saved group or collection from the archive without closing any currently open tabs.
 
 Groups closed outside the collection workflow are automatically added to **Saved groups** when they have tabs to archive.
+
+The sidebar follows your browser's light or dark appearance. Version 2.5 adds a neutral palette, consistent 12px corners, and smooth transitions. Background archive updates keep expanded groups and keyboard focus in place. Animations respect the system's reduced-motion preference.
 
 Open groups are automatically snapshotted as tabs change; you do not need to save manually before a normal browser or computer restart. Collection groups also refresh their saved contents while open. Recovery runs when the background worker starts and on a repeating one-minute browser alarm. The browser may delay alarms during sleep or heavy load. A storage failure keeps existing saved data and is reported when the sidebar next reads the archive; later browser activity or the recovery alarm retries saving.
 

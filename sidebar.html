@@ -3,44 +3,49 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tab Groups</title>
+    <meta name="color-scheme" content="dark light">
+    <title>Saved tabs · Comet Tab Archive</title>
     <link rel="stylesheet" href="sidebar.css">
   </head>
   <body>
     <header class="header">
-      <div>
-        <p class="eyebrow">Archive</p>
-        <h1>Saved tabs</h1>
+      <div class="header-top">
+        <div class="header-title">
+          <svg class="app-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"></path></svg>
+          <h1>Saved tabs</h1>
+        </div>
+        <button id="refresh" class="icon-button" type="button" title="Refresh saved groups" aria-label="Refresh saved groups"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17"></path></svg></button>
       </div>
       <div class="header-actions">
-        <button id="save-window" class="command-button" type="button">New collection</button>
-        <button id="refresh" class="icon-button" type="button" title="Refresh saved groups" aria-label="Refresh saved groups">↻</button>
+        <button id="save-window" class="command-button" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New collection</button>
       </div>
     </header>
 
     <p id="archive-status" class="archive-status" role="status" aria-live="polite" hidden></p>
 
     <section class="saved-section" aria-labelledby="collections-heading">
-      <h2 id="collections-heading">Collections</h2>
+      <h2 id="collections-heading"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"></path></svg>Collections</h2>
       <div id="saved-collections" class="groups" aria-live="polite" aria-busy="true">
-        <p class="empty-state">Loading collections...</p>
+        <p class="empty-state loading-state">Loading collections…</p>
       </div>
     </section>
 
     <section class="saved-section" aria-labelledby="saved-heading">
-      <h2 id="saved-heading">Saved groups</h2>
+      <h2 id="saved-heading"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2"></rect><path d="M7 3h12a2 2 0 0 1 2 2v12M3 11h14"></path></svg>Saved groups</h2>
       <main id="saved-groups" class="groups" aria-live="polite" aria-busy="true">
-        <p class="empty-state">Loading saved groups...</p>
+        <p class="empty-state loading-state">Loading saved groups…</p>
       </main>
     </section>
 
     <dialog id="collection-dialog" aria-labelledby="collection-dialog-title">
       <form id="collection-form">
         <h2 id="collection-dialog-title" class="dialog-title">New collection</h2>
+        <p class="dialog-description">Keep related tab groups in one place.</p>
         <label for="collection-name">Collection name</label>
-        <input id="collection-name" name="name" type="text" maxlength="80" required>
+        <input id="collection-name" name="name" type="text" maxlength="80" placeholder="e.g. Research" autocomplete="off" required>
         <div id="collection-options" class="collection-options"></div>
         <button id="reload-collection" class="secondary-button" type="button">Refresh groups</button>
+        <p class="dialog-hint">Saving closes selected open groups and moves selected saved groups into this collection.</p>
         <p id="collection-error" class="collection-error" aria-live="polite"></p>
         <div class="dialog-actions">
           <button id="cancel-collection" class="secondary-button" type="button">Cancel</button>

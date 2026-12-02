@@ -30,17 +30,83 @@ let serviceWarning = '';
 const readCommands = new Set(['getState', 'getChoices']);
 const connectionFailure = /receiving end does not exist|could not establish connection|message (?:port|channel) closed|message channel closed|asynchronous response.*channel closed/i;
 
-const fallbackColors = {
-  grey: '#64748b',
-  blue: '#3b82f6',
-  red: '#ef4444',
-  yellow: '#eab308',
-  green: '#22c55e',
-  pink: '#ec4899',
-  purple: '#8b5cf6',
-  cyan: '#06b6d4',
-  orange: '#f97316'
-};
+// Keep cards stable across autosave reads so an update does not interrupt
+// keyboard navigation, collapse details, or replay entrance animations.
+const savedGroupCards = new Map();
+const collectionCards = new Map();
+
+function groupSignature(group) {
+  return [String(group.title || ''), group.tabs.map((tab) => [String(tab.title || ''), String(tab.url || '')])];
+}
+
+function focusableCardElements(container) {
+  return [...container.querySelectorAll('button'), ...container.querySelectorAll('summary')];
+}
+
+function revealCard(element, index) {
+  if (typeof element.animate !== 'function' || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+  element.animate([
+    { opacity: 0, transform: 'translateY(6px)' },
+    { opacity: 1, transform: 'translateY(0)' }
+  ], { duration: 260, delay: Math.min(index, 4) * 30, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
+}
+
+function reconcileCards(container, entries, cards, signatureFor, createCard, emptyMessage) {
+  const activeElement = document.activeElement;
+  const focusKey = focusableCardElements(container).includes(activeElement)
+    ? activeElement.getAttribute('data-focus-key') : null;
+  const nextCards = new Map();
+  const newCards = [];
+  for (const entry of entries) {
+    const signature = JSON.stringify(signatureFor(entry));
+    const previous = cards.get(entry.id);
+    const element = previous?.signature === signature ? previous.element : createCard(entry, previous?.element);
+    nextCards.set(entry.id, { element, signature });
+    if (!previous) newCards.push(element);
+  }
+
+  if (entries.length === 0) {
+    const current = container.children[0];
+    if (container.children.length !== 1 || current.className !== 'empty-state' || current.textContent !== emptyMessage) {
+      const emptyState = document.createElement('p');
+      emptyState.className = 'empty-state';
+      emptyState.textContent = emptyMessage;
+      container.replaceChildren(emptyState);
+    }
+  } else {
+    const elements = [...nextCards.values()].map((card) => card.element);
+    const keep = new Set(elements);
+    for (const child of Array.from(container.children)) if (!keep.has(child)) child.remove();
+    elements.forEach((element, index) => {
+      if (container.children[index] !== element) container.insertBefore(element, container.children[index] ?? null);
+    });
+  }
+
+  cards.clear();
+  for (const [id, card] of nextCards) cards.set(id, card);
+  if (focusKey) {
+    const replacement = focusableCardElements(container).find((element) => element.getAttribute('data-focus-key') === focusKey);
+    if (replacement && document.activeElement !== replacement) replacement.focus({ preventScroll: true });
+  }
+  newCards.forEach(revealCard);
+}
+
+function setActionKey(element, key) {
+  element.setAttribute('data-focus-key', key);
+  return element;
+}
+
+function createTabsList(tabs) {
+  const tabsList = document.createElement('ul');
+  tabsList.className = 'saved-tabs';
+  for (const tab of tabs) {
+    const item = document.createElement('li');
+    item.textContent = tab.title || tab.url;
+    item.title = tab.url || tab.title || '';
+    tabsList.append(item);
+  }
+  return tabsList;
+}
 
 async function sendCommand(action, payload = {}) {
   // Only reads can be retried: a disconnected response does not prove a
@@ -215,152 +281,136 @@ async function runAction(operation, successMessage) {
 }
 
 function renderSavedGroups(savedGroups) {
-  savedGroupsElement.replaceChildren();
+  reconcileCards(savedGroupsElement, savedGroups, savedGroupCards, groupSignature, createSavedGroupCard, 'No saved groups yet.');
+}
 
-  if (savedGroups.length === 0) {
-    const emptyState = document.createElement('p');
-    emptyState.className = 'empty-state';
-    emptyState.textContent = 'No saved groups yet.';
-    savedGroupsElement.append(emptyState);
-    return;
-  }
+function createSavedGroupCard(savedGroup) {
+  const section = document.createElement('section');
+  section.className = 'saved-group';
 
-  for (const savedGroup of savedGroups) {
-    const section = document.createElement('section');
-    section.className = 'saved-group';
-    section.style.setProperty('--group-color', fallbackColors[savedGroup.color] ?? fallbackColors.grey);
+  const header = document.createElement('div');
+  header.className = 'saved-group-header';
 
-    const header = document.createElement('div');
-    header.className = 'saved-group-header';
+  const details = document.createElement('div');
+  details.className = 'group-details';
+  const name = document.createElement('span');
+  name.className = 'saved-group-name';
+  name.textContent = savedGroup.title || 'Unnamed group';
+  name.title = name.textContent;
+  const count = document.createElement('span');
+  count.className = 'group-count';
+  count.textContent = `${savedGroup.tabs.length} tab${savedGroup.tabs.length === 1 ? '' : 's'}`;
+  details.append(name, count);
 
-    const name = document.createElement('span');
-    name.className = 'saved-group-name';
-    name.textContent = savedGroup.title || 'Unnamed group';
+  const restoreButton = setActionKey(document.createElement('button'), `saved:${savedGroup.id}:restore`);
+  restoreButton.className = 'restore-button';
+  restoreButton.type = 'button';
+  restoreButton.textContent = 'Restore';
+  restoreButton.addEventListener('click', () => runAction(
+    async () => sendCommand('restoreGroup', { groupId: savedGroup.id, windowId: await getWindowId() }),
+    'Group restored.'
+  ));
 
-    const restoreButton = document.createElement('button');
-    restoreButton.className = 'restore-button';
-    restoreButton.type = 'button';
-    restoreButton.textContent = 'Restore';
-    restoreButton.addEventListener('click', () => runAction(
-      async () => sendCommand('restoreGroup', { groupId: savedGroup.id, windowId: await getWindowId() }),
-      'Group restored.'
-    ));
+  const deleteButton = setActionKey(
+    createDeleteButton(`Delete ${savedGroup.title}`, () => deleteSavedGroup(savedGroup.id)), `saved:${savedGroup.id}:delete`
+  );
+  const actions = document.createElement('div');
+  actions.className = 'saved-actions';
+  actions.append(restoreButton, deleteButton);
 
-    const deleteButton = createDeleteButton(`Delete ${savedGroup.title}`, () => deleteSavedGroup(savedGroup.id));
-
-    const tabsList = document.createElement('ul');
-    tabsList.className = 'saved-tabs';
-    for (const tab of savedGroup.tabs) {
-      const item = document.createElement('li');
-      item.textContent = tab.title || tab.url;
-      tabsList.append(item);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'saved-actions';
-    actions.append(restoreButton, deleteButton);
-
-    header.append(name, actions);
-    section.append(header, tabsList);
-    savedGroupsElement.append(section);
-  }
+  header.append(details, actions);
+  section.append(header, createTabsList(savedGroup.tabs));
+  return section;
 }
 
 function renderCollections(collections) {
-  savedCollectionsElement.replaceChildren();
+  reconcileCards(savedCollectionsElement, collections, collectionCards,
+    (collection) => [String(collection.title || ''), collection.groups.map((group) => [group.id, groupSignature(group)])],
+    createCollectionCard, 'No collections yet.');
+}
 
-  if (collections.length === 0) {
-    const emptyState = document.createElement('p');
-    emptyState.className = 'empty-state';
-    emptyState.textContent = 'No collections yet.';
-    savedCollectionsElement.append(emptyState);
-    return;
-  }
+function createCollectionCard(collection, previous) {
+  const openGroups = new Set(previous ? Array.from(previous.querySelectorAll('details'))
+    .filter((element) => element.open).map((element) => element.getAttribute('data-group-id')) : []);
+  const section = document.createElement('section');
+  section.className = 'collection';
 
-  for (const collection of collections) {
-    const section = document.createElement('section');
-    section.className = 'collection';
+  const header = document.createElement('div');
+  header.className = 'collection-header';
 
-    const header = document.createElement('div');
-    header.className = 'collection-header';
+  const details = document.createElement('div');
+  details.className = 'collection-details';
 
-    const details = document.createElement('div');
-    details.className = 'collection-details';
+  const name = document.createElement('span');
+  name.className = 'saved-group-name';
+  name.textContent = collection.title;
+  name.title = name.textContent;
 
-    const name = document.createElement('span');
-    name.className = 'saved-group-name';
-    name.textContent = collection.title;
+  const count = document.createElement('span');
+  count.className = 'collection-count';
+  count.textContent = `${collection.groups.length} group${collection.groups.length === 1 ? '' : 's'}`;
 
-    const count = document.createElement('span');
-    count.className = 'collection-count';
-    count.textContent = `${collection.groups.length} group${collection.groups.length === 1 ? '' : 's'}`;
+  const restoreButton = setActionKey(document.createElement('button'), `collection:${collection.id}:restore`);
+  restoreButton.className = 'restore-button';
+  restoreButton.type = 'button';
+  restoreButton.textContent = 'Restore all';
+  restoreButton.addEventListener('click', () => runAction(
+    async () => sendCommand('restoreCollection', { collectionId: collection.id, windowId: await getWindowId() }),
+    'Collection restored.'
+  ));
 
-    const restoreButton = document.createElement('button');
-    restoreButton.className = 'restore-button';
-    restoreButton.type = 'button';
-    restoreButton.textContent = 'Restore all';
-    restoreButton.addEventListener('click', () => runAction(
-      async () => sendCommand('restoreCollection', { collectionId: collection.id, windowId: await getWindowId() }),
-      'Collection restored.'
+  const editButton = setActionKey(document.createElement('button'), `collection:${collection.id}:edit`);
+  editButton.className = 'secondary-button';
+  editButton.type = 'button';
+  editButton.textContent = 'Edit';
+  editButton.addEventListener('click', () => showCollectionDialog(collection));
+
+  const deleteButton = setActionKey(
+    createDeleteButton(`Delete ${collection.title}`, () => deleteCollection(collection.id)), `collection:${collection.id}:delete`
+  );
+
+  details.append(name, count);
+  const actions = document.createElement('div');
+  actions.className = 'saved-actions';
+  actions.append(editButton, restoreButton, deleteButton);
+  header.append(details, actions);
+  section.append(header);
+
+  for (const group of collection.groups) {
+    const groupDetails = document.createElement('details');
+    groupDetails.className = 'collection-group';
+    groupDetails.setAttribute('data-group-id', group.id);
+    groupDetails.open = openGroups.has(group.id);
+
+    const summary = setActionKey(document.createElement('summary'), `collection:${collection.id}:group:${group.id}:summary`);
+    summary.className = 'collection-group-summary';
+    summary.textContent = `${group.title || 'Unnamed group'} · ${group.tabs.length} tab${group.tabs.length === 1 ? '' : 's'}`;
+    summary.title = summary.textContent;
+
+    const openButton = setActionKey(document.createElement('button'), `collection:${collection.id}:group:${group.id}:open`);
+    openButton.className = 'restore-button';
+    openButton.type = 'button';
+    openButton.textContent = 'Open';
+    openButton.addEventListener('click', () => runAction(
+      async () => sendCommand('openCollectionGroup', {
+        collectionId: collection.id, groupId: group.id, windowId: await getWindowId()
+      }),
+      'Group opened.'
     ));
 
-    const editButton = document.createElement('button');
-    editButton.className = 'secondary-button';
-    editButton.type = 'button';
-    editButton.textContent = 'Edit';
-    editButton.addEventListener('click', () => showCollectionDialog(collection));
-
-    const deleteButton = createDeleteButton(`Delete ${collection.title}`, () => deleteCollection(collection.id));
-
-    details.append(name, count);
-    const actions = document.createElement('div');
-    actions.className = 'saved-actions';
-    actions.append(editButton, restoreButton, deleteButton);
-    header.append(details, actions);
-    section.append(header);
-
-    for (const group of collection.groups) {
-      const groupDetails = document.createElement('details');
-      groupDetails.className = 'collection-group';
-      groupDetails.style.setProperty('--group-color', fallbackColors[group.color] ?? fallbackColors.grey);
-
-      const summary = document.createElement('summary');
-      summary.className = 'collection-group-summary';
-      summary.textContent = `${group.title || 'Unnamed group'} · ${group.tabs.length} tab${group.tabs.length === 1 ? '' : 's'}`;
-
-      const tabsList = document.createElement('ul');
-      tabsList.className = 'saved-tabs';
-      for (const tab of group.tabs) {
-        const item = document.createElement('li');
-        item.textContent = tab.title || tab.url;
-        tabsList.append(item);
-      }
-
-      const openButton = document.createElement('button');
-      openButton.className = 'restore-button';
-      openButton.type = 'button';
-      openButton.textContent = 'Open';
-      openButton.addEventListener('click', () => runAction(
-        async () => sendCommand('openCollectionGroup', {
-          collectionId: collection.id, groupId: group.id, windowId: await getWindowId()
-        }),
-        'Group opened.'
-      ));
-
-      const deleteGroupButton = createDeleteButton(
-        `Delete ${group.title} from ${collection.title}`,
-        () => deleteCollectionGroup(collection.id, group.id)
-      );
-      deleteGroupButton.classList.add('collection-delete-button');
-      const groupActions = document.createElement('div');
-      groupActions.className = 'collection-group-actions';
-      groupActions.append(openButton, deleteGroupButton);
-      groupDetails.append(summary, tabsList, groupActions);
-      section.append(groupDetails);
-    }
-
-    savedCollectionsElement.append(section);
+    const deleteGroupButton = setActionKey(createDeleteButton(
+      `Delete ${group.title} from ${collection.title}`,
+      () => deleteCollectionGroup(collection.id, group.id)
+    ), `collection:${collection.id}:group:${group.id}:delete`);
+    deleteGroupButton.classList.add('collection-delete-button');
+    const groupActions = document.createElement('div');
+    groupActions.className = 'collection-group-actions';
+    groupActions.append(openButton, deleteGroupButton);
+    groupDetails.append(summary, createTabsList(group.tabs), groupActions);
+    section.append(groupDetails);
   }
+
+  return section;
 }
 
 function createDeleteButton(label, onClick) {
@@ -421,6 +471,7 @@ function renderCollectionChoices(choices, selectedKeys = null) {
 
       const title = document.createElement('span');
       title.textContent = `${group.title || 'Unnamed group'} (${group.tabs.length})`;
+      title.title = title.textContent;
 
       label.append(checkbox, title);
       fieldset.append(label);

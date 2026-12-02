@@ -280,3 +280,75 @@ test('action errors stay marked as errors when a separate autosave warning clear
   assert.doesNotMatch(harness.get('archive-status').textContent, /archiving is paused/);
   assert.equal(harness.get('archive-status').classList.contains('error'), true);
 });
+
+test('autosave reads keep unchanged cards, expanded groups and keyboard focus in place', async () => {
+  const state = {
+    savedGroups: [group('saved')],
+    collections: [{ id: 'project', title: 'Project', groups: [group('nested')] }]
+  };
+  const harness = await ready(createSidebar({ sendMessage: () => ({ ok: true, result: structuredClone(state) }) }));
+  const savedCard = harness.get('saved-groups').children[0];
+  const collectionCard = harness.get('saved-collections').children[0];
+  const expanded = collectionCard.querySelector('details');
+  expanded.open = true;
+  const open = expanded.querySelector('button');
+  open.focus();
+
+  // A fresh message object with an unrelated autosave timestamp should not
+  // recreate anything the user is currently reading or navigating.
+  state.savedGroups[0].updatedAt = 1234;
+  harness.changed();
+  await harness.flush();
+  assert.equal(harness.get('saved-groups').children[0], savedCard);
+  assert.equal(harness.get('saved-collections').children[0], collectionCard);
+  assert.equal(expanded.open, true);
+  assert.equal(harness.document.activeElement, open);
+});
+
+test('changed and reordered collections retain expanded groups and the corresponding focused control', async () => {
+  let state = {
+    savedGroups: [group('saved')],
+    collections: [{ id: 'project', title: 'Project', groups: [group('first'), group('second')] }]
+  };
+  const harness = await ready(createSidebar({ sendMessage: () => ({ ok: true, result: structuredClone(state) }) }));
+  const savedCard = harness.get('saved-groups').children[0];
+  const oldCollection = harness.get('saved-collections').children[0];
+  const expanded = oldCollection.querySelectorAll('details')[1];
+  expanded.open = true;
+  expanded.querySelector('button').focus();
+
+  state = { savedGroups: state.savedGroups, collections: [
+    { id: 'new', title: 'New collection', groups: [] },
+    { id: 'project', title: 'Renamed project', groups: [group('second', 'Updated research'), group('first')] }
+  ] };
+  harness.changed({ savedTabCollections: {} });
+  await harness.flush();
+  const updatedCollection = harness.get('saved-collections').children[1];
+  const updatedGroup = updatedCollection.querySelectorAll('details')[0];
+  assert.notEqual(updatedCollection, oldCollection);
+  assert.equal(updatedGroup.open, true);
+  assert.equal(updatedCollection.querySelectorAll('details')[1].open, false);
+  assert.equal(harness.document.activeElement, updatedGroup.querySelector('button'));
+  assert.equal(harness.get('saved-groups').children[0], savedCard);
+  assert.match(updatedCollection.textContent, /Renamed project/);
+  assert.match(updatedGroup.textContent, /Updated research/);
+});
+
+test('saved-card reordering keeps identity and focus and deleted cards do not linger', async () => {
+  let state = { savedGroups: [group('first'), group('second')], collections: [] };
+  const harness = await ready(createSidebar({ sendMessage: () => ({ ok: true, result: structuredClone(state) }) }));
+  const [first, second] = harness.get('saved-groups').children;
+  second.querySelector('button').focus();
+  state = { ...state, savedGroups: [group('second'), group('first')] };
+  harness.changed();
+  await harness.flush();
+  assert.equal(harness.get('saved-groups').children[0], second);
+  assert.equal(harness.get('saved-groups').children[1], first);
+  assert.equal(harness.document.activeElement, second.querySelector('button'));
+
+  state = { ...state, savedGroups: [group('second')] };
+  harness.changed();
+  await harness.flush();
+  assert.equal(harness.get('saved-groups').children.length, 1);
+  assert.equal(harness.get('saved-groups').children[0], second);
+});

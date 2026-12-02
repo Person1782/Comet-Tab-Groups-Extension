@@ -9,6 +9,7 @@ class Element {
     this.tagName = tagName.toLowerCase();
     this.document = document;
     this.children = [];
+    this.parentNode = null;
     this.attributes = {};
     this.listeners = new Map();
     this.style = { setProperty() {} };
@@ -30,10 +31,34 @@ class Element {
       contains: (name) => this.className.split(/\s+/).includes(name)
     };
   }
-  set textContent(value) { this.content = String(value); this.children = []; }
+  set textContent(value) {
+    for (const child of [...this.children]) child.remove();
+    this.content = String(value);
+  }
   get textContent() { return this.content + this.children.map((child) => child.textContent).join(''); }
-  append(...children) { this.children.push(...children); }
-  replaceChildren(...children) { this.content = ''; this.children = children; }
+  contains(element) { return element === this || this.children.some((child) => child.contains(element)); }
+  append(...children) { for (const child of children) this.insertBefore(child, null); }
+  insertBefore(child, reference) {
+    if (child === reference) return child;
+    child.remove();
+    const index = reference === null ? this.children.length : this.children.indexOf(reference);
+    if (index < 0) throw new Error('Reference node is not a child');
+    this.children.splice(index, 0, child);
+    child.parentNode = this;
+    return child;
+  }
+  remove() {
+    if (!this.parentNode) return;
+    if (this.contains(this.document.activeElement)) this.document.activeElement = null;
+    const siblings = this.parentNode.children;
+    siblings.splice(siblings.indexOf(this), 1);
+    this.parentNode = null;
+  }
+  replaceChildren(...children) {
+    for (const child of [...this.children]) child.remove();
+    this.content = '';
+    this.append(...children);
+  }
   setAttribute(name, value) {
     this.attributes[name] = String(value);
     if (name === 'class') this.className = String(value);
