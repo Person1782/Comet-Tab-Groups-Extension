@@ -1,0 +1,37 @@
+// Synthetic-training prototype for independent evidence before a group merge.
+globalThis.LocalSemanticCheck = (() => {
+  const {net,cols,mu,sd} = MODEL;
+  const layer = (key,x,act) => net[key+'.weight'].map((row,i) => {
+    let v=net[key+'.bias'][i];for(let j=0;j<x.length;j++)v+=row[j]*x[j];return act?v/(1+Math.exp(-v)):v;
+  });
+  const sigmoid=x=>1/(1+Math.exp(-x));
+  function scores(rows,edges,features){
+    if(!rows.every(r=>r.vector.e5))return null;
+    const n=rows.length,sim=Array.from({length:n},()=>new Float32Array(n));
+    const h=Array.from({length:n},()=>Array(n)),s=h.map(v=>v.slice());
+    for(const {i,j} of edges){let x=0,a=rows[i].vector.e5,b=rows[j].vector.e5;for(let k=0;k<a.length;k++)x+=a[k]*b[k];sim[i][j]=sim[j][i]=x;}
+    const stats=sim.map((r,i)=>{const p=Array.from(r).filter((_,j)=>j!==i).sort((a,b)=>b-a);return [p[0],p[Math.min(1,p.length-1)],(p[(p.length-1)>>1]+p[p.length>>1])/2];});
+    for(const [k,{i,j}] of edges.entries()){
+      const raw=sim[i][j],x=cols.map(c=>features[k][c]);x.push(raw);
+      for(let a=0;a<3;a++){const l=raw-stats[i][a],r=raw-stats[j][a];x.push(Math.min(l,r),Math.max(l,r));}
+      const v=x.map((value,c)=>Math.max(-7,Math.min(7,(value-mu[c])/sd[c])));const body=layer('enc.1.0',layer('enc.0.0',v,true),true);
+      h[i][j]=h[j][i]=body;s[i][j]=s[j][i]=layer('factors',body,false).map(t=>Math.max(-8,Math.min(8,t)));
+    }
+    const table=Array.from({length:n},()=>new Float32Array(n)),width=6;
+    for(const {i,j} of edges){
+      const first=Array(width).fill(-10),second=first.slice(),mean=Array(width).fill(0),separate=mean.slice(),contrast=mean.slice();
+      for(let k=0;k<n;k++)if(i!==k&&j!==k){
+        for(let a=0;a<width;a++){
+          const x=s[i][k][a],y=s[j][k][a],lo=Math.min(x,y),hi=Math.max(x,y);
+          if(lo>first[a]){second[a]=first[a];first[a]=lo;}else if(lo>second[a])second[a]=lo;
+          mean[a]+=sigmoid(lo)/Math.max(1,n-2);separate[a]=Math.max(separate[a],sigmoid(hi)-sigmoid(lo));
+          contrast[a]=Math.max(contrast[a],hi-lo);
+        }
+      }
+      const context=[...h[i][j],...first,...second,...mean,...separate,...contrast];
+      table[i][j]=table[j][i]=layer('base',h[i][j],false)[0]+layer('refine.1',layer('refine.0.0',context,true),false)[0];
+    }
+    return table;
+  }
+  return {scores};
+})();

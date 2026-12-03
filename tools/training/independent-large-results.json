@@ -1,0 +1,196 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "large",
+  "banks": {
+    "large": "e499b93fcb20eac40a21065e60f78d28d5f6d0fa877797856620aab717eb0845"
+  },
+  "browserVersion": "159.0.8154.6",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "runtime_sha256": {
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-open.js": "5752d8ade7c832364cecb205fa190a3f55a54423d079351bb95ee09048f2c198",
+    "project-model.js": "88bab6546f6f6d449f67588b75449f033cda0e106ea42fa3b346d6acd86097d8",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "window_ids_sha256": "edfcdd15560f308ac1778c36c5cd5e94381cf8ea4eb7aa9d4885175989088090",
+  "input_sha256": "f811ec4672491a96d2bbbf36285bbec6df350ed1cf67b90f541c544ae9d9a0b0",
+  "strings_encoded": 2722,
+  "families": {
+    "large": {
+      "windows": 4,
+      "allPairs": {
+        "tp": 1126,
+        "fp": 43,
+        "fn": 66,
+        "tn": 60573,
+        "tabs": 660,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.963216,
+        "micro_recall": 0.944631,
+        "micro_f1": 0.953833
+      },
+      "emailToReferencePairs": {
+        "tp": 12,
+        "fp": 4,
+        "fn": 0,
+        "tn": 1280,
+        "tabs": 660,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.75,
+        "micro_recall": 1,
+        "micro_f1": 0.857143
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 660,
+          "relatedTabs": 648,
+          "withCorrectCompanion": 639,
+          "groupedTabs": 650,
+          "withUnrelatedCompanion": 40,
+          "withOnlyCorrectCompanions": 610,
+          "withEveryCorrectCompanionOnly": 559
+        },
+        "gmailThreads": {
+          "tabAppearances": 8,
+          "relatedTabs": 4,
+          "withCorrectCompanion": 4,
+          "groupedTabs": 8,
+          "withUnrelatedCompanion": 4,
+          "withOnlyCorrectCompanions": 4,
+          "withEveryCorrectCompanionOnly": 4
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 648,
+          "relatedTabs": 644,
+          "withCorrectCompanion": 635,
+          "groupedTabs": 642,
+          "withUnrelatedCompanion": 36,
+          "withOnlyCorrectCompanions": 606,
+          "withEveryCorrectCompanionOnly": 555
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 4,
+          "withCorrectCompanion": 4,
+          "groupedTabs": 8,
+          "withUnrelatedCompanion": 4,
+          "withOnlyCorrectCompanions": 4,
+          "withEveryCorrectCompanionOnly": 4
+        }
+      }
+    }
+  },
+  "perWindow": [
+    {
+      "id": "stress-103-forward",
+      "tabs": 103,
+      "duplicate_proposals": 0,
+      "tp": 144,
+      "fp": 13,
+      "fn": 6,
+      "tn": 5090,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "assigned": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-103-reversed",
+      "tabs": 103,
+      "duplicate_proposals": 0,
+      "tp": 144,
+      "fp": 13,
+      "fn": 6,
+      "tn": 5090,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "assigned": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-227-forward",
+      "tabs": 227,
+      "duplicate_proposals": 0,
+      "tp": 418,
+      "fp": 11,
+      "fn": 28,
+      "tn": 25194,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "assigned": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-227-reversed",
+      "tabs": 227,
+      "duplicate_proposals": 0,
+      "tp": 420,
+      "fp": 6,
+      "fn": 26,
+      "tn": 25199,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "assigned": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    }
+  ]
+}

@@ -215,3 +215,26 @@ dialog::backdrop { background: #0008; animation: backdrop-in var(--motion) ease 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, .collection-group::details-content { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.project-panel {
+  margin: 16px 12px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.project-hint, .sort-feedback, .sort-results {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#sort-now { width: 100%; }
+.sort-feedback:empty { display: none; }
+#sort-recent { margin-top: 8px; }
+#sort-recent summary { width: fit-content; color: var(--muted); font-size: 12px; cursor: pointer; }
+.sort-results { max-height: 180px; padding: 0; overflow-y: auto; list-style: none; }
+.sort-results li { padding: 6px 0; }
+.sort-results strong { display: block; font-weight: 550; color: var(--text); }

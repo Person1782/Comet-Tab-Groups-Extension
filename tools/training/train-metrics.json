@@ -1,0 +1,399 @@
+{
+  "seed": 285,
+  "train_pairs_used": 147200,
+  "train_pairs_available": 147520,
+  "documents": 20678,
+  "document_fingerprint": "d8446d7d2faf64c649705fa83c275e5db8605626f8808e3ded13af9442d92811",
+  "source_sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+  "candidate_sha256": "b2d3db23f98513642ed91d9a7c5e97707bee8edf33bdaee6e6f130dd23a84361",
+  "split_pair_counts": {
+    "train": 147520,
+    "validation": 29594,
+    "test": 29596,
+    "challenge": 100
+  },
+  "epochs": 14,
+  "selected_epoch": 13,
+  "ffn_input_channels": 96,
+  "final_block_parameters_trained": 37632,
+  "learning_rate": 0.017,
+  "objective": "Class-balanced cosine logistic loss with upstream representation retention",
+  "scope": "sixth transformer block output FFN rows and LayerNorm gain/bias; original tokenizer and graph operators unchanged",
+  "validation_trace": [
+    {
+      "epoch": 1,
+      "train_loss": 0.836312,
+      "validation_roc_auc": 0.92788
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.518874,
+      "validation_roc_auc": 0.91594
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.433681,
+      "validation_roc_auc": 0.91882
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.448853,
+      "validation_roc_auc": 0.92909
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.427231,
+      "validation_roc_auc": 0.94062
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.376509,
+      "validation_roc_auc": 0.9502
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.329076,
+      "validation_roc_auc": 0.95668
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.304007,
+      "validation_roc_auc": 0.96054
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.298234,
+      "validation_roc_auc": 0.9628
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.298067,
+      "validation_roc_auc": 0.96423
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.294457,
+      "validation_roc_auc": 0.96516
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.285748,
+      "validation_roc_auc": 0.96568
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.274441,
+      "validation_roc_auc": 0.96584
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.263483,
+      "validation_roc_auc": 0.96575
+    }
+  ],
+  "post_quantization": {
+    "upstream": {
+      "validation": {
+        "all": {
+          "pairs": 29594,
+          "positives": 14797,
+          "threshold": 0.325344,
+          "roc_auc": 0.9365,
+          "balanced_accuracy": 0.8696
+        },
+        "text_resolvable": {
+          "pairs": 29440,
+          "positives": 14720,
+          "threshold": 0.325344,
+          "roc_auc": 0.93962,
+          "balanced_accuracy": 0.87154
+        },
+        "behavior_ambiguous": {
+          "pairs": 154,
+          "positives": 77,
+          "threshold": 0.325344,
+          "roc_auc": 0.5,
+          "balanced_accuracy": 0.5
+        },
+        "text_neighbor_retrieval": {
+          "anchors": 2944,
+          "top_one": 0.9966,
+          "mean_reciprocal_rank": 0.99813
+        },
+        "accuracy_by_pair_kind": {
+          "behavior_ambiguous": {
+            "pairs": 154,
+            "accuracy": 0.5
+          },
+          "intent_positive": {
+            "pairs": 14720,
+            "accuracy": 0.81046
+          },
+          "random_negative": {
+            "pairs": 3456,
+            "accuracy": 0.97367
+          },
+          "same_domain": {
+            "pairs": 5376,
+            "accuracy": 0.94122
+          },
+          "same_form": {
+            "pairs": 2944,
+            "accuracy": 0.88995
+          },
+          "same_host": {
+            "pairs": 2944,
+            "accuracy": 0.91135
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "pairs": 29596,
+          "positives": 14798,
+          "threshold": 0.325344,
+          "roc_auc": 0.89931,
+          "balanced_accuracy": 0.81504
+        },
+        "text_resolvable": {
+          "pairs": 29440,
+          "positives": 14720,
+          "threshold": 0.325344,
+          "roc_auc": 0.90168,
+          "balanced_accuracy": 0.81671
+        },
+        "behavior_ambiguous": {
+          "pairs": 156,
+          "positives": 78,
+          "threshold": 0.325344,
+          "roc_auc": 0.5,
+          "balanced_accuracy": 0.5
+        },
+        "text_neighbor_retrieval": {
+          "anchors": 2944,
+          "top_one": 0.99083,
+          "mean_reciprocal_rank": 0.99469
+        },
+        "accuracy_by_pair_kind": {
+          "behavior_ambiguous": {
+            "pairs": 156,
+            "accuracy": 0.5
+          },
+          "intent_positive": {
+            "pairs": 14720,
+            "accuracy": 0.70095
+          },
+          "random_negative": {
+            "pairs": 3456,
+            "accuracy": 0.98409
+          },
+          "same_domain": {
+            "pairs": 5376,
+            "accuracy": 0.94029
+          },
+          "same_form": {
+            "pairs": 2944,
+            "accuracy": 0.88281
+          },
+          "same_host": {
+            "pairs": 2944,
+            "accuracy": 0.90727
+          }
+        }
+      },
+      "challenge": {
+        "all": {
+          "pairs": 100,
+          "positives": 30,
+          "threshold": 0.325344,
+          "roc_auc": 0.89524,
+          "balanced_accuracy": 0.76429
+        },
+        "text_resolvable": {
+          "pairs": 100,
+          "positives": 30,
+          "threshold": 0.325344,
+          "roc_auc": 0.89524,
+          "balanced_accuracy": 0.76429
+        },
+        "authored": {
+          "pairs": 100,
+          "positives": 30,
+          "threshold": 0.325344,
+          "roc_auc": 0.89524,
+          "balanced_accuracy": 0.76429
+        },
+        "text_neighbor_retrieval": {
+          "anchors": 54,
+          "top_one": 0.85185,
+          "mean_reciprocal_rank": 0.91667
+        },
+        "accuracy_by_pair_kind": {
+          "authored": {
+            "pairs": 100,
+            "accuracy": 0.83
+          }
+        }
+      }
+    },
+    "fine_tuned": {
+      "validation": {
+        "all": {
+          "pairs": 29594,
+          "positives": 14797,
+          "threshold": 0.478045,
+          "roc_auc": 0.96304,
+          "balanced_accuracy": 0.89829
+        },
+        "text_resolvable": {
+          "pairs": 29440,
+          "positives": 14720,
+          "threshold": 0.478045,
+          "roc_auc": 0.96569,
+          "balanced_accuracy": 0.90037
+        },
+        "behavior_ambiguous": {
+          "pairs": 154,
+          "positives": 77,
+          "threshold": 0.478045,
+          "roc_auc": 0.5,
+          "balanced_accuracy": 0.5
+        },
+        "text_neighbor_retrieval": {
+          "anchors": 2944,
+          "top_one": 0.9983,
+          "mean_reciprocal_rank": 0.99915
+        },
+        "accuracy_by_pair_kind": {
+          "behavior_ambiguous": {
+            "pairs": 154,
+            "accuracy": 0.5
+          },
+          "intent_positive": {
+            "pairs": 14720,
+            "accuracy": 0.8856
+          },
+          "random_negative": {
+            "pairs": 3456,
+            "accuracy": 0.95833
+          },
+          "same_domain": {
+            "pairs": 5376,
+            "accuracy": 0.89156
+          },
+          "same_form": {
+            "pairs": 2944,
+            "accuracy": 0.90115
+          },
+          "same_host": {
+            "pairs": 2944,
+            "accuracy": 0.92154
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "pairs": 29596,
+          "positives": 14798,
+          "threshold": 0.478045,
+          "roc_auc": 0.92897,
+          "balanced_accuracy": 0.84924
+        },
+        "text_resolvable": {
+          "pairs": 29440,
+          "positives": 14720,
+          "threshold": 0.478045,
+          "roc_auc": 0.93119,
+          "balanced_accuracy": 0.85109
+        },
+        "behavior_ambiguous": {
+          "pairs": 156,
+          "positives": 78,
+          "threshold": 0.478045,
+          "roc_auc": 0.5,
+          "balanced_accuracy": 0.5
+        },
+        "text_neighbor_retrieval": {
+          "anchors": 2944,
+          "top_one": 0.99015,
+          "mean_reciprocal_rank": 0.99421
+        },
+        "accuracy_by_pair_kind": {
+          "behavior_ambiguous": {
+            "pairs": 156,
+            "accuracy": 0.5
+          },
+          "intent_positive": {
+            "pairs": 14720,
+            "accuracy": 0.78431
+          },
+          "random_negative": {
+            "pairs": 3456,
+            "accuracy": 0.9647
+          },
+          "same_domain": {
+            "pairs": 5376,
+            "accuracy": 0.90234
+          },
+          "same_form": {
+            "pairs": 2944,
+            "accuracy": 0.90014
+          },
+          "same_host": {
+            "pairs": 2944,
+            "accuracy": 0.90897
+          }
+        }
+      },
+      "challenge": {
+        "all": {
+          "pairs": 100,
+          "positives": 30,
+          "threshold": 0.478045,
+          "roc_auc": 0.89381,
+          "balanced_accuracy": 0.79524
+        },
+        "text_resolvable": {
+          "pairs": 100,
+          "positives": 30,
+          "threshold": 0.478045,
+          "roc_auc": 0.89381,
+          "balanced_accuracy": 0.79524
+        },
+        "authored": {
+          "pairs": 100,
+          "positives": 30,
+          "threshold": 0.478045,
+          "roc_auc": 0.89381,
+          "balanced_accuracy": 0.79524
+        },
+        "text_neighbor_retrieval": {
+          "anchors": 54,
+          "top_one": 0.90741,
+          "mean_reciprocal_rank": 0.95062
+        },
+        "accuracy_by_pair_kind": {
+          "authored": {
+            "pairs": 100,
+            "accuracy": 0.82
+          }
+        }
+      }
+    }
+  },
+  "passed_export_gate": true,
+  "environment": {
+    "python": "3.9.6",
+    "platform": "Darwin arm64",
+    "torch": "2.6.0",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.19.2",
+    "numpy": "1.26.4",
+    "tokenizers": "0.20.3"
+  },
+  "corpus_file_sha256": {
+    "challenge.jsonl.gz": "73cfd56dfecfbca2d6a8dbd22dc50c3beffff0b975efa7ab7e4107e4d37d09bf",
+    "documents.jsonl.gz": "04a47b339a134d55b7ffe2642588c36c251a07e3339ef6c29e4bf7b3fe1e11c0",
+    "pairs.jsonl.gz": "ddfdd1e55fa864da5eaaad7797b832c6518f3feb8008dddf979349f18c6bd63c"
+  }
+}

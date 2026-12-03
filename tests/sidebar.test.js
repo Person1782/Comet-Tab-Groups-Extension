@@ -1,6 +1,51 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createSidebar, actionButton, ready, deferred, group, choices, emptyState } = require('./sidebar-harness');
+const { readFileSync } = require('node:fs');
+const { runInNewContext } = require('node:vm');
+
+test('a newly opened sorter sidebar reloads a stale single-window worker before offering controls', async () => {
+  const h = await ready(createSidebar());
+  h.document.getElementById = h.get;
+  let reloads = 0;
+  h.chrome.runtime.reload = () => { reloads++; };
+  const oldStatus = {enabled: false, notes: [], assignments: [], summary: 'Choose a regular browser window.'};
+  h.respond(() => ({ok: true, result: oldStatus}));
+  runInNewContext(readFileSync(require.resolve('../project-panel.js'), 'utf8'), {chrome: h.chrome, document: h.document});
+  await h.flush();
+  assert.equal(reloads, 1);
+  assert.equal(h.get('sort-now').disabled, true);
+  assert.equal(h.get('sort-enabled'), null);
+  assert.match(h.get('sort-feedback').textContent, /Updating/);
+  h.changed({projectSortBusy: {}}, 'session');
+  await h.flush();
+  assert.equal(reloads, 1);
+  assert.equal(h.commands.some(({action}) => action === 'sortNow'), false);
+});
+
+test('sort is always visible and only a button click requests grouping', async () => {
+  const h = await ready(createSidebar());
+  h.document.getElementById = h.get;
+  const pending = deferred();
+  h.respond((message) => message.type === 'tab-archive' ? {ok: true, result: emptyState()} :
+    message.action === 'sortNow' ? pending.promise : {ok: true, result: {mode: 'on-demand', running: false, assignments: [], summary: ''}});
+  runInNewContext(readFileSync(require.resolve('../project-panel.js'), 'utf8'), {chrome: h.chrome, document: h.document});
+  await h.flush();
+  assert.equal(h.get('sort-enabled'), null);
+  const button = h.get('sort-now');
+  assert.equal(button.hidden, false);
+  assert.equal(button.disabled, false);
+  assert.equal(h.commands.filter((m) => m.action === 'sortNow').length, 0);
+  await h.fire(button);
+  assert.equal(button.disabled, true);
+  await h.fire('refresh');
+  assert.equal(button.disabled, true, 'an archive refresh cannot re-enable a busy sort');
+  assert.equal(h.commands.filter((m) => m.action === 'sortNow').length, 1);
+  pending.resolve({ok: true, result: {running: false, assignments: [], summary: 'Sorted two tabs.'}});
+  await h.flush();
+  assert.equal(button.disabled, false);
+  assert.match(h.get('sort-feedback').textContent, /Sorted two tabs/);
+});
 
 test('sidebar renders empty archives and clears loading indicators', async () => {
   const harness = await ready(createSidebar());
@@ -94,7 +139,8 @@ test('mutation clicks are deduplicated, never retried, and an uncertain result r
   await harness.fire(restore);
   await harness.fire(restore);
   assert.equal(harness.commands.filter((message) => message.action === 'restoreGroup').length, 1);
-  assert.ok(harness.document.querySelectorAll('button').every((button) => button.disabled));
+  const archiveButtons = harness.document.querySelectorAll('button').filter((button) => button.id !== 'sort-now');
+  assert.ok(archiveButtons.every((button) => button.disabled));
   pending.reject(new Error('The message port closed before a response was received.'));
   await harness.flush();
   assert.match(harness.get('archive-status').textContent, /may have completed/);

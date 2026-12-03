@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "test:browser": "node --test tests/browser-smoke.cjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser-smoke.cjs tests/project-browser.cjs",
     "test:mutations": "node tests/mutation-check.cjs"
   },
   "devDependencies": {

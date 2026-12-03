@@ -1,30 +1,94 @@
 # Comet Tab Archive
 
-A Chrome extension for saving, organizing, and restoring tab groups from the browser side panel.
+Sort the tabs in each browser window by what you’re working on, then save and restore groups from Comet’s side panel. **Sort all tabs** runs on one click. The language models, page analysis and grouping run on your device and work offline.
 
-## Features
+A hackathon registration, judging rules and an email about the demo can belong together across three websites. Two products on the same shopping site can belong to different projects. The sorter uses the page contents and how you move between tabs to make that call. Its hardest case is an unfamiliar project whose references are missing. [First-click accuracy](#first-click-accuracy) · [Test case index](tests/README.md) · [Training data](#training-data)
 
-- Save open tab groups as individual saved groups.
-- Combine selected open and saved groups into named collections.
-- Close selected open groups after adding them to a collection.
-- Restore a saved group or restore every group in a collection.
-- Automatically save a snapshot when an open tab group is closed.
-- Continuously save open-group changes, with periodic recovery for missed events.
-- Combine duplicate and near-duplicate saved groups while keeping their differing tabs.
-- Keep saved data in Chrome's local extension storage.
-- Neutral Comet-style interface with matching light and dark themes, consistent rounded corners, and reduced-motion support.
+## Install and use
 
-## Install
+1. Clone the repository or download and extract its GitHub ZIP. Keep the whole folder, including `vendor/`, which contains the offline models.
+2. Open `comet://extensions` in Comet or `chrome://extensions` in Chrome. Enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
+3. Open the extension from the toolbar. Click **Sort all tabs** to group eligible tabs in each regular browser window. Tabs stay in their original windows. An uncertain tab can stay ungrouped and be reconsidered on the next click.
 
-Requires Chrome 114 or newer, or a Chromium-based browser that implements the tab-group, session-storage, and side-panel APIs.
+The extension requires Chrome 114 or newer, or a Chromium-based browser that implements its tab-group, storage and side-panel APIs. Loading the unpacked extension requires no build step. The side panel follows the browser’s light or dark appearance, uses consistent rounded corners and respects reduced-motion settings.
 
-1. Download or clone this project.
-2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**.
-4. Select **Load unpacked** and choose this project folder.
-5. Select the extension icon to open the side panel.
+## First-click accuracy
 
-## Use
+Version **3.4.4** exceeded 90% precision and recall on the main general and Gmail benchmarks. On a separate set of **108 previously unseen windows**, it recovered **89.57%** of intended pairs, and **70.85%** of the pairs it formed were correct. All evaluation windows contain fictional browsing activity.
+
+Each row starts with empty groups and scores one call to the shipped planner. **Precision** measures how many proposed pairs belonged together. **Recall** measures how many intended pairs the sorter found. Putting an unrelated tab in a group of four creates four wrong pairs. **Exact windows** counts whole windows in which every tab had the intended companions, including tabs meant to stay alone.
+
+| Evaluation | Windows | Pair precision | Pair recall | Exact windows |
+| --- | ---: | ---: | ---: | ---: |
+| Main general browsing set | 1,000 | 96.95% | 95.21% | 622 |
+| Main Gmail-rich set | 200 | 94.88% | 93.09% | 115 |
+| ↳ Gmail thread to external page in those same windows | 200 | 96.51% | 92.98% | — |
+| Original regression set | 96 | 96.68% | 90.08% | 38 |
+| Illustrated examples | 6 | 100.00% | 100.00% | 6 |
+| Previously unseen project set | 108 | 70.85% | 89.57% | 30 |
+| ↳ Gmail thread to external page in those same windows | 108 | 67.30% | 93.45% | — |
+
+On the unseen set, **107 of 108** Gmail threads with a matching reference found at least one. **54 of 108** threads that should have stayed alone also joined a group. The 108 windows recombine 182 authored inputs covering 32 new activities and distractions. They include mixed-language pages, lookalike projects and unrelated tab switches. The model was frozen before this set was scored. [Unseen cases and scoring method](tools/training/fourth-confirmation.md) · [Intended groups and observed placements](tools/training/data/confirmation-344) · [Per-window scores](tools/training/fourth-first-click-results.json)
+
+The original 96-window baseline had 37.79% recall as first reported and 38.55% when replayed with corrected UTF-8 text. Two other development regression sets contain 410 and 360 windows. On the latter set’s 120 general windows, recall reached 98.99% while precision fell to 71.88%. Two large-window checks (103 and 227 tabs, both orders) grouped the radiation-therapy thread with exactly its three references in all four replays. These benchmarks feed the offline browser the extracted page text and usage signals. Separate browser tests click the real button, read fixture pages and check native tab groups. [Release comparisons](tools/training/first-click-results.md) · [Main results and placements](tools/training/release-344-canonical/method.md) · [Additional regressions and large windows](tools/training/release-344-independent/method.md)
+
+## What the extension reads and keeps
+
+| Signal | How it is used | Where it goes |
+| --- | --- | --- |
+| Open tab titles, URLs and page text | On a sort, the page reader takes up to 1,800 characters of readable text from each accessible page. When an excerpt is unavailable, the planner can still use the title, URL and other available signals. | Page excerpts and model vectors are processed on the device. The reader skips forms, editable fields and embedded frames. |
+| Open Gmail conversations | The reader uses the subject and up to three recent expanded messages. It skips mailbox listings, editable drafts, and text Gmail marks as quoted replies or signatures. | The sorter reads visible thread content through the open page. Training uses separately authored fictional messages. |
+| Tab activity | Recent visits, repeated switches in a focused window and which tab opened another can resolve ambiguous pages. Visit and switch counts lose half their weight in 12 hours. Last-viewed recency has a four-hour half-life. | Visit and switch records and the latest sort summary stay in browser-session storage. The extension requests no browsing-history permission. |
+| Groups and archive | Existing groups provide examples of your projects. The archive stores saved tab titles, URLs, group names and collections for restoring them. | The archive and hashed manual ungroup preferences stay in the browser profile’s local extension storage. |
+
+Pinned tabs, private windows and browser settings pages are skipped. Page access follows the browser’s site-access controls. The bundled MiniLM model compares the meaning of titles and excerpts. For windows of up to 72 eligible tabs, the sorter can also use a multilingual E5 model to distinguish nearby projects. Bundled translation models handle French and Spanish excerpts. The inference runtime loads its files from the extension itself. [Page reader](page-content.js) · [Usage and sorting](project-sorter.js) · [Permissions and network policy](manifest.json) · [Model sources and licenses](vendor/THIRD_PARTY.md)
+
+## Training data
+
+The datasets were built from authored page titles, excerpts and fictional emails. Generators assemble these into browsing windows, assign expected groups and singletons, and simulate recent visits, switches and opener links. A document can recur across different windows. The published case counts describe distinct scenarios, and all training runs use synthetic observations.
+
+| Training stage | What was used | Data and method |
+| --- | --- | --- |
+| Initial MiniLM adaptation | 14,728 training tab records and 147,520 labeled training pair examples across 46 purposes. A separately written challenge has 54 documents and 100 pairs. | [Corpus and label schema](tools/training/DATASET.md) · [Generator](tools/training/generate_corpus.py) · [Fine-tuning](tools/training/train-notes.md) |
+| Continued MiniLM training | 10,000 distinct training windows, each contributing six related and six unrelated pairs. Another 1,000 validation and 1,000 test windows were reserved. | [Windows](tools/training/data/versions.jsonl.gz) · [Window audit](tools/training/versions-audit.json) · [Training and reproduction](tools/training/versions-training.md) |
+| General and Gmail grouping | **10,000 additional general and 2,000 additional Gmail training windows**, with 144,000 labeled pairs, 3,712 distinct training threads and 58 purposes. A validation set and a test set each contain a further 1,000 general and 200 Gmail windows. These labels train models that score purposes, pairs and groups using MiniLM’s representations. | [Documents, labels and windows](tools/training/data/transfer) · [Split and overlap audit](tools/training/data/transfer/audit.json) · [Training recipe](tools/training/transfer-training.md) |
+| Unfamiliar and neighboring projects | 4,600 further training windows for recognizing specific tasks and missing references. A later webpage scorer used 28 additional tasks with three authored pages each, reserving six tasks for calibration. | [Unfamiliar-project data and fit](tools/training/open-purpose-training.md) · [Multilingual scoring](tools/training/e5/model-and-evaluation.md) · [Webpage training and calibration](tools/training/web-boundaries/method.md) |
+
+Positive labels link pages serving the same activity, including related pages on different sites. Difficult negatives include unrelated products from the same store, assigned English reading beside leisure reading, a hackathon beside a social event, and a clinic bill beside a radiation-therapy research email. For ambiguous supplies, some examples change the simulated switching behavior while keeping the text fixed. The grouping target is the underlying activity. [Subject and activity catalog](tools/training/corpus_catalog.py) · [General and Gmail catalog](tools/training/transfer_catalog.py) · [Six readable example windows with expected groups](tools/training/first-click-examples.json)
+
+To inspect an individual training case, run this from the repository root. The case includes tab IDs, intended groups, distractors and simulated activity. Look up each ID in the neighboring `documents.jsonl.gz` for its title and body.
+
+```sh
+python3 - <<'PYTHON'
+import gzip, json
+with gzip.open("tools/training/data/transfer/versions.jsonl.gz", "rt") as windows:
+    print(json.dumps(json.loads(next(windows)), indent=2))
+PYTHON
+```
+
+## Tests and reproduction
+
+The [test case index](tests/README.md) links every executable suite and fixture. It covers sorting and archiving, including fragmented History groups, hackathons across sites, project-specific purchases, Gmail with missing or misleading references, permission failures, simultaneous tab operations and recovery after a browser restart. For 3.4.4, **9,473 Node tests and all 16 Comet browser test entries passed**. The mutation checker caught **10 of 10 deliberate faults** in temporary code copies. The browser suites use disposable profiles.
+
+Run these from the repository root with Node.js 20 or newer. The last two commands download the test browser if needed and run the integration suite. To test an installed Comet instead, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its executable path and run `npm run test:browser`.
+
+```sh
+npm ci
+npm test
+npm run test:mutations
+npx playwright install chromium
+npm run test:browser
+```
+
+To verify the main report without rerunning model inference, compare its counts against all 1,302 archived first-click placements. The [native benchmark instructions](tools/training/release-344-canonical/method.md) also show how to rerun inference with the bundled model. The [unseen-project instructions](tools/training/fourth-confirmation.md) include the source passages, data generator and replay command.
+
+```sh
+node tools/training/e5/audit_native.cjs \
+  tools/training/release-344-canonical/results.json \
+  tools/training/release-344-canonical/placements.json.gz
+```
+
+## Saving and restoring groups
 
 Select **New collection**, enter a name, and choose one or more groups. Open groups are taken from the current browser window. Saving the collection closes selected open groups and moves selected saved groups out of the saved-groups list into the collection.
 
@@ -34,37 +98,21 @@ Use **Edit** on a collection to rename it, remove groups, or add open and saved 
 
 Groups closed outside the collection workflow are automatically added to **Saved groups** when they have tabs to archive.
 
-The sidebar follows your browser's light or dark appearance. Version 2.5 adds a neutral palette, consistent 12px corners, and smooth transitions. Background archive updates keep expanded groups and keyboard focus in place. Animations respect the system's reduced-motion preference.
+Open groups are automatically snapshotted as tabs change. These snapshots support recovery after a browser or computer restart. Collection groups also refresh their saved contents while open. Recovery runs when the background worker starts and on a repeating one-minute browser alarm. The browser may delay alarms during sleep or heavy load. A storage failure keeps existing saved data and appears in the sidebar on its next read. Later browser activity or the recovery alarm retries saving.
 
-Open groups are automatically snapshotted as tabs change; you do not need to save manually before a normal browser or computer restart. Collection groups also refresh their saved contents while open. Recovery runs when the background worker starts and on a repeating one-minute browser alarm. The browser may delay alarms during sleep or heavy load. A storage failure keeps existing saved data and is reported when the sidebar next reads the archive; later browser activity or the recovery alarm retries saving.
-
-The archive lives in the same browser profile on this computer. It survives browser restarts, computer restarts, and extension reloads. It does not sync to another computer or browser profile. Uninstalling the extension removes its archive. Recovery can only recover writes the browser completed; a power failure before a write finishes can lose the latest edit. See Chrome's [storage documentation](https://developer.chrome.com/docs/extensions/reference/api/storage) and [alarm behavior](https://developer.chrome.com/docs/extensions/reference/api/alarms).
+The archive lives in the same browser profile on this computer. It survives browser restarts, computer restarts, and extension reloads. It does not sync to another computer or browser profile. Uninstalling the extension removes its archive. A power failure can lose an edit if the browser has yet to finish writing it. See Chrome's [storage documentation](https://developer.chrome.com/docs/extensions/reference/api/storage) and [alarm behavior](https://developer.chrome.com/docs/extensions/reference/api/alarms).
 
 ### Duplicate groups
 
-Duplicate consolidation is automatic within **Saved groups** and separately within each collection, including existing archives on startup. Named collections remain separate. Live groups are not reorganized until you use the archive's save or open actions.
+Duplicate consolidation is automatic within **Saved groups** and separately within each collection, including existing archives on startup. Named collections remain separate. Consolidating duplicate archive entries preserves the live groups in your browser.
 
 Exact URL matches consolidate even if names, colors, or tab order differ. Near matches require at least two shared tabs and at least 80% overlap with the larger group. Groups with the same nonempty name can also match when each differs by at most one tab and at least two-thirds of their tabs overlap. A name or website domain alone does not cause a merge. Query parameters, fragments, HTTP versus HTTPS, and meaningful path differences stay distinct.
 
 The survivor keeps its name, color, and tab order, with additional tabs appended. Repeated copies of one URL are preserved up to the largest count in either source. Saved merge history prevents a chain of slightly different groups from gradually absorbing unrelated groups. Opening an already-live member of a merged entry adds missing saved pages before a restore can consume the archive.
 
-Opening an already-open collection group focuses its existing copy. Failed restores keep the saved entry and attempt to close tabs created by that attempt; the sidebar reports incomplete cleanup. If **Restore all** stops on an error, successful groups stay open and the remaining entries stay saved. Ungrouping tabs or moving a group between windows does not archive still-open tabs.
+Opening an already-open collection group focuses its existing copy. Failed restores keep the saved entry and attempt to close tabs created by that attempt. The sidebar reports incomplete cleanup. If **Restore all** stops on an error, successful groups stay open and the remaining entries stay saved. Ungrouping tabs or moving a group between windows does not archive still-open tabs.
 
 If tabs created by a failed restore have been moved, ungrouped, or navigated, cleanup leaves those tabs open. Unsupported addresses, including external application links and temporary `blob:` addresses, are rejected before a collection save closes its selected tabs.
-
-## Development
-
-Run `npm test` with Node.js 18 or newer. The dependency-free regression suite uses a simulated Chrome API and a small DOM harness for the shipped sidebar. It includes 1,000 deterministic integration scenarios across ten workflow families, over 1,200 duplicate-matching cases, and focused failure and race regressions. These check autosave, restoration, concurrent events, storage failures, session recovery, worker startup, unavailable APIs, connection retries, stale UI replies, and collection-dialog recovery without touching your browser tabs.
-
-Version 2.4.1 adds another 7,000 deterministic cases, bringing the main suite to 9,365 tests: 2,000 merge cases, 2,000 lifecycle cases, 2,000 transaction cases, and 1,000 sidebar schedules. Fixtures vary tab counts, identities, windows, URL semantics, repeated tabs, failure positions, and event ordering. The new cases check simple workflows through interrupted writes, rapid tab exchanges, native group-ID changes, reordered restart recovery, stale asynchronous replies, and malformed response identities. They reproduced and now guard fixes for restore-time navigation loss, replacement-event retry, stale group membership, collection handoff order, stalled window lookup, and ambiguous sidebar data.
-
-Run `npm run test:mutations` to check whether the tests detect ten deliberate faults in temporary source copies. Every unmodified control must pass, every modified source must remain syntactically valid, and each seeded fault must trigger a behavioral assertion. The script never edits the working extension. This checks test sensitivity to known faults; it does not establish that unknown faults are absent.
-
-For real Chromium integration checks with Node.js 20 or newer, run `npm ci`, `npx playwright install chromium`, then `npm run test:browser`. These checks use a disposable profile and local fixture pages. They exercise the actual extension, collection dialogs, merging, autosave, restore, a browser-process restart, an abrupt browser crash, exchanged tabs, and user navigation during restore setup. They do not access your normal browser profile. A real operating-system restart and power loss still require separate manual testing; passing tests cannot establish that any app has zero bugs.
-
-The same checks can run against an installed Chromium-based browser by setting `TAB_ARCHIVE_BROWSER_EXECUTABLE`. On macOS, the Comet command is `TAB_ARCHIVE_BROWSER_EXECUTABLE='/Applications/Comet.app/Contents/MacOS/Comet' npm run test:browser`. Phase 1 was verified with both bundled Chromium and the installed Comet browser using separate test profiles.
-
-After changing the extension, reload it from `chrome://extensions` (`comet://extensions` in Comet) and reopen its side panel. Version 2.4 adds the `alarms` permission for periodic recovery. For a browser smoke check, create a group with several tabs, save it to a collection, open it, change a tab, and close the group. Confirm that the collection contains the updated tabs in the correct order. Also check **Restore all** in a second window.
 
 ## Connection and recovery
 
@@ -72,14 +120,8 @@ If the sidebar reports that the background service is unavailable (including “
 
 A failed read replaces the initial loading message with recovery instructions and preserves any archive already displayed. **Refresh groups** in a collection dialog reloads available groups while keeping the name and selections that still exist. Actions that change the archive are not automatically retried after a lost response, because the action might already have completed.
 
-If automatic archiving cannot initialize, valid saved entries remain readable and deletable so storage space can be freed. A warning remains until tracking can resume. Invalid tracking data is preserved and reported rather than silently overwritten. Do not uninstall the extension to fix a connection issue: uninstalling removes its local archive.
+If automatic archiving cannot initialize, valid saved entries remain readable and deletable so storage space can be freed. A warning remains until tracking can resume. Invalid tracking data is preserved and reported rather than silently overwritten. Reloading preserves the local archive. Uninstalling removes it.
 
 ## Permissions
 
-- `tabs`: read tab titles and URLs, create tabs when restoring, and close selected tabs when saving a collection.
-- `tabGroups`: read and recreate tab groups.
-- `sidePanel`: display the extension interface in Chrome's side panel.
-- `storage`: store snapshots and collections locally in the browser.
-- `alarms`: periodically retry automatic snapshots and recover missed group-close events.
-
-AI-based tab grouping is reserved for phase 2 and is not implemented in this release.
+The extension uses `tabs` and `tabGroups` to inspect and place open tabs and to save and restore groups. It uses `scripting` and HTTP(S) site access to read excerpts from permitted open pages, `sidePanel` for the interface, `storage` for the archive and session records, and `alarms` for archive recovery. Grouping runs when you click **Sort all tabs**. [Extension manifest](manifest.json)

@@ -1,0 +1,44 @@
+// Learned cosine metric over the bundled MiniLM's normalized, pooled vectors.
+// Reproduce weights with tools/training/train_transfer_metric.py.
+globalThis.LocalPairMetric = (() => {
+  const inputWidth = 384;
+  const rank = __RANK__;
+  const rawFraction = __RAW__;
+  const encoded = '__WEIGHTS__';
+  const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0));
+  const view = new DataView(bytes.buffer);
+  const weights = new Float32Array(inputWidth * rank);
+  for (let i = 0; i < weights.length; i++) weights[i] = view.getFloat32(i * 4, true);
+  const projected = new WeakMap();
+
+  function project(vector) {
+    if (!vector || vector.length !== inputWidth) return null;
+    if (projected.has(vector)) return projected.get(vector);
+    const out = new Float32Array(rank + inputWidth);
+    let norm = 0;
+    for (let r = 0; r < rank; r++) {
+      let value = 0;
+      for (let i = 0; i < inputWidth; i++) value += vector[i] * weights[r * inputWidth + i];
+      out[r] = value;
+      norm += value * value;
+    }
+    const scale = Math.sqrt(1 - rawFraction) / (Math.sqrt(norm) || 1);
+    for (let r = 0; r < rank; r++) out[r] *= scale;
+    // Input vectors are L2 normalized by LocalSemantic.embed.
+    const baseScale = Math.sqrt(rawFraction);
+    for (let i = 0; i < inputWidth; i++) out[rank + i] = vector[i] * baseScale;
+    projected.set(vector, out);
+    return out;
+  }
+
+  function score(a, b) {
+    const x = project(a);
+    const y = project(b);
+    if (!x || !y) return 0;
+    let sum = 0;
+    for (let i = 0; i < x.length; i++) sum += x[i] * y[i];
+    return Math.max(-1, Math.min(1, sum));
+  }
+
+  return Object.freeze({ project, score, dimension: rank + inputWidth, cutoff: __CUTOFF__ });
+})();

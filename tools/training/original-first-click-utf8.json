@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "tp": 909,
+    "fp": 568,
+    "fn": 1449,
+    "tn": 14852,
+    "tabs": 1849,
+    "duplicate_proposals": 1,
+    "exact": 0,
+    "micro_precision": 0.615437,
+    "micro_recall": 0.385496,
+    "micro_f1": 0.474055
+  },
+  "browserVersion": "159.0.8154.6",
+  "model_sha256": "ef8919c21a9c8aced28e60ba912168b8f5b591f2131e772ea0adfb1116aad845",
+  "runtime_sha256": {
+    "project-model.js": "c11a2eff6d2293643ff8258397379a8a04f7443847e713e71386f4be1aa22b70",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "local-semantic.js": "1a3ee616bd66ed7db0df6f6aef635c7eaddacd62a76d6b9f2f7e3b9d659c8f74",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "window_ids_sha256": "364d399713d2d64bac1e25269ad6e235196100269db04a186d137a539dec07cb",
+  "input_sha256": "1f311334774af29bff8239ae4aac58471754a91ce6250cfaf25f04484f09774b",
+  "strings_encoded": 2150
+}

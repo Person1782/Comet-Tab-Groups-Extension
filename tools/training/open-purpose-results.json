@@ -1,0 +1,180 @@
+{
+  "method": "Prospective synthetic open-purpose experiments. All new supervised fitting used train rows. Authored catalog purposes marked development are held out from the new pair/availability fit. Earlier broad-purpose classifier included the catalog. Fine-project development scenarios were freshly written, with 22 disjoint topics and no reuse of evaluation sentences.",
+  "encoder_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "source_catalog_sha256": "ee28e192c2ade8fbabbef27e131d8f8fe48e363fd3f4da53cd6ae9b8cd226413",
+  "original_transfer_windows_sha256": "dd8a5852fe871ef8ae0810cdf76ff01122c65d8c611ad27b18b92982619f167a",
+  "original_transfer_docs_sha256": "d3e955016a9589e5e8a2104df22c54b4e7a9df76611a622ada2749526576ce56",
+  "deployed_model_sha256": "5752d8ade7c832364cecb205fa190a3f55a54423d079351bb95ee09048f2c198",
+  "new_corpus": {
+    "train-authors": {
+      "windows": 2800,
+      "documents": 1095,
+      "purposes": 43,
+      "cold_windows": 1818
+    },
+    "train-tasks": {
+      "windows": 1800,
+      "documents": 80,
+      "purposes": 16,
+      "cold_windows": 1174
+    },
+    "dev-authors": {
+      "windows": 320,
+      "documents": 385,
+      "purposes": 15,
+      "cold_windows": 213
+    },
+    "dev-tasks": {
+      "windows": 420,
+      "documents": 110,
+      "purposes": 22,
+      "cold_windows": 267
+    }
+  },
+  "training_windows": {
+    "train-authors": 2800,
+    "train-tasks": 1800,
+    "train-corpus-fresh-general": 417,
+    "train-corpus-fresh-email": 125
+  },
+  "observations": {
+    "pair": {
+      "features": 47,
+      "available_rows": 469930,
+      "fit_rows": 175000,
+      "majority_positive_rows": 64282,
+      "distinct_training_windows_observed_in_fit": 5142
+    },
+    "availability": {
+      "features": 95,
+      "available_rows": 208438,
+      "fit_rows": 208438,
+      "majority_positive_rows": 32023
+    }
+  },
+  "availability_additional_old_training": {
+    "email_train_windows": 2000,
+    "missing_one_project": 2000,
+    "unrelated_only": 2000
+  },
+  "training_file_sha256": {
+    "availability.npz": "2ad7f221567829559c3e2e8a14a81eec9708359a234161b5c7d0d29b8b092363",
+    "dev-authors.jsonl.gz": "d79d8eb5024d493eda0fff8484f23fe30f1f285af4c5f36dbe77765fa483a4aa",
+    "dev-tasks.jsonl.gz": "fba4fbc1c9979c756cf7d288e462224607ca441d308cec344774d482ba1c1058",
+    "documents.jsonl.gz": "624a68b304dc11965babc4dd892ae701c147a2b20d7d171c00bf6ee6a0328c45",
+    "independent-projects.txt": "4f2c9981f82fa555c08308312338d7dfe0af31067d5b0aca49fcc0d627764164",
+    "pair-training-windows.json.gz": "f79bec7d032646e80e85d7ebc5f6fa710b56154a3199bf641e69183f1b13fb1b",
+    "pair.npz": "4d7aa47dbb4d23ff0e3c3456331fdd79b82f7962818b12bd43275096420f563f",
+    "train-authors.jsonl.gz": "08cb92f4547252d095daf8429249655bba0d29c6a78a3177d0ba0635a2df6691",
+    "train-tasks.jsonl.gz": "2f6ce0f4819827388f6f5d8959b534c665416e8b3f1f31bd32eb2cda6622cac1"
+  },
+  "validation": {
+    "dev-authors": {
+      "tp": 4291,
+      "fp": 110,
+      "fn": 586,
+      "precision": 0.975006,
+      "recall": 0.879844
+    },
+    "dev-authors/mail": {
+      "tp": 2497,
+      "fp": 60,
+      "fn": 386,
+      "precision": 0.976535,
+      "recall": 0.866112
+    },
+    "dev-tasks": {
+      "tp": 3502,
+      "fp": 932,
+      "fn": 2404,
+      "precision": 0.789806,
+      "recall": 0.592956
+    },
+    "dev-tasks/mail": {
+      "tp": 2038,
+      "fp": 422,
+      "fn": 1472,
+      "precision": 0.828455,
+      "recall": 0.580627
+    },
+    "previous-general-matched": {
+      "tp": 22383,
+      "fp": 790,
+      "fn": 1478,
+      "precision": 0.965909,
+      "recall": 0.938058
+    },
+    "fresh-general-matched": {
+      "tp": 16798,
+      "fp": 469,
+      "fn": 325,
+      "precision": 0.972838,
+      "recall": 0.98102
+    },
+    "fresh-email-matched": {
+      "tp": 2821,
+      "fp": 128,
+      "fn": 139,
+      "precision": 0.956595,
+      "recall": 0.953041
+    },
+    "fresh-email-matched/mail": {
+      "tp": 1980,
+      "fp": 58,
+      "fn": 98,
+      "precision": 0.971541,
+      "recall": 0.952839
+    },
+    "fresh-email-missing": {
+      "tp": 2301,
+      "fp": 124,
+      "fn": 115,
+      "precision": 0.948866,
+      "recall": 0.952401
+    },
+    "fresh-email-missing/mail": {
+      "tp": 1568,
+      "fp": 63,
+      "fn": 74,
+      "precision": 0.961373,
+      "recall": 0.954933
+    },
+    "fresh-email-unrelated": {
+      "tp": 424,
+      "fp": 83,
+      "fn": 26,
+      "precision": 0.836292,
+      "recall": 0.942222
+    },
+    "fresh-email-unrelated/mail": {
+      "tp": 0,
+      "fp": 13,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null
+    }
+  },
+  "qualitative_controls": {
+    "native_first_sort": "The synthetic radiation-study email and two physics references were assigned Medical physics. The billing thread and Gmail inbox stayed out.",
+    "protected_live_projects": "The native estuary-survey project kept the genuine mail. Conrad and VEX supplies were assigned separately.",
+    "missing_reference": "The unrelated email-only pair stayed separate, with or without an unrelated accessibility reference.",
+    "small_independent_projects_strict_pr": {
+      "development_10": [
+        0.973,
+        0.904
+      ],
+      "disjoint_10": [
+        0.9,
+        0.904
+      ],
+      "close_8": [
+        0.891,
+        0.921
+      ],
+      "four_competing": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

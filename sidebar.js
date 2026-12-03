@@ -180,7 +180,9 @@ function renderStatus() {
 }
 
 function updateControls() {
-  for (const button of document.querySelectorAll('button')) button.disabled = mutationPending;
+  for (const button of document.querySelectorAll('button')) {
+    if (button.id !== 'sort-now') button.disabled = mutationPending;
+  }
   for (const input of collectionForm.querySelectorAll('input')) {
     input.disabled = mutationPending || (choicesLoading && input.type === 'checkbox');
   }

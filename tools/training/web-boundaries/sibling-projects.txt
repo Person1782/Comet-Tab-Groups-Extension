@@ -1,0 +1,112 @@
+reef surveys
+Planning belt transects|Stretch the marked rope across the reef crest before counting herbivores in each strip.
+Underwater census field card|Record parrotfish and surgeonfish seen within two metres of either side of the survey tape.
+Comparing grazer density|Standardize each diver's tally by the length and width of the strip surveyed.
+reef nursery
+Attaching coral fragments|Use small cement plugs for the growing tips and leave a gap between the nursery branches.
+Weekly outplant checks|Count which transplanted colonies remain attached and record tissue loss around each base.
+Cleaning suspended frames|Clear turf algae from the ropes that support the young staghorn colonies.
+bindery repair
+Sewing loose signatures|The leaves still form folded sections. Reattach the broken sewing at the kettle stitch.
+Rebuilding a book spine|Lift the old cloth with a spatula before adding a thin layer of Japanese tissue along the back.
+Checking joint strength|Open the repaired volume on a cradle to test the hinge without stressing the newly sewn gatherings.
+printing registration
+Aligning two ink layers|The second impression sits two millimetres to the left of the first colour along the lower edge.
+Press pin setup|Fit tabs to the sheet so each new pass on the screen bed returns to its starting point.
+Comparing overlap marks|Inspect the little crosshairs at the margins after pulling a test sheet in both inks.
+espresso hydraulic repair
+Pump makes a loud rattling noise|The group head only drips even when the reservoir is full. Check for air in the inlet hose.
+Measuring brew pressure|A blind basket and a portafilter gauge can show whether the bypass valve opens prematurely.
+Backflush test|Watch the water return line when you engage the espresso pump against the blank filter.
+espresso recipe
+Dialling in a lighter roast|A slower shot left the washed beans pleasantly sweet. Compare the ratio at the same basket dose.
+Grind notebook|Keep eighteen grams in the portafilter and measure how many seconds it takes to collect forty grams.
+Tasting the next pull|Record acidity, body and bitterness for each change to grind setting and beverage yield.
+storm drain mapping
+Finding culvert outlets|Follow the roadside ditch down to the pipe beneath the footpath and record the outfall coordinates.
+Elevation survey notes|Tie each inlet grate and outlet invert into the same benchmark before drawing the drainage profile.
+Catchment sketch|The contour lines explain which street inlets feed the buried collector toward the stream.
+tidal prediction
+Fitting harmonic constituents|Use the M2 and S2 components to fit the oscillation in the harbour gauge record.
+Making a tide table|Look for successive local highs after correcting the measured sea levels to chart datum.
+Spring and neap range|Compare the amplitudes around new moon with the smaller excursions at quadrature.
+sprinter starts
+Block spacing session|An extra shoe length between the pedals helped the runner push through the first two strides.
+Ten metre split review|Compare the hand release frame to the instant the athlete's torso crosses the first timing beam.
+Drive phase coaching|Film the early acceleration from the side and check the angle of the shin at ground contact.
+track relay passes
+A safer baton exchange|The outgoing runner leaves when the approaching teammate reaches the small check mark.
+Handoff zone video|Stop the recording when the stick changes hands and compare the position with the painted triangles.
+Four by one practice|Try a slightly longer run-up for the third leg so both runners match speed through the changeover.
+orchard irrigation
+Calculating emitter discharge|Collect water from the drippers in jars for ten minutes and compare the volume along the lateral.
+Checking the pressure regulator|The trees at the bottom of the slope get more water. Measure the supply at each end of the line.
+Moisture probe placement|Put sensors within the wetted bulb under adjacent fruit trees to adjust the next watering cycle.
+orchard grafting
+Matching the cambium|At least one green edge of the scion must line up with the cut surface of the rootstock.
+Cleft graft notebook|Trim the dormant apple twig into a wedge before seating it in the split stem.
+Removing the wrapping|Check for a healed union and swelling buds before loosening the tape around the join.
+radio antenna matching
+SWR sweep results|The return loss stays lowest below our operating frequency. Shorten the radiator slightly and remeasure.
+Smith chart workshop|Move from the feed point impedance toward fifty ohms by adjusting the shunt capacitor.
+Checking the feed line|Put the dummy load at the far end of the coax before blaming the aerial for reflected power.
+radio direction finding
+Taking a second bearing|Walk to another trail junction and turn the loop for the deepest null in the beacon.
+Locating the hidden transmitter|Plot each compass heading on the field map. The intersecting lines narrow the search area.
+Fox hunt log|Use the attenuator when the signal fills the receiver even with the directional aerial pointed away.
+brick repointing
+Choosing a lime mortar|The new joint should stay softer than the masonry. Match the old sand grading before mixing.
+Raking out the joints|Remove loose material to a consistent depth and dampen the old brick edges before packing the bed.
+Tooling the finished wall|Brush the fresh joints after they take a thumbprint and protect the repairs while they cure.
+mosaic layout
+Arranging the tesserae|Dry lay the coloured pieces along the curved outline so the gaps stay about the same width.
+Face mounting a panel|Apply paper to the front of the pattern before moving the design onto the thinset.
+Selecting a grout colour|Fill a sample board of glass tiles with light and dark mixes to see which separates the figures.
+crane migration count
+Dawn watch datasheet|Log groups leaving the roost and their compass direction in five-minute intervals.
+Avoiding duplicate flocks|Have observers compare timestamps before adding together birds counted from adjacent lookouts.
+Passage rate graph|Plot the hourly totals of southbound flights against wind direction at each observation post.
+bird song identification
+Spectrogram annotation|The final downward whistle follows two short rising notes. Mark the phrase on the frequency plot.
+Comparing dawn recordings|Filter out low wind noise before listening for the repeated call of the territorial male.
+Field microphone settings|Keep enough headroom for a sudden loud trill and save an unclipped sample for the reference library.
+sail trim
+Reading the telltales|The windward yarn lifts first when the skipper pinches too high. Ease the sheet or bear away slightly.
+Jib lead position|Move the car one hole aft to flatten the clew while watching the leech twist.
+Upwind tuning notes|Compare heel and boat speed after tightening the halyard in the afternoon gusts.
+sail seam repair
+Patching a torn panel|Round the corners of the Dacron patch so a loose edge will not peel under load.
+Restitching the leech|Use UV-resistant thread along the damaged zigzag and spread the fabric flat before feeding it.
+Inspecting a chafed batten pocket|Look for worn stitching and reinforce the end of the sleeve with a second layer of cloth.
+well level measurement
+Using an electric water level tape|Lower the probe down the casing until the sounder first signals contact and read from the reference notch.
+Drawing a drawdown curve|Subtract the static level from successive readings after switching on the test pump.
+Aquifer recovery worksheet|Plot the rising head against elapsed time since pumping stopped at the observation well.
+well water chemistry
+Preparing sample bottles|Rinse the sampling port, measure conductivity and fill clean bottles before sending them to the lab.
+Nitrate results by depth|Compare the dissolved nitrogen concentrations across the shallow and deep monitoring points.
+Field blank protocol|Carry a bottle of laboratory water to check for contamination during groundwater sample handling.
+ceramic glaze testing
+Firing a line blend|Label each test tile with its proportion of feldspar before arranging the series on the kiln shelf.
+Pinholes on the blue surface|Repeat the firing with a short soak near peak temperature to let bubbles escape the glassy coating.
+Reading cone performance|Compare the melt on each vertical test tile after recording how far the witness cone bent.
+throwing a narrow neck
+Opening the clay cylinder|Leave enough thickness near the rim to support the later collaring step.
+Shaping the bottle shoulder|Pull the wall evenly, then compress the upper opening with both hands while the wheel turns slowly.
+Trimming a foot ring|Return the leather-hard vessel to the wheel and cut away the extra clay beneath the rounded body.
+insect light trap
+Choosing a sheet for night sampling|Suspend a white cloth behind the ultraviolet lamp so landing moths are easy to photograph.
+Checking trap catch|Empty the collection box before sunrise and log the species with the night's temperature.
+Attraction by wavelength|Compare insects arriving at the two lamps while holding sampling time constant.
+insect emergence calendar
+Accumulating degree days|Subtract the developmental base from the average daily temperature before summing the heat units.
+Timing apple pest emergence|Use the first sustained catch as biofix and estimate the date of egg hatch from the thermal total.
+Comparing spring phenology|Plot bud break and larval appearance against cumulative warmth at the orchard station.
+ship manifest transcription
+Reading arrival lists|The port clerk's cursive makes the final surname difficult. Compare the repeated letterforms elsewhere in the passenger register.
+Indexing steerage passengers|Record the original name, age and destination exactly as printed on each line of the arrival sheet.
+Reconciling duplicate entries|Compare embarkation dates and the ship name to distinguish travelers with the same initials.
+coastal chart symbols
+Understanding soundings|Depth figures refer to the chart datum. Inspect the units printed beside the scale before plotting a route.
+Buoyage quiz|Identify the lateral and cardinal marks on this training chart and the safe side to pass each one.
+Plotting a safe approach|Compare the charted shoals with vessel draught and mark the transit leading into the harbour.

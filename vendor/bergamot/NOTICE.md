@@ -1,0 +1,5 @@
+# Local French and Spanish translation
+
+The two language models convert short excerpts to English for the local grouping model. The six model, shortlist and vocabulary files come from the Bergamot 0.3.3 model registry. Their original filenames, byte sizes and SHA-256 checksums are in [model-sources.json](model-sources.json). [Original model registry](https://storage.googleapis.com/bergamot-models-sandbox/0.3.3/registry.json) · [Mozilla model repository and license](https://github.com/mozilla/firefox-translations-models) · [Mozilla Public License 2.0](LICENSE).
+
+The WebAssembly engine and its generated JavaScript bindings come from version 0.4.9 of the Bergamot project's npm package. The packaged binary identifies the engine as v0.4.5+4917c11. The JavaScript bindings are wrapped in a function so the extension can initialize them on demand. The extension implements its own service-worker adapter in [local-translation.js](../../local-translation.js). [Published source package](https://www.npmjs.com/package/@browsermt/bergamot-translator/v/0.4.9) · [Bergamot source](https://github.com/browsermt/bergamot-translator).

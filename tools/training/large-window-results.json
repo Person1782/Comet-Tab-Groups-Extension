@@ -1,0 +1,219 @@
+{
+  "browserVersion": "159.0.8154.6",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "runtime_sha256": {
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-open.js": "5752d8ade7c832364cecb205fa190a3f55a54423d079351bb95ee09048f2c198",
+    "project-model.js": "88bab6546f6f6d449f67588b75449f033cda0e106ea42fa3b346d6acd86097d8",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "window_ids_sha256": "510193c27f7e3745ea6786a79ea446adef1eba423da8fa515a911d917468c518",
+  "input_sha256": "38ecf7c3617969f82b850dd02a28ca1fc76c53846c218c7111ba2f8f914c2da2",
+  "strings_encoded": 9016,
+  "measures": {
+    "stress": {
+      "forward": {
+        "tp": 2261,
+        "fp": 66,
+        "fn": 340,
+        "tn": 82868,
+        "tabs": 760,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.971637,
+        "micro_recall": 0.869281,
+        "micro_f1": 0.917614
+      },
+      "reverse": {
+        "tp": 2262,
+        "fp": 63,
+        "fn": 339,
+        "tn": 82871,
+        "tabs": 760,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.972903,
+        "micro_recall": 0.869666,
+        "micro_f1": 0.918392
+      }
+    },
+    "confirmation": {
+      "forward": {
+        "tp": 1138,
+        "fp": 88,
+        "fn": 270,
+        "tn": 41750,
+        "tabs": 398,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.928222,
+        "micro_recall": 0.808239,
+        "micro_f1": 0.864085
+      },
+      "reverse": {
+        "tp": 1148,
+        "fp": 93,
+        "fn": 260,
+        "tn": 41745,
+        "tabs": 398,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.92506,
+        "micro_recall": 0.815341,
+        "micro_f1": 0.866742
+      }
+    }
+  },
+  "windows": [
+    {
+      "id": "stress-1",
+      "tabs": 86,
+      "duplicate_proposals": 0,
+      "tp": 267,
+      "fp": 0,
+      "fn": 2,
+      "tn": 3386,
+      "suite": "stress",
+      "reverse": false,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-1-reverse",
+      "tabs": 86,
+      "duplicate_proposals": 0,
+      "tp": 267,
+      "fp": 0,
+      "fn": 2,
+      "tn": 3386,
+      "suite": "stress",
+      "reverse": true,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-2",
+      "tabs": 153,
+      "duplicate_proposals": 0,
+      "tp": 543,
+      "fp": 0,
+      "fn": 69,
+      "tn": 11016,
+      "suite": "stress",
+      "reverse": false,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-2-reverse",
+      "tabs": 153,
+      "duplicate_proposals": 0,
+      "tp": 543,
+      "fp": 0,
+      "fn": 69,
+      "tn": 11016,
+      "suite": "stress",
+      "reverse": true,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-3",
+      "tabs": 312,
+      "duplicate_proposals": 0,
+      "tp": 856,
+      "fp": 35,
+      "fn": 110,
+      "tn": 47515,
+      "suite": "stress",
+      "reverse": false,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-3-reverse",
+      "tabs": 312,
+      "duplicate_proposals": 0,
+      "tp": 856,
+      "fp": 35,
+      "fn": 110,
+      "tn": 47515,
+      "suite": "stress",
+      "reverse": true,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-4",
+      "tabs": 209,
+      "duplicate_proposals": 0,
+      "tp": 595,
+      "fp": 31,
+      "fn": 159,
+      "tn": 20951,
+      "suite": "stress",
+      "reverse": false,
+      "existingMembers": 2
+    },
+    {
+      "id": "stress-4-reverse",
+      "tabs": 209,
+      "duplicate_proposals": 0,
+      "tp": 596,
+      "fp": 28,
+      "fn": 158,
+      "tn": 20954,
+      "suite": "stress",
+      "reverse": true,
+      "existingMembers": 2
+    },
+    {
+      "id": "confirmation-1",
+      "tabs": 137,
+      "duplicate_proposals": 0,
+      "tp": 426,
+      "fp": 55,
+      "fn": 116,
+      "tn": 8719,
+      "suite": "confirmation",
+      "reverse": false,
+      "existingMembers": 2
+    },
+    {
+      "id": "confirmation-1-reverse",
+      "tabs": 137,
+      "duplicate_proposals": 0,
+      "tp": 426,
+      "fp": 55,
+      "fn": 116,
+      "tn": 8719,
+      "suite": "confirmation",
+      "reverse": true,
+      "existingMembers": 2
+    },
+    {
+      "id": "confirmation-2",
+      "tabs": 261,
+      "duplicate_proposals": 0,
+      "tp": 712,
+      "fp": 33,
+      "fn": 154,
+      "tn": 33031,
+      "suite": "confirmation",
+      "reverse": false,
+      "existingMembers": 2
+    },
+    {
+      "id": "confirmation-2-reverse",
+      "tabs": 261,
+      "duplicate_proposals": 0,
+      "tp": 722,
+      "fp": 38,
+      "fn": 144,
+      "tn": 33026,
+      "suite": "confirmation",
+      "reverse": true,
+      "existingMembers": 2
+    }
+  ]
+}

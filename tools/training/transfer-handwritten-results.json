@@ -1,0 +1,120 @@
+{
+  "windows": 4,
+  "tabs": 29,
+  "pairs": 91,
+  "challenge_sha256": "bde0ae293474eefee89cd193c1cba942bab3b158e918e6cce213cd5f91452abc",
+  "metric_sha256": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+  "comparison": {
+    "fixed_backbone": {
+      "pairs": 91,
+      "precision": 0.6,
+      "recall": 0.857143,
+      "f1": 0.705882,
+      "accuracy": 0.89011,
+      "tp": 12,
+      "fp": 8,
+      "fn": 2
+    },
+    "trained_metric": {
+      "pairs": 91,
+      "precision": 0.565217,
+      "recall": 0.928571,
+      "f1": 0.702703,
+      "accuracy": 0.879121,
+      "tp": 13,
+      "fp": 10,
+      "fn": 1
+    }
+  },
+  "by_window": {
+    "hand-1": {
+      "fixed_backbone": {
+        "pairs": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "accuracy": 0.928571,
+        "tp": 4,
+        "fp": 1,
+        "fn": 1
+      },
+      "trained_metric": {
+        "pairs": 28,
+        "precision": 0.714286,
+        "recall": 1.0,
+        "f1": 0.833333,
+        "accuracy": 0.928571,
+        "tp": 5,
+        "fp": 2,
+        "fn": 0
+      }
+    },
+    "hand-2": {
+      "fixed_backbone": {
+        "pairs": 21,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857143,
+        "accuracy": 0.952381,
+        "tp": 3,
+        "fp": 1,
+        "fn": 0
+      },
+      "trained_metric": {
+        "pairs": 21,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857143,
+        "accuracy": 0.952381,
+        "tp": 3,
+        "fp": 1,
+        "fn": 0
+      }
+    },
+    "hand-3": {
+      "fixed_backbone": {
+        "pairs": 21,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.666667,
+        "accuracy": 0.857143,
+        "tp": 3,
+        "fp": 3,
+        "fn": 0
+      },
+      "trained_metric": {
+        "pairs": 21,
+        "precision": 0.428571,
+        "recall": 1.0,
+        "f1": 0.6,
+        "accuracy": 0.809524,
+        "tp": 3,
+        "fp": 4,
+        "fn": 0
+      }
+    },
+    "hand-4": {
+      "fixed_backbone": {
+        "pairs": 21,
+        "precision": 0.4,
+        "recall": 0.666667,
+        "f1": 0.5,
+        "accuracy": 0.809524,
+        "tp": 2,
+        "fp": 3,
+        "fn": 1
+      },
+      "trained_metric": {
+        "pairs": 21,
+        "precision": 0.4,
+        "recall": 0.666667,
+        "f1": 0.5,
+        "accuracy": 0.809524,
+        "tp": 2,
+        "fp": 3,
+        "fn": 1
+      }
+    }
+  },
+  "method": "All unordered pairs including ungrouped singletons; frozen validation thresholds. All examples are synthetic."
+}

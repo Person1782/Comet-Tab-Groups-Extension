@@ -1,0 +1,584 @@
+{
+  "description": "Reserved, manually written synthetic windows. No examples entered training or validation. Intended group labels are separate from the inputs.",
+  "documents": [
+    {
+      "id": "hand-1-1",
+      "title": "About the next figures - team@example.invalid - Gmail",
+      "body": "I'm preparing our radiation therapy simulation discussion. Could you send the example where the software records the energy deposited at different depths? I want to put its output beside the measurement.",
+      "text": "About the next figures - team@example.invalid - Gmail. I'm preparing our radiation therapy simulation discussion. Could you send the example where the software records the energy deposited at different depths? I want to put its output beside the measurement.",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20000",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "medical-physics",
+      "subject": "About the next figures",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-1-2",
+      "title": "OpenGATE documentation",
+      "body": "DoseActor. Scoring quantities in a voxelized volume during a Geant4 transport calculation. Outputs include deposited energy and the corresponding absorbed dose map.",
+      "text": "OpenGATE documentation. DoseActor. Scoring quantities in a voxelized volume during a Geant4 transport calculation. Outputs include deposited energy and the corresponding absorbed dose map.",
+      "url": "https://opengate.readthedocs.io/reference/hand-1-2",
+      "host": "opengate.readthedocs.io",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "medical-physics"
+    },
+    {
+      "id": "hand-1-3",
+      "title": "Curves for the meeting",
+      "body": "The virtual beam profile still looks wider than our measurement in the water tank. Check the phantom position used for the particle run.",
+      "text": "Curves for the meeting. The virtual beam profile still looks wider than our measurement in the water tank. Check the phantom position used for the particle run.",
+      "url": "https://docs.google.com/reference/hand-1-3",
+      "host": "docs.google.com",
+      "pageType": "notes",
+      "split": "challenge",
+      "projectId": "medical-physics"
+    },
+    {
+      "id": "hand-1-4",
+      "title": "Re: About the next figures - team@example.invalid - Gmail",
+      "body": "My insurance summary shows I owe the entire amount for the radiation oncology visit. Could the billing desk check whether the claim was processed twice?",
+      "text": "Re: About the next figures - team@example.invalid - Gmail. My insurance summary shows I owe the entire amount for the radiation oncology visit. Could the billing desk check whether the claim was processed twice?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20003",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "medical-billing",
+      "subject": "Re: About the next figures",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-1-5",
+      "title": "Statement of benefits",
+      "body": "Review an itemized charge, compare the insurer payment with the provider balance and submit a billing question.",
+      "text": "Statement of benefits. Review an itemized charge, compare the insurer payment with the provider balance and submit a billing question.",
+      "url": "https://reference.example/reference/hand-1-5",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "medical-billing"
+    },
+    {
+      "id": "hand-1-6",
+      "title": "Quick change - team@example.invalid - Gmail",
+      "body": "¿Podrían cambiar la hora de mi cita en oncología? La consulta del martes coincide con el horario del trabajo.",
+      "text": "Quick change - team@example.invalid - Gmail. ¿Podrían cambiar la hora de mi cita en oncología? La consulta del martes coincide con el horario del trabajo.",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20005",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "clinic-scheduling",
+      "subject": "Quick change",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-1-7",
+      "title": "Reception calendar",
+      "body": "Friday return visits. Confirm the outpatient appointment time with the patient before changing the booking.",
+      "text": "Reception calendar. Friday return visits. Confirm the outpatient appointment time with the patient before changing the booking.",
+      "url": "https://docs.google.com/reference/hand-1-7",
+      "host": "docs.google.com",
+      "pageType": "notes",
+      "split": "challenge",
+      "projectId": "clinic-scheduling"
+    },
+    {
+      "id": "hand-1-8",
+      "title": "Inbox (17) - Gmail",
+      "body": "Compose. Primary. Promotions. Social. Starred. Snoozed. Sent. Drafts.",
+      "text": "Inbox (17) - Gmail. Compose. Primary. Promotions. Social. Starred. Snoozed. Sent. Drafts.",
+      "url": "https://mail.google.com/mail/u/0/#inbox",
+      "host": "mail.google.com",
+      "pageType": "mailbox",
+      "split": "challenge",
+      "projectId": null,
+      "mailView": "list"
+    },
+    {
+      "id": "hand-2-1",
+      "title": "Re: Outline - team@example.invalid - Gmail",
+      "body": "Le second lecteur a dessiné une autre limite sur l'IRM. Pourriez-vous vérifier la région annotée avant notre comparaison des segmentations ?",
+      "text": "Re: Outline - team@example.invalid - Gmail. Le second lecteur a dessiné une autre limite sur l'IRM. Pourriez-vous vérifier la région annotée avant notre comparaison des segmentations ?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20100",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "imaging",
+      "subject": "Re: Outline",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-2-2",
+      "title": "Reader concordance notebook",
+      "body": "Compare two sets of diagnostic MRI anatomy contours and calculate the inter-reader overlap.",
+      "text": "Reader concordance notebook. Compare two sets of diagnostic MRI anatomy contours and calculate the inter-reader overlap.",
+      "url": "https://reference.example/reference/hand-2-2",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "imaging"
+    },
+    {
+      "id": "hand-2-3",
+      "title": "For the review - team@example.invalid - Gmail",
+      "body": "I have finished screening those papers. Are we recording how survivors said they felt a year later or only the number still alive at follow-up?",
+      "text": "For the review - team@example.invalid - Gmail. I have finished screening those papers. Are we recording how survivors said they felt a year later or only the number still alive at follow-up?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20102",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "oncology-literature",
+      "subject": "For the review",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-2-4",
+      "title": "Extraction sheet",
+      "body": "Cancer trial publications to screen for long-term quality of life, patient-reported measures and survival endpoints.",
+      "text": "Extraction sheet. Cancer trial publications to screen for long-term quality of life, patient-reported measures and survival endpoints.",
+      "url": "https://reference.example/reference/hand-2-4",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "oncology-literature"
+    },
+    {
+      "id": "hand-2-5",
+      "title": "Private follow-up - team@example.invalid - Gmail",
+      "body": "I am writing about how exhausted I feel when I get home lately. Could my own doctor look over my sleep notes before we talk?",
+      "text": "Private follow-up - team@example.invalid - Gmail. I am writing about how exhausted I feel when I get home lately. Could my own doctor look over my sleep notes before we talk?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20104",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "personal-wellbeing",
+      "subject": "Private follow-up",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-2-6",
+      "title": "My notes this week",
+      "body": "Personal diary of my energy levels and sleep. Things to ask my care team at my next visit.",
+      "text": "My notes this week. Personal diary of my energy levels and sleep. Things to ask my care team at my next visit.",
+      "url": "https://docs.google.com/reference/hand-2-6",
+      "host": "docs.google.com",
+      "pageType": "notes",
+      "split": "challenge",
+      "projectId": "personal-wellbeing"
+    },
+    {
+      "id": "hand-2-7",
+      "title": "Search results - Gmail",
+      "body": "All mail. Starred messages. Search results. More conversations.",
+      "text": "Search results - Gmail. All mail. Starred messages. Search results. More conversations.",
+      "url": "https://mail.google.com/mail/u/0/#inbox",
+      "host": "mail.google.com",
+      "pageType": "mailbox",
+      "split": "challenge",
+      "projectId": null,
+      "mailView": "list"
+    },
+    {
+      "id": "hand-3-1",
+      "title": "Fwd: Supply list - team@example.invalid - Gmail",
+      "body": "That spool of UHMWPE cord is for our competition robot. We need it for the lift and should put it in the team order.",
+      "text": "Fwd: Supply list - team@example.invalid - Gmail. That spool of UHMWPE cord is for our competition robot. We need it for the lift and should put it in the team order.",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20200",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "vex-robot",
+      "subject": "Fwd: Supply list",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-3-2",
+      "title": "Lift assembly log",
+      "body": "Check the routing on the VEX robot string lift. The arm kept snagging the last time we practiced.",
+      "text": "Lift assembly log. Check the routing on the VEX robot string lift. The arm kept snagging the last time we practiced.",
+      "url": "https://reference.example/reference/hand-3-2",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "vex-robot"
+    },
+    {
+      "id": "hand-3-3",
+      "title": "Fwd: Supply list - team@example.invalid - Gmail",
+      "body": "The OV2640 is the little camera we picked for the glasses prototype. Can you add that module to the Conrad team's parts list?",
+      "text": "Fwd: Supply list - team@example.invalid - Gmail. The OV2640 is the little camera we picked for the glasses prototype. Can you add that module to the Conrad team's parts list?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20202",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "conrad-optics",
+      "subject": "Fwd: Supply list",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-3-4",
+      "title": "Optical enclosure notes",
+      "body": "The wearable gaze tracker needs a camera mount on the frame and a cable route to the controller.",
+      "text": "Optical enclosure notes. The wearable gaze tracker needs a camera mount on the frame and a cable route to the controller.",
+      "url": "https://reference.example/reference/hand-3-4",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "conrad-optics"
+    },
+    {
+      "id": "hand-3-5",
+      "title": "Re: Camera order - team@example.invalid - Gmail",
+      "body": "For the portrait session I need a spare lens hood, a neutral background and a light stand. Can you hold off on ordering until I check the studio?",
+      "text": "Re: Camera order - team@example.invalid - Gmail. For the portrait session I need a spare lens hood, a neutral background and a light stand. Can you hold off on ordering until I check the studio?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20204",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "photography",
+      "subject": "Re: Camera order",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-3-6",
+      "title": "Studio inventory",
+      "body": "Portrait lighting and camera lens checklist for our weekend photo shoot.",
+      "text": "Studio inventory. Portrait lighting and camera lens checklist for our weekend photo shoot.",
+      "url": "https://reference.example/reference/hand-3-6",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "photography"
+    },
+    {
+      "id": "hand-3-7",
+      "title": "Sent Mail - Gmail",
+      "body": "Mail. Categories. Drafts. Starred. Sent conversations.",
+      "text": "Sent Mail - Gmail. Mail. Categories. Drafts. Starred. Sent conversations.",
+      "url": "https://mail.google.com/mail/u/0/#inbox",
+      "host": "mail.google.com",
+      "pageType": "mailbox",
+      "split": "challenge",
+      "projectId": null,
+      "mailView": "list"
+    },
+    {
+      "id": "hand-4-1",
+      "title": "Do we still have a spot? - team@example.invalid - Gmail",
+      "body": "A equipe ainda pode entrar na maratona de programação? Queremos montar um protótipo durante o fim de semana e apresentar no domingo.",
+      "text": "Do we still have a spot? - team@example.invalid - Gmail. A equipe ainda pode entrar na maratona de programação? Queremos montar um protótipo durante o fim de semana e apresentar no domingo.",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20300",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "hackathons",
+      "subject": "Do we still have a spot?",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-4-2",
+      "title": "Event registration",
+      "body": "An overnight student coding competition with a project showcase. Registration and team rules for the weekend build.",
+      "text": "Event registration. An overnight student coding competition with a project showcase. Registration and team rules for the weekend build.",
+      "url": "https://reference.example/reference/hand-4-2",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "hackathons"
+    },
+    {
+      "id": "hand-4-3",
+      "title": "Can you take the desk? - team@example.invalid - Gmail",
+      "body": "Our usual volunteer will be off Wednesday. Who can cover the cancer center reception desk and hand over the visitor passes?",
+      "text": "Can you take the desk? - team@example.invalid - Gmail. Our usual volunteer will be off Wednesday. Who can cover the cancer center reception desk and hand over the visitor passes?",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20302",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "clinic-admin",
+      "subject": "Can you take the desk?",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-4-4",
+      "title": "Front desk handoff",
+      "body": "Reception coverage and temporary staff badges for the outpatient welcome desk.",
+      "text": "Front desk handoff. Reception coverage and temporary staff badges for the outpatient welcome desk.",
+      "url": "https://docs.google.com/reference/hand-4-4",
+      "host": "docs.google.com",
+      "pageType": "notes",
+      "split": "challenge",
+      "projectId": "clinic-admin"
+    },
+    {
+      "id": "hand-4-5",
+      "title": "Badge return - team@example.invalid - Gmail",
+      "body": "A reminder to all staff to turn in your personal dosimeter. The safety office is closing its employee exposure records for the quarter.",
+      "text": "Badge return - team@example.invalid - Gmail. A reminder to all staff to turn in your personal dosimeter. The safety office is closing its employee exposure records for the quarter.",
+      "url": "https://mail.google.com/mail/u/0/#inbox/1a25a9078bb20304",
+      "host": "mail.google.com",
+      "pageType": "email",
+      "split": "challenge",
+      "projectId": "radiation-monitoring",
+      "subject": "Badge return",
+      "mailView": "thread"
+    },
+    {
+      "id": "hand-4-6",
+      "title": "Occupational safety log",
+      "body": "Record personal radiation monitor exchanges and employee exposure totals for the reporting period.",
+      "text": "Occupational safety log. Record personal radiation monitor exchanges and employee exposure totals for the reporting period.",
+      "url": "https://reference.example/reference/hand-4-6",
+      "host": "reference.example",
+      "pageType": "reference",
+      "split": "challenge",
+      "projectId": "radiation-monitoring"
+    },
+    {
+      "id": "hand-4-7",
+      "title": "Unsorted receipts",
+      "body": "Receipts for the school bake sale. The treasurer has the envelope.",
+      "text": "Unsorted receipts. Receipts for the school bake sale. The treasurer has the envelope.",
+      "url": "https://docs.google.com/reference/hand-4-7",
+      "host": "docs.google.com",
+      "pageType": "notes",
+      "split": "challenge",
+      "projectId": null
+    }
+  ],
+  "versions": [
+    {
+      "versionId": "hand-1",
+      "split": "challenge",
+      "family": "email",
+      "tabs": [
+        "hand-1-1",
+        "hand-1-2",
+        "hand-1-3",
+        "hand-1-4",
+        "hand-1-5",
+        "hand-1-6",
+        "hand-1-7",
+        "hand-1-8"
+      ],
+      "groups": [
+        {
+          "purpose": "medical-physics",
+          "label": "Medical physics",
+          "tabs": [
+            "hand-1-1",
+            "hand-1-2",
+            "hand-1-3"
+          ]
+        },
+        {
+          "purpose": "medical-billing",
+          "label": "Medical billing",
+          "tabs": [
+            "hand-1-4",
+            "hand-1-5"
+          ]
+        },
+        {
+          "purpose": "clinic-scheduling",
+          "label": "Clinic appointments",
+          "tabs": [
+            "hand-1-6",
+            "hand-1-7"
+          ]
+        }
+      ],
+      "distractors": [
+        "hand-1-8"
+      ],
+      "contextual": [],
+      "activity": {
+        "visits": {},
+        "edges": [],
+        "lastAccessMinutes": {
+          "hand-1-1": 10,
+          "hand-1-2": 10,
+          "hand-1-3": 10,
+          "hand-1-4": 10,
+          "hand-1-5": 10,
+          "hand-1-6": 10,
+          "hand-1-7": 10,
+          "hand-1-8": 10
+        }
+      }
+    },
+    {
+      "versionId": "hand-2",
+      "split": "challenge",
+      "family": "email",
+      "tabs": [
+        "hand-2-1",
+        "hand-2-2",
+        "hand-2-3",
+        "hand-2-4",
+        "hand-2-5",
+        "hand-2-6",
+        "hand-2-7"
+      ],
+      "groups": [
+        {
+          "purpose": "imaging",
+          "label": "Diagnostic imaging",
+          "tabs": [
+            "hand-2-1",
+            "hand-2-2"
+          ]
+        },
+        {
+          "purpose": "oncology-literature",
+          "label": "Cancer outcomes review",
+          "tabs": [
+            "hand-2-3",
+            "hand-2-4"
+          ]
+        },
+        {
+          "purpose": "personal-wellbeing",
+          "label": "Personal wellbeing",
+          "tabs": [
+            "hand-2-5",
+            "hand-2-6"
+          ]
+        }
+      ],
+      "distractors": [
+        "hand-2-7"
+      ],
+      "contextual": [],
+      "activity": {
+        "visits": {},
+        "edges": [],
+        "lastAccessMinutes": {
+          "hand-2-1": 10,
+          "hand-2-2": 10,
+          "hand-2-3": 10,
+          "hand-2-4": 10,
+          "hand-2-5": 10,
+          "hand-2-6": 10,
+          "hand-2-7": 10
+        }
+      }
+    },
+    {
+      "versionId": "hand-3",
+      "split": "challenge",
+      "family": "email",
+      "tabs": [
+        "hand-3-1",
+        "hand-3-2",
+        "hand-3-3",
+        "hand-3-4",
+        "hand-3-5",
+        "hand-3-6",
+        "hand-3-7"
+      ],
+      "groups": [
+        {
+          "purpose": "vex-robot",
+          "label": "VEX robotics",
+          "tabs": [
+            "hand-3-1",
+            "hand-3-2"
+          ]
+        },
+        {
+          "purpose": "conrad-optics",
+          "label": "Wearable optics",
+          "tabs": [
+            "hand-3-3",
+            "hand-3-4"
+          ]
+        },
+        {
+          "purpose": "photography",
+          "label": "Photography",
+          "tabs": [
+            "hand-3-5",
+            "hand-3-6"
+          ]
+        }
+      ],
+      "distractors": [
+        "hand-3-7"
+      ],
+      "contextual": [],
+      "activity": {
+        "visits": {},
+        "edges": [],
+        "lastAccessMinutes": {
+          "hand-3-1": 10,
+          "hand-3-2": 10,
+          "hand-3-3": 10,
+          "hand-3-4": 10,
+          "hand-3-5": 10,
+          "hand-3-6": 10,
+          "hand-3-7": 10
+        }
+      }
+    },
+    {
+      "versionId": "hand-4",
+      "split": "challenge",
+      "family": "email",
+      "tabs": [
+        "hand-4-1",
+        "hand-4-2",
+        "hand-4-3",
+        "hand-4-4",
+        "hand-4-5",
+        "hand-4-6",
+        "hand-4-7"
+      ],
+      "groups": [
+        {
+          "purpose": "hackathons",
+          "label": "Hackathons",
+          "tabs": [
+            "hand-4-1",
+            "hand-4-2"
+          ]
+        },
+        {
+          "purpose": "clinic-admin",
+          "label": "Clinic administration",
+          "tabs": [
+            "hand-4-3",
+            "hand-4-4"
+          ]
+        },
+        {
+          "purpose": "radiation-monitoring",
+          "label": "Workplace dosimetry",
+          "tabs": [
+            "hand-4-5",
+            "hand-4-6"
+          ]
+        }
+      ],
+      "distractors": [
+        "hand-4-7"
+      ],
+      "contextual": [],
+      "activity": {
+        "visits": {},
+        "edges": [],
+        "lastAccessMinutes": {
+          "hand-4-1": 10,
+          "hand-4-2": 10,
+          "hand-4-3": 10,
+          "hand-4-4": 10,
+          "hand-4-5": 10,
+          "hand-4-6": 10,
+          "hand-4-7": 10
+        }
+      }
+    }
+  ]
+}

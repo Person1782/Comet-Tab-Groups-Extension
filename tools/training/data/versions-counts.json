@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "seed": 20261204,
+  "counts": {
+    "train": {
+      "versions": 10000,
+      "distinctTabSets": 10000,
+      "distinctTaskCombinations": 10000,
+      "distinctDocuments": 14713,
+      "groups": {
+        "3": 1336,
+        "4": 3409,
+        "5": 3546,
+        "6": 1709
+      },
+      "tabCountRange": [
+        9,
+        31
+      ],
+      "states": {
+        "focused-session": 2560,
+        "freshly-opened": 2528,
+        "returning-after-a-break": 2372,
+        "switching-tasks": 2540
+      },
+      "pairs": 120000,
+      "positive": 60000,
+      "usageOnlyTabs": 3197,
+      "sameHostNegative": 23259,
+      "crossHostPositive": 59093
+    },
+    "validation": {
+      "versions": 1000,
+      "distinctTabSets": 1000,
+      "distinctTaskCombinations": 1000,
+      "distinctDocuments": 2920,
+      "groups": {
+        "3": 116,
+        "4": 353,
+        "5": 340,
+        "6": 191
+      },
+      "tabCountRange": [
+        10,
+        31
+      ],
+      "states": {
+        "focused-session": 254,
+        "freshly-opened": 245,
+        "returning-after-a-break": 242,
+        "switching-tasks": 259
+      },
+      "pairs": 12000,
+      "positive": 6000,
+      "usageOnlyTabs": 265,
+      "sameHostNegative": 2354,
+      "crossHostPositive": 5876
+    },
+    "test": {
+      "versions": 1000,
+      "distinctTabSets": 1000,
+      "distinctTaskCombinations": 1000,
+      "distinctDocuments": 2922,
+      "groups": {
+        "3": 123,
+        "4": 324,
+        "5": 379,
+        "6": 174
+      },
+      "tabCountRange": [
+        9,
+        32
+      ],
+      "states": {
+        "focused-session": 254,
+        "freshly-opened": 249,
+        "returning-after-a-break": 234,
+        "switching-tasks": 263
+      },
+      "pairs": 12000,
+      "positive": 6000,
+      "usageOnlyTabs": 194,
+      "sameHostNegative": 2323,
+      "crossHostPositive": 5903
+    }
+  },
+  "uncompressedSha256": {
+    "versions.jsonl.gz": "2e07f9408f50149c3d808c229f98833cbfc6bbdc0e5cd797fb6b14bb69661438",
+    "versions-pairs.jsonl.gz": "57c45946a14c9051f7e82b3209048ea653d5916e6f01bfa539db5b222f1e6a09"
+  },
+  "sourceDocumentsGzipSha256": "04a47b339a134d55b7ffe2642588c36c251a07e3339ef6c29e4bf7b3fe1e11c0"
+}

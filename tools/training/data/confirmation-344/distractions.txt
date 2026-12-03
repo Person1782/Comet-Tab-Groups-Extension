@@ -1,0 +1,22 @@
+E|All set, thanks|That clears it up. I will keep the note handy until next week and let you know if the time changes.
+S|Ya está|Lo vimos ayer. Gracias por acordarte; si al final cambia algo te aviso el jueves.
+F|Pour la semaine prochaine|Merci, ça me convient. Je te confirme quand on se sera mis d'accord sur l'heure.
+P|Combinado|Vi a tua mensagem e falei com a outra pessoa. Quando estiver tudo certo mando notícias.
+E|Forgot to ask|Can you hold on to the other one for a bit? I haven't managed to swing by since we last spoke.
+E|Pickup at reception|The spare key is in a sealed envelope downstairs. Show the concierge your apartment number when you collect it.
+F|Le double de ma clé|L'enveloppe est à l'accueil de l'immeuble. Je passerai la prendre après mon rendez-vous.
+S|Recibo del abono|La renovación mensual del trastero se cargó dos veces. ¿Puedes comprobar el segundo cobro?
+P|Vazamento na cozinha|A torneira pinga mesmo fechada. O encanador pode passar de manhã para trocar a vedação.
+E|Before the direct debit|The storage unit raised its monthly fee. The old payment is still scheduled and I need to change the amount.
+E|A seat opened up|A slot in the breadmaking festival audience is available, but we need a reply about attendance by Friday.
+E|Drawer slides|The replacement runners for the kitchen drawer are too long. Can you check whether the shop accepts an open-box return?
+F|L'heure du coiffeur|J'ai décalé la coupe à samedi matin. Dis-moi juste si tu peux ramener les enfants à cette heure-là.
+S|Cambio de guardia|El turno de recepción del martes empieza media hora después. No hay que cubrir el primer tramo.
+W|A washing machine that won’t drain|The troubleshooting page shows how to empty the pump filter and remove a coin stuck behind the cover.
+W|Parking permit renewal|Residents can renew their annual parking permit online using the address printed on the vehicle registration.
+W|Seedless grape offers|This weekly grocery flyer lists red table grapes by the pound and the pickup times for prepaid orders.
+W|Daylight saving clock changes|A plain reference chart lists the dates on which clocks move forward or back in several countries.
+W|Common signs of a failing kettle switch|An appliance repair note describes an automatic shutoff that fails even after descaling.
+W|Local recycling pickup|Paper recycling is collected one day later during the holiday week. Flatten large boxes and remove packing straps.
+W|Annual eye examination receipt|Itemized receipt for a routine eye test and lens fitting. Keep this page for the reimbursement request.
+W|Beginner juggling practice|Start with one soft ball, then practice alternating tosses across your body before attempting a cascade.

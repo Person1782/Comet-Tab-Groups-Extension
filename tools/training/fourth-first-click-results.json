@@ -1,0 +1,1681 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "blind-fourth",
+  "banks": {
+    "cases": "cb1ecfaabf0a9e70fc65da285ca04e84ece81d4e08ed91598538fb2d3832bc43"
+  },
+  "browserVersion": "157.0.8103.51",
+  "runtime_sha256": {
+    "background.js": "d0a54de99b8f0c9a1cb021f7f9d752b556106e5227712538870347c9b77fe5cb",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "local-translation.js": "209917bc79df8f757af82db0f945cdb36804e2320b77864c982fd5be07874b05",
+    "manifest.json": "8b6c96cfac8f857def3ec7522c7a278281ba556ae99864ba03c99865b36c0152",
+    "page-content.js": "5f20c179c79d3322d85874b1d4a7847aaf411273f83313ae66026deee33f34ef",
+    "project-model.js": "c7160f5e819c748242805c2e87a3f90f0b13abcbb82742484b3f5ae183431229",
+    "project-sorter.js": "d852a8071a4bc01f5afd0b4fe4536a065ceb74879b759700c68b38d8c46a1e3d",
+    "vendor/bergamot/engine.wasm": "95a2b58dd6773bf1b3f345d71f9149928b9f75f4ec9c9064c0b3e42c298671b2",
+    "vendor/bergamot/lex.50.50.esen.s2t.bin": "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969",
+    "vendor/bergamot/lex.50.50.fren.s2t.bin": "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea",
+    "vendor/bergamot/model.esen.intgemm.alphas.bin": "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0",
+    "vendor/bergamot/model.fren.intgemm.alphas.bin": "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09",
+    "vendor/bergamot/runtime.js": "95a537e4518db149fe31eda25fb80ab5a7a1a4717a2044782cf237188f5bc22a",
+    "vendor/bergamot/vocab.esen.spm": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845",
+    "vendor/bergamot/vocab.fren.spm": "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a",
+    "vendor/e5/model-part1.bin": "737dbc67ce5d8d10076d4375d5ce46812fbe5a8bbe743e5b44a7d021966aa9e3",
+    "vendor/e5/model-part2.bin": "d45508c56cfc26b39f8adf8b94538525b13c6fffa6162dd5caebf1a9f3bec53c",
+    "vendor/e5/secondary.js": "f051565cf2be84ede479fb317b0b21dc19711bdd613434fc747feff0e81f4fa1",
+    "vendor/e5/tokenizer.js": "625d00b7830ab0345c076457ea593b80e63babd2aa7a0a7c53637e14af5b9c78",
+    "vendor/e5/tokenizer.json": "24845927c35eb41a075cf0a3fb8a7a0f81e7a8518c9e01dafdf7c90deac679c3",
+    "vendor/minilm/model_quantized.onnx": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+    "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+    "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "worker.js": "dff9dcf166459519a538b3414c33c58ff0ff1a80d4bec81c1f7360d9165dfb39"
+  },
+  "assetSignature": "41bea2f93e8ba2583b7f0954a5dc8c073bd50fc750ed60507de8881223e8d7f3",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "strings_encoded": 7417,
+  "secondary_views": 1162,
+  "translated_tabs": 157,
+  "shards": [
+    {
+      "index": 0,
+      "windows": 108,
+      "elapsedMs": 55465,
+      "assetSignature": "41bea2f93e8ba2583b7f0954a5dc8c073bd50fc750ed60507de8881223e8d7f3",
+      "input_sha256": "273fd8223079ee67d718929e0feecee827ebc3bdf188c43832000a1c2e83df0d",
+      "placements_sha256": "48ba3b2f34a189f9fe6617aebc67101fb614f1960ea446114c0af76b70c33f8c",
+      "stringsEncoded": 7417,
+      "secondaryViews": 1162,
+      "translatedTabs": 157,
+      "browserVersion": "157.0.8103.51"
+    }
+  ],
+  "window_ids_sha256": "9774d9552ae1b31e67a24aaae25363621372599ce22a3ada4ea0304851f0f111",
+  "input_sha256": "273fd8223079ee67d718929e0feecee827ebc3bdf188c43832000a1c2e83df0d",
+  "families": {
+    "web": {
+      "windows": 27,
+      "allPairs": {
+        "tp": 103,
+        "fp": 38,
+        "fn": 11,
+        "tn": 796,
+        "tabs": 237,
+        "duplicate_proposals": 0,
+        "exact": 13,
+        "micro_precision": 0.730496,
+        "micro_recall": 0.903509,
+        "micro_f1": 0.807843
+      },
+      "emailToReferencePairs": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tabs": 237,
+        "duplicate_proposals": 0,
+        "exact": 27,
+        "micro_precision": 0,
+        "micro_recall": 0,
+        "micro_f1": 0
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 237,
+          "relatedTabs": 192,
+          "withCorrectCompanion": 176,
+          "groupedTabs": 194,
+          "withUnrelatedCompanion": 51,
+          "withOnlyCorrectCompanions": 143,
+          "withEveryCorrectCompanionOnly": 143
+        },
+        "gmailThreads": {
+          "tabAppearances": 0,
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 0,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 237,
+          "relatedTabs": 192,
+          "withCorrectCompanion": 176,
+          "groupedTabs": 194,
+          "withUnrelatedCompanion": 51,
+          "withOnlyCorrectCompanions": 143,
+          "withEveryCorrectCompanionOnly": 143
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 0,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        }
+      }
+    },
+    "matched": {
+      "windows": 27,
+      "allPairs": {
+        "tp": 194,
+        "fp": 53,
+        "fn": 21,
+        "tn": 1108,
+        "tabs": 285,
+        "duplicate_proposals": 0,
+        "exact": 11,
+        "micro_precision": 0.785425,
+        "micro_recall": 0.902326,
+        "micro_f1": 0.839827
+      },
+      "emailToReferencePairs": {
+        "tp": 105,
+        "fp": 13,
+        "fn": 8,
+        "tn": 318,
+        "tabs": 285,
+        "duplicate_proposals": 0,
+        "exact": 17,
+        "micro_precision": 0.889831,
+        "micro_recall": 0.929204,
+        "micro_f1": 0.909091
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 285,
+          "relatedTabs": 240,
+          "withCorrectCompanion": 227,
+          "groupedTabs": 253,
+          "withUnrelatedCompanion": 66,
+          "withOnlyCorrectCompanions": 187,
+          "withEveryCorrectCompanionOnly": 178
+        },
+        "gmailThreads": {
+          "tabAppearances": 54,
+          "relatedTabs": 54,
+          "withCorrectCompanion": 54,
+          "groupedTabs": 54,
+          "withUnrelatedCompanion": 10,
+          "withOnlyCorrectCompanions": 44,
+          "withEveryCorrectCompanionOnly": 40
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 231,
+          "relatedTabs": 186,
+          "withCorrectCompanion": 173,
+          "groupedTabs": 199,
+          "withUnrelatedCompanion": 56,
+          "withOnlyCorrectCompanions": 143,
+          "withEveryCorrectCompanionOnly": 138
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 54,
+          "withCorrectCompanion": 54,
+          "groupedTabs": 54,
+          "withUnrelatedCompanion": 10,
+          "withOnlyCorrectCompanions": 44,
+          "withEveryCorrectCompanionOnly": 40
+        }
+      }
+    },
+    "unmatched": {
+      "windows": 27,
+      "allPairs": {
+        "tp": 97,
+        "fp": 78,
+        "fn": 17,
+        "tn": 1261,
+        "tabs": 291,
+        "duplicate_proposals": 0,
+        "exact": 3,
+        "micro_precision": 0.554286,
+        "micro_recall": 0.850877,
+        "micro_f1": 0.67128
+      },
+      "emailToReferencePairs": {
+        "tp": 0,
+        "fp": 42,
+        "fn": 0,
+        "tn": 432,
+        "tabs": 291,
+        "duplicate_proposals": 0,
+        "exact": 7,
+        "micro_precision": 0,
+        "micro_recall": 0,
+        "micro_f1": 0
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 291,
+          "relatedTabs": 192,
+          "withCorrectCompanion": 179,
+          "groupedTabs": 228,
+          "withUnrelatedCompanion": 93,
+          "withOnlyCorrectCompanions": 135,
+          "withEveryCorrectCompanionOnly": 125
+        },
+        "gmailThreads": {
+          "tabAppearances": 54,
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 26,
+          "withUnrelatedCompanion": 26,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 237,
+          "relatedTabs": 192,
+          "withCorrectCompanion": 179,
+          "groupedTabs": 202,
+          "withUnrelatedCompanion": 67,
+          "withOnlyCorrectCompanions": 135,
+          "withEveryCorrectCompanionOnly": 125
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 22,
+          "withUnrelatedCompanion": 22,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        }
+      }
+    },
+    "mixed": {
+      "windows": 27,
+      "allPairs": {
+        "tp": 216,
+        "fp": 82,
+        "fn": 22,
+        "tn": 1781,
+        "tabs": 349,
+        "duplicate_proposals": 0,
+        "exact": 3,
+        "micro_precision": 0.724832,
+        "micro_recall": 0.907563,
+        "micro_f1": 0.80597
+      },
+      "emailToReferencePairs": {
+        "tp": 109,
+        "fp": 49,
+        "fn": 7,
+        "tn": 779,
+        "tabs": 349,
+        "duplicate_proposals": 0,
+        "exact": 3,
+        "micro_precision": 0.689873,
+        "micro_recall": 0.939655,
+        "micro_f1": 0.79562
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 349,
+          "relatedTabs": 250,
+          "withCorrectCompanion": 239,
+          "groupedTabs": 299,
+          "withUnrelatedCompanion": 120,
+          "withOnlyCorrectCompanions": 179,
+          "withEveryCorrectCompanionOnly": 167
+        },
+        "gmailThreads": {
+          "tabAppearances": 108,
+          "relatedTabs": 54,
+          "withCorrectCompanion": 53,
+          "groupedTabs": 82,
+          "withUnrelatedCompanion": 42,
+          "withOnlyCorrectCompanions": 40,
+          "withEveryCorrectCompanionOnly": 37
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 241,
+          "relatedTabs": 196,
+          "withCorrectCompanion": 186,
+          "groupedTabs": 217,
+          "withUnrelatedCompanion": 78,
+          "withOnlyCorrectCompanions": 139,
+          "withEveryCorrectCompanionOnly": 130
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 54,
+          "withCorrectCompanion": 53,
+          "groupedTabs": 82,
+          "withUnrelatedCompanion": 36,
+          "withOnlyCorrectCompanions": 46,
+          "withEveryCorrectCompanionOnly": 42
+        }
+      }
+    }
+  },
+  "perWindow": [
+    {
+      "id": "fourth-001",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fourth-002",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "fourth-003",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "fourth-004",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "tn": 41
+    },
+    {
+      "id": "fourth-005",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "fourth-006",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fourth-007",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 4,
+      "fn": 0,
+      "tn": 37
+    },
+    {
+      "id": "fourth-008",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 2,
+      "tn": 19
+    },
+    {
+      "id": "fourth-009",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fourth-010",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 1,
+      "fn": 2,
+      "tn": 57
+    },
+    {
+      "id": "fourth-011",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "fourth-012",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "fourth-013",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 1,
+      "tn": 37
+    },
+    {
+      "id": "fourth-014",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "fourth-015",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 24
+    },
+    {
+      "id": "fourth-016",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 6,
+      "fn": 3,
+      "tn": 43
+    },
+    {
+      "id": "fourth-017",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "fourth-018",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 3,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "fourth-019",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 1,
+      "tn": 37
+    },
+    {
+      "id": "fourth-020",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "fourth-021",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fourth-022",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "tn": 41
+    },
+    {
+      "id": "fourth-023",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "fourth-024",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fourth-025",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 41
+    },
+    {
+      "id": "fourth-026",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "fourth-027",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 6,
+      "fn": 0,
+      "tn": 19
+    },
+    {
+      "id": "fourth-028",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 49
+    },
+    {
+      "id": "fourth-029",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 3,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "fourth-030",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "fourth-031",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "tn": 47
+    },
+    {
+      "id": "fourth-032",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 2,
+      "fn": 0,
+      "tn": 27
+    },
+    {
+      "id": "fourth-033",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 4,
+      "fn": 4,
+      "tn": 42
+    },
+    {
+      "id": "fourth-034",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "tn": 47
+    },
+    {
+      "id": "fourth-035",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "fourth-036",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "fourth-037",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "tn": 48
+    },
+    {
+      "id": "fourth-038",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 5,
+      "fn": 2,
+      "tn": 24
+    },
+    {
+      "id": "fourth-039",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 3,
+      "fn": 4,
+      "tn": 43
+    },
+    {
+      "id": "fourth-040",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "tn": 47
+    },
+    {
+      "id": "fourth-041",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 3,
+      "fn": 0,
+      "tn": 26
+    },
+    {
+      "id": "fourth-042",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "fourth-043",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 1,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "fourth-044",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "fourth-045",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 54
+    },
+    {
+      "id": "fourth-046",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 49
+    },
+    {
+      "id": "fourth-047",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 3,
+      "fn": 3,
+      "tn": 26
+    },
+    {
+      "id": "fourth-048",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "fourth-049",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 6,
+      "fn": 4,
+      "tn": 52
+    },
+    {
+      "id": "fourth-050",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "fourth-051",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 3,
+      "fn": 3,
+      "tn": 51
+    },
+    {
+      "id": "fourth-052",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 49
+    },
+    {
+      "id": "fourth-053",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 3,
+      "fn": 0,
+      "tn": 26
+    },
+    {
+      "id": "fourth-054",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 10,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "fourth-055",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 5,
+      "fn": 0,
+      "tn": 57
+    },
+    {
+      "id": "fourth-056",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "fourth-057",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 41
+    },
+    {
+      "id": "fourth-058",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 3,
+      "fn": 2,
+      "tn": 80
+    },
+    {
+      "id": "fourth-059",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "fourth-060",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 3,
+      "fn": 4,
+      "tn": 56
+    },
+    {
+      "id": "fourth-061",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "tn": 61
+    },
+    {
+      "id": "fourth-062",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 6,
+      "fn": 1,
+      "tn": 27
+    },
+    {
+      "id": "fourth-063",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 41
+    },
+    {
+      "id": "fourth-064",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 62
+    },
+    {
+      "id": "fourth-065",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 5,
+      "fn": 0,
+      "tn": 28
+    },
+    {
+      "id": "fourth-066",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fourth-067",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 5,
+      "fn": 1,
+      "tn": 57
+    },
+    {
+      "id": "fourth-068",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 5,
+      "fn": 4,
+      "tn": 43
+    },
+    {
+      "id": "fourth-069",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fourth-070",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 5,
+      "fn": 0,
+      "tn": 67
+    },
+    {
+      "id": "fourth-071",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "fourth-072",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 42
+    },
+    {
+      "id": "fourth-073",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 7,
+      "fn": 0,
+      "tn": 55
+    },
+    {
+      "id": "fourth-074",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 5,
+      "fn": 2,
+      "tn": 35
+    },
+    {
+      "id": "fourth-075",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fourth-076",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 3,
+      "fn": 3,
+      "tn": 80
+    },
+    {
+      "id": "fourth-077",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "fourth-078",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 4,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "fourth-079",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 62
+    },
+    {
+      "id": "fourth-080",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fourth-081",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 41
+    },
+    {
+      "id": "fourth-082",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "tn": 69
+    },
+    {
+      "id": "fourth-083",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 3,
+      "fn": 2,
+      "tn": 54
+    },
+    {
+      "id": "fourth-084",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 69
+    },
+    {
+      "id": "fourth-085",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 2,
+      "tn": 70
+    },
+    {
+      "id": "fourth-086",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "tn": 47
+    },
+    {
+      "id": "fourth-087",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 7,
+      "fn": 7,
+      "tn": 72
+    },
+    {
+      "id": "fourth-088",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 5,
+      "fn": 0,
+      "tn": 67
+    },
+    {
+      "id": "fourth-089",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 1,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "fourth-090",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 1,
+      "fn": 0,
+      "tn": 68
+    },
+    {
+      "id": "fourth-091",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 3,
+      "fn": 2,
+      "tn": 91
+    },
+    {
+      "id": "fourth-092",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 2,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "fourth-093",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 6,
+      "fn": 3,
+      "tn": 73
+    },
+    {
+      "id": "fourth-094",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "tn": 71
+    },
+    {
+      "id": "fourth-095",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "tn": 66
+    },
+    {
+      "id": "fourth-096",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 4,
+      "fn": 0,
+      "tn": 65
+    },
+    {
+      "id": "fourth-097",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 5,
+      "fn": 3,
+      "tn": 78
+    },
+    {
+      "id": "fourth-098",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 7,
+      "fn": 0,
+      "tn": 41
+    },
+    {
+      "id": "fourth-099",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 4,
+      "fn": 0,
+      "tn": 75
+    },
+    {
+      "id": "fourth-100",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 8,
+      "fn": 0,
+      "tn": 64
+    },
+    {
+      "id": "fourth-101",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fourth-102",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 4,
+      "fn": 0,
+      "tn": 65
+    },
+    {
+      "id": "fourth-103",
+      "tabs": 16,
+      "duplicate_proposals": 0,
+      "tp": 13,
+      "fp": 1,
+      "fn": 0,
+      "tn": 106
+    },
+    {
+      "id": "fourth-104",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fourth-105",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 4,
+      "fn": 0,
+      "tn": 75
+    },
+    {
+      "id": "fourth-106",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 6,
+      "fn": 0,
+      "tn": 66
+    },
+    {
+      "id": "fourth-107",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 1,
+      "fn": 0,
+      "tn": 65
+    },
+    {
+      "id": "fourth-108",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 3,
+      "fn": 0,
+      "tn": 66
+    }
+  ],
+  "overall": {
+    "tp": 610,
+    "fp": 251,
+    "fn": 71,
+    "tn": 4946,
+    "tabs": 1162,
+    "duplicate_proposals": 0,
+    "exact": 30,
+    "micro_precision": 0.708479,
+    "micro_recall": 0.895742,
+    "micro_f1": 0.79118
+  },
+  "strictMail": {
+    "tp": 214,
+    "fp": 104,
+    "fn": 15,
+    "tn": 1529,
+    "tabs": 1162,
+    "duplicate_proposals": 0,
+    "exact": 54,
+    "micro_precision": 0.672956,
+    "micro_recall": 0.934498,
+    "micro_f1": 0.78245
+  },
+  "language": {
+    "en": {
+      "tp": 295,
+      "fp": 124,
+      "fn": 5,
+      "tn": 2418,
+      "tabs": 584,
+      "duplicate_proposals": 0,
+      "exact": 19,
+      "micro_precision": 0.704057,
+      "micro_recall": 0.983333,
+      "micro_f1": 0.820584
+    },
+    "mixed": {
+      "tp": 315,
+      "fp": 127,
+      "fn": 66,
+      "tn": 2528,
+      "tabs": 578,
+      "duplicate_proposals": 0,
+      "exact": 11,
+      "micro_precision": 0.71267,
+      "micro_recall": 0.826772,
+      "micro_f1": 0.765492
+    }
+  },
+  "usageStyle": {
+    "none": {
+      "tp": 198,
+      "fp": 107,
+      "fn": 34,
+      "tn": 1759,
+      "tabs": 402,
+      "duplicate_proposals": 0,
+      "exact": 6,
+      "micro_precision": 0.64918,
+      "micro_recall": 0.853448,
+      "micro_f1": 0.73743
+    },
+    "observed": {
+      "tp": 188,
+      "fp": 51,
+      "fn": 16,
+      "tn": 1479,
+      "tabs": 366,
+      "duplicate_proposals": 0,
+      "exact": 13,
+      "micro_precision": 0.786611,
+      "micro_recall": 0.921569,
+      "micro_f1": 0.848758
+    },
+    "interrupted": {
+      "tp": 224,
+      "fp": 93,
+      "fn": 21,
+      "tn": 1708,
+      "tabs": 394,
+      "duplicate_proposals": 0,
+      "exact": 11,
+      "micro_precision": 0.706625,
+      "micro_recall": 0.914286,
+      "micro_f1": 0.797153
+    }
+  },
+  "tabCompanions": {
+    "all": {
+      "relatedTabs": 874,
+      "withCorrectCompanion": 821,
+      "groupedTabs": 974,
+      "withUnrelatedCompanion": 330,
+      "withOnlyCorrectCompanions": 644,
+      "withEveryCorrectCompanionOnly": 613
+    },
+    "email": {
+      "relatedTabs": 108,
+      "withCorrectCompanion": 107,
+      "groupedTabs": 162,
+      "withUnrelatedCompanion": 78,
+      "withOnlyCorrectCompanions": 84,
+      "withEveryCorrectCompanionOnly": 77
+    },
+    "emailToOrdinaryTabs": {
+      "relatedTabs": 108,
+      "withCorrectCompanion": 107,
+      "groupedTabs": 158,
+      "withUnrelatedCompanion": 68,
+      "withOnlyCorrectCompanions": 90,
+      "withEveryCorrectCompanionOnly": 82
+    }
+  },
+  "generalAndEmailFamilies": {
+    "ordinaryWeb": {
+      "windows": 27,
+      "allPairs": {
+        "tp": 103,
+        "fp": 38,
+        "fn": 11,
+        "tn": 796,
+        "tabs": 237,
+        "duplicate_proposals": 0,
+        "exact": 13,
+        "micro_precision": 0.730496,
+        "micro_recall": 0.903509,
+        "micro_f1": 0.807843
+      },
+      "emailToReferencePairs": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tabs": 237,
+        "duplicate_proposals": 0,
+        "exact": 27,
+        "micro_precision": 0,
+        "micro_recall": 0,
+        "micro_f1": 0
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 237,
+          "relatedTabs": 192,
+          "withCorrectCompanion": 176,
+          "groupedTabs": 194,
+          "withUnrelatedCompanion": 51,
+          "withOnlyCorrectCompanions": 143,
+          "withEveryCorrectCompanionOnly": 143
+        },
+        "gmailThreads": {
+          "tabAppearances": 0,
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 0,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 237,
+          "relatedTabs": 192,
+          "withCorrectCompanion": 176,
+          "groupedTabs": 194,
+          "withUnrelatedCompanion": 51,
+          "withOnlyCorrectCompanions": 143,
+          "withEveryCorrectCompanionOnly": 143
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 0,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        }
+      }
+    },
+    "emailWindows": {
+      "windows": 81,
+      "allPairs": {
+        "tp": 507,
+        "fp": 213,
+        "fn": 60,
+        "tn": 4150,
+        "tabs": 925,
+        "duplicate_proposals": 0,
+        "exact": 17,
+        "micro_precision": 0.704167,
+        "micro_recall": 0.89418,
+        "micro_f1": 0.787879
+      },
+      "emailToReferencePairs": {
+        "tp": 214,
+        "fp": 104,
+        "fn": 15,
+        "tn": 1529,
+        "tabs": 925,
+        "duplicate_proposals": 0,
+        "exact": 27,
+        "micro_precision": 0.672956,
+        "micro_recall": 0.934498,
+        "micro_f1": 0.78245
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 925,
+          "relatedTabs": 682,
+          "withCorrectCompanion": 645,
+          "groupedTabs": 780,
+          "withUnrelatedCompanion": 279,
+          "withOnlyCorrectCompanions": 501,
+          "withEveryCorrectCompanionOnly": 470
+        },
+        "gmailThreads": {
+          "tabAppearances": 216,
+          "relatedTabs": 108,
+          "withCorrectCompanion": 107,
+          "groupedTabs": 162,
+          "withUnrelatedCompanion": 78,
+          "withOnlyCorrectCompanions": 84,
+          "withEveryCorrectCompanionOnly": 77
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 709,
+          "relatedTabs": 574,
+          "withCorrectCompanion": 538,
+          "groupedTabs": 618,
+          "withUnrelatedCompanion": 201,
+          "withOnlyCorrectCompanions": 417,
+          "withEveryCorrectCompanionOnly": 393
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 108,
+          "withCorrectCompanion": 107,
+          "groupedTabs": 158,
+          "withUnrelatedCompanion": 68,
+          "withOnlyCorrectCompanions": 90,
+          "withEveryCorrectCompanionOnly": 82
+        }
+      }
+    },
+    "mixedLanguage": {
+      "windows": 52,
+      "allPairs": {
+        "tp": 315,
+        "fp": 127,
+        "fn": 66,
+        "tn": 2528,
+        "tabs": 578,
+        "duplicate_proposals": 0,
+        "exact": 11,
+        "micro_precision": 0.71267,
+        "micro_recall": 0.826772,
+        "micro_f1": 0.765492
+      },
+      "emailToReferencePairs": {
+        "tp": 103,
+        "fp": 54,
+        "fn": 14,
+        "tn": 767,
+        "tabs": 578,
+        "duplicate_proposals": 0,
+        "exact": 23,
+        "micro_precision": 0.656051,
+        "micro_recall": 0.880342,
+        "micro_f1": 0.751825
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 578,
+          "relatedTabs": 442,
+          "withCorrectCompanion": 396,
+          "groupedTabs": 479,
+          "withUnrelatedCompanion": 170,
+          "withOnlyCorrectCompanions": 309,
+          "withEveryCorrectCompanionOnly": 278
+        },
+        "gmailThreads": {
+          "tabAppearances": 104,
+          "relatedTabs": 52,
+          "withCorrectCompanion": 51,
+          "groupedTabs": 77,
+          "withUnrelatedCompanion": 40,
+          "withOnlyCorrectCompanions": 37,
+          "withEveryCorrectCompanionOnly": 30
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 474,
+          "relatedTabs": 390,
+          "withCorrectCompanion": 345,
+          "groupedTabs": 402,
+          "withUnrelatedCompanion": 130,
+          "withOnlyCorrectCompanions": 272,
+          "withEveryCorrectCompanionOnly": 248
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 52,
+          "withCorrectCompanion": 51,
+          "groupedTabs": 77,
+          "withUnrelatedCompanion": 37,
+          "withOnlyCorrectCompanions": 40,
+          "withEveryCorrectCompanionOnly": 32
+        }
+      }
+    },
+    "mixedMatchedAndUnmatched": {
+      "windows": 27,
+      "allPairs": {
+        "tp": 216,
+        "fp": 82,
+        "fn": 22,
+        "tn": 1781,
+        "tabs": 349,
+        "duplicate_proposals": 0,
+        "exact": 3,
+        "micro_precision": 0.724832,
+        "micro_recall": 0.907563,
+        "micro_f1": 0.80597
+      },
+      "emailToReferencePairs": {
+        "tp": 109,
+        "fp": 49,
+        "fn": 7,
+        "tn": 779,
+        "tabs": 349,
+        "duplicate_proposals": 0,
+        "exact": 3,
+        "micro_precision": 0.689873,
+        "micro_recall": 0.939655,
+        "micro_f1": 0.79562
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 349,
+          "relatedTabs": 250,
+          "withCorrectCompanion": 239,
+          "groupedTabs": 299,
+          "withUnrelatedCompanion": 120,
+          "withOnlyCorrectCompanions": 179,
+          "withEveryCorrectCompanionOnly": 167
+        },
+        "gmailThreads": {
+          "tabAppearances": 108,
+          "relatedTabs": 54,
+          "withCorrectCompanion": 53,
+          "groupedTabs": 82,
+          "withUnrelatedCompanion": 42,
+          "withOnlyCorrectCompanions": 40,
+          "withEveryCorrectCompanionOnly": 37
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 241,
+          "relatedTabs": 196,
+          "withCorrectCompanion": 186,
+          "groupedTabs": 217,
+          "withUnrelatedCompanion": 78,
+          "withOnlyCorrectCompanions": 139,
+          "withEveryCorrectCompanionOnly": 130
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 54,
+          "withCorrectCompanion": 53,
+          "groupedTabs": 82,
+          "withUnrelatedCompanion": 36,
+          "withOnlyCorrectCompanions": 46,
+          "withEveryCorrectCompanionOnly": 42
+        }
+      }
+    }
+  },
+  "unmatched": {
+    "absent": {
+      "total": 54,
+      "grouped": 30
+    },
+    "ambiguous": {
+      "total": 36,
+      "grouped": 18
+    },
+    "unrelated": {
+      "total": 18,
+      "grouped": 6
+    }
+  }
+}

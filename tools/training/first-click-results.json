@@ -1,0 +1,370 @@
+{
+  "split": "test",
+  "mode": "one pass; empty native groups; all eligible pairs; no group labels provided",
+  "targets": {
+    "pair_precision": 0.9,
+    "pair_recall": 0.9
+  },
+  "browserVersion": "159.0.8154.6",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "runtime_sha256": {
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-open.js": "5752d8ade7c832364cecb205fa190a3f55a54423d079351bb95ee09048f2c198",
+    "project-model.js": "88bab6546f6f6d449f67588b75449f033cda0e106ea42fa3b346d6acd86097d8",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "window_ids_sha256": "d66eed97c5aafbdd11643c7be6da32d8d7889636878620283613277178968f48",
+  "input_sha256": "6bb783c65aed8014cd3c113b1d45afb94ec2d60d1c943508c5efbb6a53e66759",
+  "strings_encoded": 120335,
+  "measures": {
+    "general": {
+      "windows": 1000,
+      "tp": 16066,
+      "fp": 610,
+      "fn": 942,
+      "tn": 118191,
+      "tabs": 16778,
+      "duplicate_proposals": 0,
+      "exact": 586,
+      "micro_precision": 0.96342,
+      "micro_recall": 0.944614,
+      "micro_f1": 0.953925
+    },
+    "emailWindows": {
+      "windows": 200,
+      "tp": 2570,
+      "fp": 141,
+      "fn": 296,
+      "tn": 24181,
+      "tabs": 3359,
+      "duplicate_proposals": 1,
+      "exact": 90,
+      "micro_precision": 0.94799,
+      "micro_recall": 0.89672,
+      "micro_f1": 0.921642
+    },
+    "emailToReference": {
+      "windows": 200,
+      "tp": 1804,
+      "fp": 67,
+      "fn": 219,
+      "tn": 10277,
+      "tabs": 3359,
+      "duplicate_proposals": 1,
+      "exact": 92,
+      "micro_precision": 0.96419,
+      "micro_recall": 0.891745,
+      "micro_f1": 0.926554
+    },
+    "previouslyReported96": {
+      "windows": 96,
+      "tp": 2187,
+      "fp": 99,
+      "fn": 171,
+      "tn": 15321,
+      "tabs": 1849,
+      "duplicate_proposals": 0,
+      "exact": 45,
+      "micro_precision": 0.956693,
+      "micro_recall": 0.927481,
+      "micro_f1": 0.94186
+    }
+  },
+  "coverage": {
+    "relatedTabs": 18138,
+    "withCorrectCompanion": 17511,
+    "groupedTabs": 17859,
+    "withUnrelatedCompanion": 975,
+    "withOnlyCorrectCompanions": 16884,
+    "withEveryCorrectCompanionOnly": 15889
+  },
+  "emailCoverage": {
+    "relatedTabs": 1334,
+    "withCorrectCompanion": 1207,
+    "groupedTabs": 1224,
+    "withUnrelatedCompanion": 57,
+    "withOnlyCorrectCompanions": 1167,
+    "withEveryCorrectCompanionOnly": 1135
+  },
+  "byActivity": {
+    "freshly-opened": {
+      "windows": 296,
+      "tp": 4442,
+      "fp": 228,
+      "fn": 427,
+      "tn": 35026,
+      "tabs": 4957,
+      "duplicate_proposals": 0,
+      "exact": 141,
+      "micro_precision": 0.951178,
+      "micro_recall": 0.912302,
+      "micro_f1": 0.931335
+    },
+    "returning-after-a-break": {
+      "windows": 292,
+      "tp": 4619,
+      "fp": 131,
+      "fn": 235,
+      "tn": 34458,
+      "tabs": 4888,
+      "duplicate_proposals": 0,
+      "exact": 183,
+      "micro_precision": 0.972421,
+      "micro_recall": 0.951586,
+      "micro_f1": 0.961891
+    },
+    "switching-tasks": {
+      "windows": 301,
+      "tp": 4673,
+      "fp": 183,
+      "fn": 259,
+      "tn": 35449,
+      "tabs": 5035,
+      "duplicate_proposals": 1,
+      "exact": 181,
+      "micro_precision": 0.962315,
+      "micro_recall": 0.947486,
+      "micro_f1": 0.954843
+    },
+    "focused-session": {
+      "windows": 311,
+      "tp": 4902,
+      "fp": 209,
+      "fn": 317,
+      "tn": 37439,
+      "tabs": 5257,
+      "duplicate_proposals": 0,
+      "exact": 171,
+      "micro_precision": 0.959108,
+      "micro_recall": 0.93926,
+      "micro_f1": 0.94908
+    }
+  },
+  "mailboxes": 200,
+  "mailboxesGrouped": 0,
+  "exampleChecks": [
+    {
+      "id": "mail and simulation references",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 17,
+      "placements": [
+        [
+          "DoseActor and energy deposition",
+          "Medical physics"
+        ],
+        [
+          "Re: next week's lab meeting - user@example.test - Gmail",
+          "Medical physics"
+        ],
+        [
+          "Transport run notes",
+          "Medical physics"
+        ],
+        [
+          "Re: the hospital statement - user@example.test - Gmail",
+          "Medical billing"
+        ],
+        [
+          "Understanding your hospital bill",
+          "Medical billing"
+        ]
+      ]
+    },
+    {
+      "id": "one email account, three different tasks",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "placements": [
+        [
+          "Away fixtures and fields",
+          "Soccer"
+        ],
+        [
+          "Saturday check-in - user@example.test - Gmail",
+          "Soccer"
+        ],
+        [
+          "Bridge Builds",
+          "Hackathons"
+        ],
+        [
+          "Saturday check-in - user@example.test - Gmail",
+          "Hackathons"
+        ],
+        [
+          "VEX Robotics | Lift mechanism notebook",
+          "VEX Robotics"
+        ],
+        [
+          "Saturday check-in - user@example.test - Gmail",
+          "VEX Robotics"
+        ]
+      ]
+    },
+    {
+      "id": "hand-1",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "placements": [
+        [
+          "Curves for the meeting",
+          "Medical physics"
+        ],
+        [
+          "About the next figures - team@example.invalid - Gmail",
+          "Medical physics"
+        ],
+        [
+          "OpenGATE documentation",
+          "Medical physics"
+        ],
+        [
+          "Re: About the next figures - team@example.invalid - Gmail",
+          "Medical billing"
+        ],
+        [
+          "Statement of benefits",
+          "Medical billing"
+        ],
+        [
+          "Quick change - team@example.invalid - Gmail",
+          "Clinic appointments"
+        ],
+        [
+          "Reception calendar",
+          "Clinic appointments"
+        ]
+      ]
+    },
+    {
+      "id": "hand-2",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18,
+      "placements": [
+        [
+          "My notes this week",
+          "Personal wellbeing"
+        ],
+        [
+          "Private follow-up - team@example.invalid - Gmail",
+          "Personal wellbeing"
+        ],
+        [
+          "Extraction sheet",
+          "Cancer outcomes review"
+        ],
+        [
+          "For the review - team@example.invalid - Gmail",
+          "Cancer outcomes review"
+        ],
+        [
+          "Re: Outline - team@example.invalid - Gmail",
+          "Diagnostic imaging"
+        ],
+        [
+          "Reader concordance notebook",
+          "Diagnostic imaging"
+        ]
+      ]
+    },
+    {
+      "id": "hand-3",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18,
+      "placements": [
+        [
+          "Fwd: Supply list - team@example.invalid - Gmail",
+          "VEX robotics"
+        ],
+        [
+          "Lift assembly log",
+          "VEX robotics"
+        ],
+        [
+          "Optical enclosure notes",
+          "Wearable optics"
+        ],
+        [
+          "Fwd: Supply list - team@example.invalid - Gmail",
+          "Wearable optics"
+        ],
+        [
+          "Re: Camera order - team@example.invalid - Gmail",
+          "Photography"
+        ],
+        [
+          "Studio inventory",
+          "Photography"
+        ]
+      ]
+    },
+    {
+      "id": "hand-4",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18,
+      "placements": [
+        [
+          "Front desk handoff",
+          "Clinic administration"
+        ],
+        [
+          "Can you take the desk? - team@example.invalid - Gmail",
+          "Clinic administration"
+        ],
+        [
+          "Badge return - team@example.invalid - Gmail",
+          "Workplace dosimetry"
+        ],
+        [
+          "Occupational safety log",
+          "Workplace dosimetry"
+        ],
+        [
+          "Do we still have a spot? - team@example.invalid - Gmail",
+          "Hackathons"
+        ],
+        [
+          "Event registration",
+          "Hackathons"
+        ]
+      ]
+    }
+  ],
+  "allPairTargetsMet": false,
+  "previousRelease": {
+    "windows": 96,
+    "input_sha256": "1f311334774af29bff8239ae4aac58471754a91ce6250cfaf25f04484f09774b",
+    "precision": 0.714515,
+    "recall": 0.377863
+  }
+}

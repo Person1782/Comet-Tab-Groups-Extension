@@ -23,6 +23,16 @@
 
     <p id="archive-status" class="archive-status" role="status" aria-live="polite" hidden></p>
 
+    <section id="project-panel" class="project-panel" aria-label="Project sorting">
+      <button id="sort-now" type="button" class="secondary-button" aria-describedby="sort-hint" disabled>Sort all tabs</button>
+      <p id="sort-hint" class="project-hint">Group open tabs by what you’re working on. Runs on this device.</p>
+      <p id="sort-feedback" class="sort-feedback" role="status"></p>
+      <details id="sort-recent" hidden>
+        <summary>Recently sorted</summary>
+        <ul id="sort-results" class="sort-results"></ul>
+      </details>
+    </section>
+
     <section class="saved-section" aria-labelledby="collections-heading">
       <h2 id="collections-heading"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"></path></svg>Collections</h2>
       <div id="saved-collections" class="groups" aria-live="polite" aria-busy="true">
@@ -55,5 +65,6 @@
     </dialog>
 
     <script src="sidebar.js"></script>
+    <script src="project-panel.js"></script>
   </body>
 </html>

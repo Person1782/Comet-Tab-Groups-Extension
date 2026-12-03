@@ -1,0 +1,15 @@
+{
+  "epoch_count": 8,
+  "train_windows": 4600,
+  "train_pairs": 399389,
+  "source_refit_initial_parameter_delta_after_1_epoch": 7.450580596923828e-08,
+  "original_script_and_new_training_script_first_epoch_max_abs_diff": 0.0,
+  "stored_training_rows_sha256": "8c3c0fe8252b40e9001c08a632facff1e6f09c085ae9169017312d0d9b1cfe80",
+  "regenerated_from_frozen_embedding_bank_sha256": "8c3c0fe8252b40e9001c08a632facff1e6f09c085ae9169017312d0d9b1cfe80",
+  "regenerated_from_raw_fictional_texts_and_encoders_sha256": "8c3c0fe8252b40e9001c08a632facff1e6f09c085ae9169017312d0d9b1cfe80",
+  "historical_fitting_checkpoint_export": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+  "fresh_full_eight_epoch_cpu_fit": "f55cfc48c9a2496ede0068b321b0c77002c0016a83be8b7416ad0c5c2f9aee97",
+  "packaged_neural_scorer": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+  "frozen_checkpoint_sha256": "b16ad31a482505f26b11683de272f2f7d23530d7225f8a17001fdd4ee0a50d27",
+  "e5_onnx_sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+}

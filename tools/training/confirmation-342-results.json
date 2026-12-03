@@ -1,0 +1,3575 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "new-languages",
+  "banks": {
+    "bank": "f51a7e83520aee0af776176bceb66ccfc7ee8735c2906a375e2dbde127860033"
+  },
+  "browserVersion": "159.0.8154.6",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "runtime_sha256": {
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-open.js": "5752d8ade7c832364cecb205fa190a3f55a54423d079351bb95ee09048f2c198",
+    "project-model.js": "88bab6546f6f6d449f67588b75449f033cda0e106ea42fa3b346d6acd86097d8",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "window_ids_sha256": "88f2e88424e8b5cd95415b650cc866ffed1e6f83012e53640e2f0e24fab68927",
+  "input_sha256": "6a8ea437f737efd7af1b5b9cb988709316a9e42e8792fcc38a08bfec2002c317",
+  "strings_encoded": 21687,
+  "families": {
+    "gmail": {
+      "windows": 240,
+      "allPairs": {
+        "tp": 1372,
+        "fp": 619,
+        "fn": 329,
+        "tn": 8283,
+        "tabs": 2308,
+        "duplicate_proposals": 0,
+        "exact": 85,
+        "micro_precision": 0.689101,
+        "micro_recall": 0.806584,
+        "micro_f1": 0.743229
+      },
+      "emailToReferencePairs": {
+        "tp": 954,
+        "fp": 299,
+        "fn": 303,
+        "tn": 4011,
+        "tabs": 2308,
+        "duplicate_proposals": 0,
+        "exact": 86,
+        "micro_precision": 0.761373,
+        "micro_recall": 0.75895,
+        "micro_f1": 0.760159
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 2308,
+          "relatedTabs": 1948,
+          "withCorrectCompanion": 1604,
+          "groupedTabs": 1839,
+          "withUnrelatedCompanion": 577,
+          "withOnlyCorrectCompanions": 1262,
+          "withEveryCorrectCompanionOnly": 1099
+        },
+        "gmailThreads": {
+          "tabAppearances": 1207,
+          "relatedTabs": 887,
+          "withCorrectCompanion": 676,
+          "groupedTabs": 839,
+          "withUnrelatedCompanion": 314,
+          "withOnlyCorrectCompanions": 525,
+          "withEveryCorrectCompanionOnly": 502
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 1061,
+          "relatedTabs": 1061,
+          "withCorrectCompanion": 928,
+          "groupedTabs": 1000,
+          "withUnrelatedCompanion": 263,
+          "withOnlyCorrectCompanions": 737,
+          "withEveryCorrectCompanionOnly": 597
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 887,
+          "withCorrectCompanion": 672,
+          "groupedTabs": 795,
+          "withUnrelatedCompanion": 228,
+          "withOnlyCorrectCompanions": 567,
+          "withEveryCorrectCompanionOnly": 556
+        }
+      }
+    },
+    "general": {
+      "windows": 120,
+      "allPairs": {
+        "tp": 330,
+        "fp": 245,
+        "fn": 65,
+        "tn": 2282,
+        "tabs": 882,
+        "duplicate_proposals": 0,
+        "exact": 39,
+        "micro_precision": 0.573913,
+        "micro_recall": 0.835443,
+        "micro_f1": 0.680412
+      },
+      "emailToReferencePairs": {
+        "tp": 35,
+        "fp": 15,
+        "fn": 11,
+        "tn": 139,
+        "tabs": 882,
+        "duplicate_proposals": 0,
+        "exact": 104,
+        "micro_precision": 0.7,
+        "micro_recall": 0.76087,
+        "micro_f1": 0.729167
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 882,
+          "relatedTabs": 742,
+          "withCorrectCompanion": 618,
+          "groupedTabs": 727,
+          "withUnrelatedCompanion": 305,
+          "withOnlyCorrectCompanions": 422,
+          "withEveryCorrectCompanionOnly": 420
+        },
+        "gmailThreads": {
+          "tabAppearances": 30,
+          "relatedTabs": 30,
+          "withCorrectCompanion": 21,
+          "groupedTabs": 26,
+          "withUnrelatedCompanion": 12,
+          "withOnlyCorrectCompanions": 14,
+          "withEveryCorrectCompanionOnly": 14
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 832,
+          "relatedTabs": 712,
+          "withCorrectCompanion": 597,
+          "groupedTabs": 701,
+          "withUnrelatedCompanion": 293,
+          "withOnlyCorrectCompanions": 408,
+          "withEveryCorrectCompanionOnly": 406
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 30,
+          "withCorrectCompanion": 21,
+          "groupedTabs": 26,
+          "withUnrelatedCompanion": 12,
+          "withOnlyCorrectCompanions": 14,
+          "withEveryCorrectCompanionOnly": 14
+        }
+      }
+    }
+  },
+  "perWindow": [
+    {
+      "id": "gmail-001",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    {
+      "id": "gmail-002",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "tn": 11
+    },
+    {
+      "id": "gmail-003",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "gmail-004",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "tn": 58
+    },
+    {
+      "id": "gmail-005",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 3,
+      "tn": 38
+    },
+    {
+      "id": "gmail-006",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 2,
+      "tn": 7
+    },
+    {
+      "id": "gmail-007",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 8,
+      "fn": 6,
+      "tn": 85
+    },
+    {
+      "id": "gmail-008",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 1,
+      "tn": 6
+    },
+    {
+      "id": "gmail-009",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-010",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 4,
+      "tn": 46
+    },
+    {
+      "id": "gmail-011",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 2,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "gmail-012",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "gmail-013",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 7,
+      "fn": 3,
+      "tn": 53
+    },
+    {
+      "id": "gmail-014",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 76
+    },
+    {
+      "id": "gmail-015",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 3,
+      "tn": 51
+    },
+    {
+      "id": "gmail-016",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "tn": 13
+    },
+    {
+      "id": "gmail-017",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "tn": 23
+    },
+    {
+      "id": "gmail-018",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 66
+    },
+    {
+      "id": "gmail-019",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 8,
+      "fn": 1,
+      "tn": 25
+    },
+    {
+      "id": "gmail-020",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "tn": 21
+    },
+    {
+      "id": "gmail-021",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 51
+    },
+    {
+      "id": "gmail-022",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 5,
+      "fn": 2,
+      "tn": 26
+    },
+    {
+      "id": "gmail-023",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 66
+    },
+    {
+      "id": "gmail-024",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 5,
+      "tn": 24
+    },
+    {
+      "id": "gmail-025",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 7,
+      "fn": 2,
+      "tn": 33
+    },
+    {
+      "id": "gmail-026",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 3,
+      "fn": 1,
+      "tn": 26
+    },
+    {
+      "id": "gmail-027",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 3,
+      "fn": 3,
+      "tn": 15
+    },
+    {
+      "id": "gmail-028",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "gmail-029",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "tn": 29
+    },
+    {
+      "id": "gmail-030",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 2,
+      "tn": 16
+    },
+    {
+      "id": "gmail-031",
+      "tabs": 16,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 12,
+      "fn": 0,
+      "tn": 93
+    },
+    {
+      "id": "gmail-032",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-033",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "tn": 7
+    },
+    {
+      "id": "gmail-034",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 3,
+      "fn": 2,
+      "tn": 43
+    },
+    {
+      "id": "gmail-035",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "tn": 30
+    },
+    {
+      "id": "gmail-036",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "tn": 8
+    },
+    {
+      "id": "gmail-037",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 4,
+      "tn": 29
+    },
+    {
+      "id": "gmail-038",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 3,
+      "tn": 9
+    },
+    {
+      "id": "gmail-039",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 19,
+      "fn": 3,
+      "tn": 20
+    },
+    {
+      "id": "gmail-040",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 13,
+      "fp": 3,
+      "fn": 0,
+      "tn": 75
+    },
+    {
+      "id": "gmail-041",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 3,
+      "tn": 21
+    },
+    {
+      "id": "gmail-042",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "tn": 16
+    },
+    {
+      "id": "gmail-043",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "gmail-044",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "tn": 18
+    },
+    {
+      "id": "gmail-045",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 13,
+      "fn": 2,
+      "tn": 10
+    },
+    {
+      "id": "gmail-046",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "gmail-047",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 4,
+      "tn": 36
+    },
+    {
+      "id": "gmail-048",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 28
+    },
+    {
+      "id": "gmail-049",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-050",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 3,
+      "tn": 37
+    },
+    {
+      "id": "gmail-051",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 43
+    },
+    {
+      "id": "gmail-052",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "gmail-053",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "tn": 21
+    },
+    {
+      "id": "gmail-054",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 1,
+      "tn": 21
+    },
+    {
+      "id": "gmail-055",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "gmail-056",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 3,
+      "tn": 21
+    },
+    {
+      "id": "gmail-057",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 19
+    },
+    {
+      "id": "gmail-058",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "gmail-059",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 9,
+      "fn": 3,
+      "tn": 30
+    },
+    {
+      "id": "gmail-060",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "tn": 65
+    },
+    {
+      "id": "gmail-061",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "tn": 48
+    },
+    {
+      "id": "gmail-062",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 9,
+      "fn": 3,
+      "tn": 14
+    },
+    {
+      "id": "gmail-063",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 3,
+      "tn": 9
+    },
+    {
+      "id": "gmail-064",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 5,
+      "tn": 35
+    },
+    {
+      "id": "gmail-065",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 1,
+      "tn": 13
+    },
+    {
+      "id": "gmail-066",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 3,
+      "tn": 28
+    },
+    {
+      "id": "gmail-067",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 5,
+      "tn": 47
+    },
+    {
+      "id": "gmail-068",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "gmail-069",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-070",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 3,
+      "tn": 28
+    },
+    {
+      "id": "gmail-071",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "gmail-072",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "gmail-073",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "gmail-074",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 2,
+      "fn": 0,
+      "tn": 27
+    },
+    {
+      "id": "gmail-075",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 11
+    },
+    {
+      "id": "gmail-076",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "tn": 25
+    },
+    {
+      "id": "gmail-077",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 9,
+      "fn": 0,
+      "tn": 47
+    },
+    {
+      "id": "gmail-078",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "gmail-079",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 4,
+      "tn": 56
+    },
+    {
+      "id": "gmail-080",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-081",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 1,
+      "tn": 65
+    },
+    {
+      "id": "gmail-082",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 6,
+      "fn": 2,
+      "tn": 19
+    },
+    {
+      "id": "gmail-083",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-084",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "tn": 7
+    },
+    {
+      "id": "gmail-085",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 8,
+      "fn": 2,
+      "tn": 32
+    },
+    {
+      "id": "gmail-086",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 66
+    },
+    {
+      "id": "gmail-087",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 4,
+      "tn": 45
+    },
+    {
+      "id": "gmail-088",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "gmail-089",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-090",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 1,
+      "tn": 14
+    },
+    {
+      "id": "gmail-091",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "gmail-092",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "tn": 37
+    },
+    {
+      "id": "gmail-093",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 6,
+      "fn": 3,
+      "tn": 17
+    },
+    {
+      "id": "gmail-094",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "tn": 15
+    },
+    {
+      "id": "gmail-095",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 9,
+      "fn": 0,
+      "tn": 20
+    },
+    {
+      "id": "gmail-096",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 3,
+      "tn": 38
+    },
+    {
+      "id": "gmail-097",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-098",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "tn": 65
+    },
+    {
+      "id": "gmail-099",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 7,
+      "fn": 3,
+      "tn": 32
+    },
+    {
+      "id": "gmail-100",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 3,
+      "fn": 1,
+      "tn": 46
+    },
+    {
+      "id": "gmail-101",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-102",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 13,
+      "fn": 2,
+      "tn": 10
+    },
+    {
+      "id": "gmail-103",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 14,
+      "fp": 8,
+      "fn": 0,
+      "tn": 83
+    },
+    {
+      "id": "gmail-104",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 5,
+      "tn": 24
+    },
+    {
+      "id": "gmail-105",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 8,
+      "fn": 2,
+      "tn": 3
+    },
+    {
+      "id": "gmail-106",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 90
+    },
+    {
+      "id": "gmail-107",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 3,
+      "fn": 3,
+      "tn": 8
+    },
+    {
+      "id": "gmail-108",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-109",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 1,
+      "fn": 0,
+      "tn": 92
+    },
+    {
+      "id": "gmail-110",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "tn": 17
+    },
+    {
+      "id": "gmail-111",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-112",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tn": 67
+    },
+    {
+      "id": "gmail-113",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "tn": 17
+    },
+    {
+      "id": "gmail-114",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "tn": 37
+    },
+    {
+      "id": "gmail-115",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 1,
+      "fn": 4,
+      "tn": 56
+    },
+    {
+      "id": "gmail-116",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 6,
+      "tn": 46
+    },
+    {
+      "id": "gmail-117",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-118",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "gmail-119",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 3,
+      "tn": 18
+    },
+    {
+      "id": "gmail-120",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-121",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 81
+    },
+    {
+      "id": "gmail-122",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 9,
+      "fn": 3,
+      "tn": 14
+    },
+    {
+      "id": "gmail-123",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-124",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "tn": 17
+    },
+    {
+      "id": "gmail-125",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 8,
+      "fn": 1,
+      "tn": 24
+    },
+    {
+      "id": "gmail-126",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "gmail-127",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 6,
+      "fn": 2,
+      "tn": 42
+    },
+    {
+      "id": "gmail-128",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 11
+    },
+    {
+      "id": "gmail-129",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "tn": 37
+    },
+    {
+      "id": "gmail-130",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 3,
+      "fn": 4,
+      "tn": 55
+    },
+    {
+      "id": "gmail-131",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-132",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-133",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "tn": 33
+    },
+    {
+      "id": "gmail-134",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 8,
+      "fp": 4,
+      "fn": 0,
+      "tn": 24
+    },
+    {
+      "id": "gmail-135",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 3,
+      "fn": 3,
+      "tn": 48
+    },
+    {
+      "id": "gmail-136",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 4,
+      "fn": 2,
+      "tn": 54
+    },
+    {
+      "id": "gmail-137",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 3,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "gmail-138",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 19
+    },
+    {
+      "id": "gmail-139",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 9,
+      "fn": 2,
+      "tn": 31
+    },
+    {
+      "id": "gmail-140",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 4,
+      "fn": 2,
+      "tn": 35
+    },
+    {
+      "id": "gmail-141",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 6,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-142",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 6,
+      "fn": 4,
+      "tn": 25
+    },
+    {
+      "id": "gmail-143",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 11,
+      "fp": 0,
+      "fn": 2,
+      "tn": 65
+    },
+    {
+      "id": "gmail-144",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 8,
+      "tn": 36
+    },
+    {
+      "id": "gmail-145",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 14,
+      "fn": 2,
+      "tn": 19
+    },
+    {
+      "id": "gmail-146",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-147",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 1,
+      "fn": 4,
+      "tn": 22
+    },
+    {
+      "id": "gmail-148",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 79
+    },
+    {
+      "id": "gmail-149",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tn": 55
+    },
+    {
+      "id": "gmail-150",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 4,
+      "tn": 21
+    },
+    {
+      "id": "gmail-151",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "gmail-152",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-153",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "tn": 21
+    },
+    {
+      "id": "gmail-154",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "tn": 46
+    },
+    {
+      "id": "gmail-155",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-156",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 6,
+      "fn": 3,
+      "tn": 33
+    },
+    {
+      "id": "gmail-157",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "tn": 92
+    },
+    {
+      "id": "gmail-158",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 76
+    },
+    {
+      "id": "gmail-159",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 8,
+      "fn": 0,
+      "tn": 10
+    },
+    {
+      "id": "gmail-160",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13
+    },
+    {
+      "id": "gmail-161",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 6,
+      "fn": 1,
+      "tn": 41
+    },
+    {
+      "id": "gmail-162",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 3,
+      "tn": 35
+    },
+    {
+      "id": "gmail-163",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "gmail-164",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 4,
+      "tn": 21
+    },
+    {
+      "id": "gmail-165",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "gmail-166",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 11,
+      "fp": 6,
+      "fn": 0,
+      "tn": 61
+    },
+    {
+      "id": "gmail-167",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 4,
+      "tn": 10
+    },
+    {
+      "id": "gmail-168",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-169",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 57
+    },
+    {
+      "id": "gmail-170",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 4,
+      "fn": 2,
+      "tn": 14
+    },
+    {
+      "id": "gmail-171",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-172",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "gmail-173",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 11,
+      "fn": 0,
+      "tn": 12
+    },
+    {
+      "id": "gmail-174",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    {
+      "id": "gmail-175",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 3,
+      "tn": 76
+    },
+    {
+      "id": "gmail-176",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 1,
+      "tn": 14
+    },
+    {
+      "id": "gmail-177",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 43
+    },
+    {
+      "id": "gmail-178",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 3,
+      "fn": 1,
+      "tn": 10
+    },
+    {
+      "id": "gmail-179",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 2,
+      "tn": 6
+    },
+    {
+      "id": "gmail-180",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-181",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 19
+    },
+    {
+      "id": "gmail-182",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "tn": 8
+    },
+    {
+      "id": "gmail-183",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 11
+    },
+    {
+      "id": "gmail-184",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 7,
+      "fn": 5,
+      "tn": 31
+    },
+    {
+      "id": "gmail-185",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 9,
+      "fn": 2,
+      "tn": 23
+    },
+    {
+      "id": "gmail-186",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 56
+    },
+    {
+      "id": "gmail-187",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 6,
+      "tn": 68
+    },
+    {
+      "id": "gmail-188",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 11,
+      "fn": 3,
+      "tn": 54
+    },
+    {
+      "id": "gmail-189",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 1,
+      "tn": 75
+    },
+    {
+      "id": "gmail-190",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 3,
+      "fn": 5,
+      "tn": 55
+    },
+    {
+      "id": "gmail-191",
+      "tabs": 15,
+      "duplicate_proposals": 0,
+      "tp": 18,
+      "fp": 12,
+      "fn": 0,
+      "tn": 75
+    },
+    {
+      "id": "gmail-192",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 2,
+      "tn": 27
+    },
+    {
+      "id": "gmail-193",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 1,
+      "fn": 2,
+      "tn": 32
+    },
+    {
+      "id": "gmail-194",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 15
+    },
+    {
+      "id": "gmail-195",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-196",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 2,
+      "fn": 2,
+      "tn": 23
+    },
+    {
+      "id": "gmail-197",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 19
+    },
+    {
+      "id": "gmail-198",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 6,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-199",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 13,
+      "fn": 2,
+      "tn": 27
+    },
+    {
+      "id": "gmail-200",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 2,
+      "tn": 19
+    },
+    {
+      "id": "gmail-201",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 6,
+      "fn": 3,
+      "tn": 29
+    },
+    {
+      "id": "gmail-202",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 5,
+      "fn": 2,
+      "tn": 20
+    },
+    {
+      "id": "gmail-203",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-204",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 5,
+      "tn": 28
+    },
+    {
+      "id": "gmail-205",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 8,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "gmail-206",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-207",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 3,
+      "tn": 28
+    },
+    {
+      "id": "gmail-208",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 2,
+      "fn": 0,
+      "tn": 66
+    },
+    {
+      "id": "gmail-209",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 15
+    },
+    {
+      "id": "gmail-210",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 2,
+      "tn": 21
+    },
+    {
+      "id": "gmail-211",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tn": 80
+    },
+    {
+      "id": "gmail-212",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-213",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 10,
+      "fn": 1,
+      "tn": 22
+    },
+    {
+      "id": "gmail-214",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "tn": 30
+    },
+    {
+      "id": "gmail-215",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 8,
+      "fp": 3,
+      "fn": 0,
+      "tn": 44
+    },
+    {
+      "id": "gmail-216",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "tn": 17
+    },
+    {
+      "id": "gmail-217",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "gmail-218",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "gmail-219",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 13,
+      "fn": 1,
+      "tn": 5
+    },
+    {
+      "id": "gmail-220",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 22
+    },
+    {
+      "id": "gmail-221",
+      "tabs": 14,
+      "duplicate_proposals": 0,
+      "tp": 16,
+      "fp": 0,
+      "fn": 0,
+      "tn": 75
+    },
+    {
+      "id": "gmail-222",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 1,
+      "tn": 14
+    },
+    {
+      "id": "gmail-223",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 12,
+      "fn": 0,
+      "tn": 54
+    },
+    {
+      "id": "gmail-224",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 3,
+      "fn": 4,
+      "tn": 20
+    },
+    {
+      "id": "gmail-225",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 8,
+      "fn": 1,
+      "tn": 10
+    },
+    {
+      "id": "gmail-226",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 4,
+      "tn": 54
+    },
+    {
+      "id": "gmail-227",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 4,
+      "tn": 36
+    },
+    {
+      "id": "gmail-228",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "gmail-229",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "gmail-230",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 4,
+      "tn": 34
+    },
+    {
+      "id": "gmail-231",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 4,
+      "fn": 0,
+      "tn": 19
+    },
+    {
+      "id": "gmail-232",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 6,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "gmail-233",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 1,
+      "tn": 21
+    },
+    {
+      "id": "gmail-234",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 43
+    },
+    {
+      "id": "gmail-235",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "tn": 70
+    },
+    {
+      "id": "gmail-236",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 6,
+      "tn": 45
+    },
+    {
+      "id": "gmail-237",
+      "tabs": 13,
+      "duplicate_proposals": 0,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 66
+    },
+    {
+      "id": "gmail-238",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "tn": 58
+    },
+    {
+      "id": "gmail-239",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 13,
+      "fn": 2,
+      "tn": 10
+    },
+    {
+      "id": "gmail-240",
+      "tabs": 12,
+      "duplicate_proposals": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 51
+    },
+    {
+      "id": "general-001",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 17
+    },
+    {
+      "id": "general-002",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 4,
+      "fn": 2,
+      "tn": 14
+    },
+    {
+      "id": "general-003",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-004",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "general-005",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 3,
+      "tn": 22
+    },
+    {
+      "id": "general-006",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-007",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 1,
+      "tn": 21
+    },
+    {
+      "id": "general-008",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-009",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "general-010",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-011",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "general-012",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-013",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 2,
+      "tn": 36
+    },
+    {
+      "id": "general-014",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-015",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "general-016",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 1,
+      "tn": 14
+    },
+    {
+      "id": "general-017",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "tn": 16
+    },
+    {
+      "id": "general-018",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-019",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 1,
+      "fn": 2,
+      "tn": 24
+    },
+    {
+      "id": "general-020",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-021",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-022",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 2,
+      "tn": 28
+    },
+    {
+      "id": "general-023",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-024",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "general-025",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 4,
+      "fn": 3,
+      "tn": 21
+    },
+    {
+      "id": "general-026",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-027",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 3,
+      "fn": 1,
+      "tn": 5
+    },
+    {
+      "id": "general-028",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-029",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 39
+    },
+    {
+      "id": "general-030",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-031",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "tn": 39
+    },
+    {
+      "id": "general-032",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-033",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "tn": 8
+    },
+    {
+      "id": "general-034",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-035",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 6,
+      "fn": 0,
+      "tn": 12
+    },
+    {
+      "id": "general-036",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 1,
+      "tn": 31
+    },
+    {
+      "id": "general-037",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 3,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-038",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-039",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 1,
+      "tn": 14
+    },
+    {
+      "id": "general-040",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-041",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 3,
+      "fn": 0,
+      "tn": 20
+    },
+    {
+      "id": "general-042",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "tn": 16
+    },
+    {
+      "id": "general-043",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 21
+    },
+    {
+      "id": "general-044",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "tn": 32
+    },
+    {
+      "id": "general-045",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 3,
+      "fn": 1,
+      "tn": 8
+    },
+    {
+      "id": "general-046",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-047",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "general-048",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-049",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "general-050",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "tn": 18
+    },
+    {
+      "id": "general-051",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-052",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-053",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 1,
+      "fn": 2,
+      "tn": 17
+    },
+    {
+      "id": "general-054",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-055",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "tn": 23
+    },
+    {
+      "id": "general-056",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 3,
+      "fn": 2,
+      "tn": 15
+    },
+    {
+      "id": "general-057",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23
+    },
+    {
+      "id": "general-058",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-059",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-060",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-061",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "general-062",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "tn": 17
+    },
+    {
+      "id": "general-063",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "general-064",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 1,
+      "fn": 1,
+      "tn": 31
+    },
+    {
+      "id": "general-065",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 0,
+      "fp": 2,
+      "fn": 2,
+      "tn": 6
+    },
+    {
+      "id": "general-066",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-067",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 1,
+      "tn": 20
+    },
+    {
+      "id": "general-068",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-069",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-070",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "general-071",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-072",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-073",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "tn": 25
+    },
+    {
+      "id": "general-074",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-075",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-076",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 1,
+      "fn": 2,
+      "tn": 17
+    },
+    {
+      "id": "general-077",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-078",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-079",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 2,
+      "tn": 36
+    },
+    {
+      "id": "general-080",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "tn": 30
+    },
+    {
+      "id": "general-081",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 39
+    },
+    {
+      "id": "general-082",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "tn": 32
+    },
+    {
+      "id": "general-083",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-084",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 2,
+      "tn": 27
+    },
+    {
+      "id": "general-085",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 2,
+      "tn": 38
+    },
+    {
+      "id": "general-086",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "general-087",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 1,
+      "tn": 13
+    },
+    {
+      "id": "general-088",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "general-089",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-090",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 3,
+      "fn": 1,
+      "tn": 29
+    },
+    {
+      "id": "general-091",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 21
+    },
+    {
+      "id": "general-092",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-093",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 4,
+      "fn": 2,
+      "tn": 35
+    },
+    {
+      "id": "general-094",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-095",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    },
+    {
+      "id": "general-096",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-097",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "general-098",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 4,
+      "fn": 0,
+      "tn": 4
+    },
+    {
+      "id": "general-099",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 5,
+      "fn": 2,
+      "tn": 13
+    },
+    {
+      "id": "general-100",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-101",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 4,
+      "fn": 0,
+      "tn": 35
+    },
+    {
+      "id": "general-102",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 9,
+      "fn": 2,
+      "tn": 23
+    },
+    {
+      "id": "general-103",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 21
+    },
+    {
+      "id": "general-104",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "tn": 17
+    },
+    {
+      "id": "general-105",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 2,
+      "tn": 29
+    },
+    {
+      "id": "general-106",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32
+    },
+    {
+      "id": "general-107",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 1,
+      "fp": 3,
+      "fn": 1,
+      "tn": 5
+    },
+    {
+      "id": "general-108",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 14
+    },
+    {
+      "id": "general-109",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 49
+    },
+    {
+      "id": "general-110",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-111",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 4,
+      "fn": 0,
+      "tn": 28
+    },
+    {
+      "id": "general-112",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-113",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 3,
+      "tn": 20
+    },
+    {
+      "id": "general-114",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 16
+    },
+    {
+      "id": "general-115",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "general-116",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 5,
+      "fn": 1,
+      "tn": 13
+    },
+    {
+      "id": "general-117",
+      "tabs": 6,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "tn": 9
+    },
+    {
+      "id": "general-118",
+      "tabs": 7,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18
+    },
+    {
+      "id": "general-119",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 3,
+      "fn": 2,
+      "tn": 29
+    },
+    {
+      "id": "general-120",
+      "tabs": 5,
+      "duplicate_proposals": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8
+    }
+  ],
+  "confirmedVersion": "3.4.2",
+  "worker_sha256": "27fc077508c3c8f45558b365bc5f8b949b175d2b46de1a6b22d06422594d03cb",
+  "overall": {
+    "windows": 360,
+    "tp": 1702,
+    "fp": 864,
+    "fn": 394,
+    "tn": 10565,
+    "tabs": 3190,
+    "duplicate_proposals": 0,
+    "exact": 124,
+    "micro_precision": 0.663289,
+    "micro_recall": 0.812023,
+    "micro_f1": 0.730159
+  },
+  "byLanguage": {
+    "gmail-english": {
+      "windows": 144,
+      "tp": 1155,
+      "fp": 194,
+      "fn": 70,
+      "tn": 5796,
+      "tabs": 1473,
+      "duplicate_proposals": 0,
+      "exact": 84,
+      "micro_precision": 0.85619,
+      "micro_recall": 0.942857,
+      "micro_f1": 0.897436
+    },
+    "gmail-spanish": {
+      "windows": 36,
+      "tp": 86,
+      "fp": 267,
+      "fn": 70,
+      "tn": 735,
+      "tabs": 302,
+      "duplicate_proposals": 0,
+      "exact": 0,
+      "micro_precision": 0.243626,
+      "micro_recall": 0.551282,
+      "micro_f1": 0.337917
+    },
+    "gmail-mixed": {
+      "windows": 24,
+      "tp": 52,
+      "fp": 58,
+      "fn": 99,
+      "tn": 761,
+      "tabs": 221,
+      "duplicate_proposals": 0,
+      "exact": 0,
+      "micro_precision": 0.472727,
+      "micro_recall": 0.344371,
+      "micro_f1": 0.398467
+    },
+    "gmail-french": {
+      "windows": 36,
+      "tp": 79,
+      "fp": 100,
+      "fn": 90,
+      "tn": 991,
+      "tabs": 312,
+      "duplicate_proposals": 0,
+      "exact": 1,
+      "micro_precision": 0.441341,
+      "micro_recall": 0.467456,
+      "micro_f1": 0.454023
+    },
+    "general-english": {
+      "windows": 72,
+      "tp": 234,
+      "fp": 124,
+      "fn": 3,
+      "tn": 1337,
+      "tabs": 522,
+      "duplicate_proposals": 0,
+      "exact": 33,
+      "micro_precision": 0.653631,
+      "micro_recall": 0.987342,
+      "micro_f1": 0.786555
+    },
+    "general-spanish": {
+      "windows": 18,
+      "tp": 31,
+      "fp": 58,
+      "fn": 31,
+      "tn": 374,
+      "tabs": 140,
+      "duplicate_proposals": 0,
+      "exact": 0,
+      "micro_precision": 0.348315,
+      "micro_recall": 0.5,
+      "micro_f1": 0.410596
+    },
+    "general-mixed": {
+      "windows": 12,
+      "tp": 26,
+      "fp": 27,
+      "fn": 10,
+      "tn": 219,
+      "tabs": 86,
+      "duplicate_proposals": 0,
+      "exact": 3,
+      "micro_precision": 0.490566,
+      "micro_recall": 0.722222,
+      "micro_f1": 0.58427
+    },
+    "general-french": {
+      "windows": 18,
+      "tp": 39,
+      "fp": 36,
+      "fn": 21,
+      "tn": 352,
+      "tabs": 134,
+      "duplicate_proposals": 0,
+      "exact": 3,
+      "micro_precision": 0.52,
+      "micro_recall": 0.65,
+      "micro_f1": 0.577778
+    }
+  },
+  "byActivity": {
+    "gmail-observed": {
+      "windows": 60,
+      "tp": 361,
+      "fp": 173,
+      "fn": 58,
+      "tn": 2057,
+      "tabs": 579,
+      "duplicate_proposals": 0,
+      "exact": 21,
+      "micro_precision": 0.67603,
+      "micro_recall": 0.861575,
+      "micro_f1": 0.757608
+    },
+    "gmail-none": {
+      "windows": 180,
+      "tp": 1011,
+      "fp": 446,
+      "fn": 271,
+      "tn": 6226,
+      "tabs": 1729,
+      "duplicate_proposals": 0,
+      "exact": 64,
+      "micro_precision": 0.693892,
+      "micro_recall": 0.788612,
+      "micro_f1": 0.738226
+    },
+    "general-observed": {
+      "windows": 30,
+      "tp": 98,
+      "fp": 51,
+      "fn": 26,
+      "tn": 700,
+      "tabs": 240,
+      "duplicate_proposals": 0,
+      "exact": 10,
+      "micro_precision": 0.657718,
+      "micro_recall": 0.790323,
+      "micro_f1": 0.717949
+    },
+    "general-none": {
+      "windows": 90,
+      "tp": 232,
+      "fp": 194,
+      "fn": 39,
+      "tn": 1582,
+      "tabs": 642,
+      "duplicate_proposals": 0,
+      "exact": 29,
+      "micro_precision": 0.544601,
+      "micro_recall": 0.856089,
+      "micro_f1": 0.66571
+    }
+  },
+  "unmatchedEmail": {
+    "total": 320,
+    "grouped": 76
+  }
+}

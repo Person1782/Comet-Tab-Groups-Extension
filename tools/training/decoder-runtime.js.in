@@ -1,0 +1,257 @@
+// The coefficients are fitted from synthetic train windows by train_group_decoder.py.
+globalThis.LocalPurposeDecoder = (() => {
+  const coefficients = __COEFFICIENTS__;
+  const cutoff = __CUTOFF__;
+  const attachmentWeights = __ATTACHMENT_COEFFICIENTS__;
+  const attachmentCutoff = __ATTACHMENT_CUTOFF__;
+  const attachmentMargin = __ATTACHMENT_MARGIN__;
+  // Larger windows supply ProjectModel's bounded shortlist.
+  const maxDenseTabs = 72;
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+  function neighborhoods(count, values) {
+    const top = new Float64Array(count);
+    const middle = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      const row = [];
+      for (let j = 0; j < count; j++) if (j !== i) row.push(values[i * count + j]);
+      row.sort((a, b) => b - a);
+      const k = Math.min(7, row.length);
+      top[i] = row[0];
+      middle[i] = (row[(k - 1) >> 1] + row[k >> 1]) / 2;
+    }
+    return { top, middle };
+  }
+
+  function relative(value, i, j, neighbors) {
+    const a = value - neighbors.top[i];
+    const b = value - neighbors.top[j];
+    return [value - (neighbors.middle[i] + neighbors.middle[j]) / 2, Math.min(a, b), Math.max(a, b)];
+  }
+
+  function pairLogit(edge, nearMetric, nearRaw) {
+    const {i, j, raw, metric} = edge;
+    const same = Number(Boolean(edge.same));
+    const words = clamp(edge.words, 0, 1);
+    const visits = Math.log1p(clamp(edge.switches, 0, 10));
+    const opener = Number(Boolean(edge.opener));
+    const features = [
+      1, same, clamp(edge.gap, -1, 0), Math.sqrt(clamp(edge.agreement, 0, 1)),
+      raw, metric, words, visits, opener,
+      ...relative(metric, i, j, nearMetric), ...relative(raw, i, j, nearRaw),
+      metric * same, words * same, visits * same, opener * same,
+      Math.max(metric - 0.5, 0), Math.max(metric - 0.70, 0), Math.max(words - 0.35, 0),
+      Math.max(visits - 0.6, 0), Math.max(raw - 0.6, 0),
+      Math.min(2 * visits, 1) * Math.max(metric, 0), Math.sqrt(words) * Math.max(metric, 0)
+    ];
+    let value = 0;
+    for (let k = 0; k < features.length; k++) value += coefficients[k] * features[k];
+    return clamp(value, -6, 6);
+  }
+
+  function validEdge(edge, count) {
+    if (!edge) return false;
+    const {i, j} = edge;
+    return Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < count && j < count && i !== j &&
+      [edge.raw, edge.metric, edge.words, edge.switches, edge.gap, edge.agreement].every(Number.isFinite);
+  }
+
+  function recordNeighbor(values, score) {
+    let i = values.length;
+    while (i > 0 && values[i - 1] < score) i--;
+    if (i < 7) values.splice(i, 0, score);
+    if (values.length > 7) values.pop();
+  }
+
+  function sparseNeighbors(rows) {
+    return {
+      top: rows.map((row) => row[0] ?? 0),
+      middle: rows.map((row) => row.length ? (row[(row.length - 1) >> 1] + row[row.length >> 1]) / 2 : 0)
+    };
+  }
+
+  function recordBest(values, next) {
+    for (let k = 0; k < values.length; k++) {
+      if (next > values[k]) {
+        const displaced = values[k];
+        values[k] = next;
+        next = displaced;
+      }
+    }
+  }
+
+  // Score an isolated tab against each nearby established group, using all
+  // observed links and the two strongest independently supporting members.
+  function attachSingletons(labels, sizes, edges, nearMetric, nearRaw) {
+    const evidence = new Map();
+    for (const edge of edges) {
+      const a = labels[edge.i], b = labels[edge.j];
+      if (a === b || (sizes[a] === 1) === (sizes[b] === 1)) continue;
+      const single = sizes[a] === 1 ? edge.i : edge.j;
+      const group = sizes[a] === 1 ? b : a;
+      if (!evidence.has(single)) evidence.set(single, new Map());
+      const options = evidence.get(single);
+      if (!options.has(group)) {
+        options.set(group, {count: 0, same: 0, supported: 0, agreement: 0, sum: 0, minimum: 6,
+          logits: [-6, -6, -6], metrics: [-1, -1], cosines: [-1, -1], words: 0, visits: 0, openers: 0});
+      }
+      const tally = options.get(group);
+      const logit = pairLogit(edge, nearMetric, nearRaw);
+      tally.count++;
+      tally.same += Number(Boolean(edge.same));
+      tally.agreement += edge.agreement;
+      tally.supported += Number(Boolean(edge.same && edge.agreement > 0.8 &&
+        (edge.metric > 0.35 || edge.switches >= 2 || edge.opener)));
+      tally.sum += logit;
+      tally.minimum = Math.min(tally.minimum, logit);
+      recordBest(tally.logits, logit);
+      recordBest(tally.metrics, edge.metric);
+      recordBest(tally.cosines, edge.raw);
+      tally.words = Math.max(tally.words, edge.words);
+      tally.visits += Math.log1p(Math.min(10, edge.switches));
+      tally.openers += Number(Boolean(edge.opener));
+    }
+
+    // Score against the original memberships. An assignment in this pass
+    // cannot become evidence to pull in the next isolated tab.
+    const result = labels.slice();
+    for (const [single, options] of evidence) {
+      let best = -Infinity, runner = -Infinity, selected = -1;
+      for (const [group, tally] of options) {
+        const n = tally.count;
+        if (n < 2) continue;
+        const size = sizes[group];
+        const features = [
+          1, Math.log1p(size), n / size, tally.same / n, tally.supported / n, tally.supported / size,
+          tally.agreement / n, tally.sum / n, tally.minimum, ...tally.logits, ...tally.metrics,
+          ...tally.cosines, tally.words, tally.visits / n, Math.min(1, tally.visits),
+          Math.min(1, tally.openers), clamp(tally.logits[1] - cutoff + 1, 0, 1),
+          Math.min(3, tally.supported), Math.log1p(n)
+        ];
+        let score = 0;
+        for (let k = 0; k < features.length; k++) score += attachmentWeights[k] * features[k];
+        if (score > best) {
+          runner = best;
+          best = score;
+          selected = group;
+        } else if (score > runner) {
+          runner = score;
+        }
+      }
+      if (best >= attachmentCutoff && best - runner >= attachmentMargin) result[single] = selected;
+    }
+    return result;
+  }
+
+  function sparsePartition(count, edges) {
+    if (edges.length > maxDenseTabs * count) return null;
+    const raw = Array.from({length: count}, () => []);
+    const metric = Array.from({length: count}, () => []);
+    const seen = new Set();
+    for (const edge of edges) {
+      if (!validEdge(edge, count)) return null;
+      const {i, j} = edge;
+      const key = Math.min(i, j) * count + Math.max(i, j);
+      if (seen.has(key)) return null;
+      seen.add(key);
+      for (const slot of [i, j]) {
+        recordNeighbor(raw[slot], edge.raw);
+        recordNeighbor(metric[slot], edge.metric);
+      }
+    }
+    const nearRaw = sparseNeighbors(raw);
+    const nearMetric = sparseNeighbors(metric);
+    const adjacency = Array.from({length: count}, () => new Map());
+    const candidates = [];
+    for (const edge of edges) {
+      const value = pairLogit(edge, nearMetric, nearRaw);
+      const evidence = {sum: value, observed: 1};
+      adjacency[edge.i].set(edge.j, evidence);
+      adjacency[edge.j].set(edge.i, evidence);
+      if (value > cutoff) candidates.push({i: edge.i, j: edge.j, value});
+    }
+    candidates.sort((a, b) => b.value - a.value || a.i - b.i || a.j - b.j);
+    const parent = Array.from({length: count}, (_, i) => i);
+    const size = new Int32Array(count).fill(1);
+    function leader(i) {
+      while (parent[i] !== i) {
+        parent[i] = parent[parent[i]];
+        i = parent[i];
+      }
+      return i;
+    }
+    for (const edge of candidates) {
+      let a = leader(edge.i), b = leader(edge.j);
+      if (a === b) continue;
+      const link = adjacency[a].get(b);
+      if (!link) continue;
+      const possible = size[a] * size[b];
+      // Give unobserved pairs mild negative evidence. A single bridge cannot
+      // indefinitely join otherwise unrelated, ever-larger components.
+      if (link.sum + (possible - link.observed) * (cutoff - 1) <= cutoff * possible) continue;
+      if (size[a] > size[b]) [a, b] = [b, a];
+      parent[a] = b;
+      size[b] += size[a];
+      adjacency[b].delete(a);
+      for (const [neighbor, prior] of adjacency[a]) {
+        if (neighbor === b) continue;
+        const other = adjacency[b].get(neighbor);
+        const merged = other ? {sum: prior.sum + other.sum, observed: prior.observed + other.observed} : prior;
+        adjacency[b].set(neighbor, merged);
+        adjacency[neighbor].delete(a);
+        adjacency[neighbor].set(b, merged);
+      }
+      adjacency[a].clear();
+    }
+    return attachSingletons(parent.map((_, i) => leader(i)), size, edges, nearMetric, nearRaw);
+  }
+
+  // Average-link merging balances a positive match with all of the observed
+  // contrary evidence supplied by the other members of the proposed groups.
+  function partition(count, edges) {
+    if (!Number.isSafeInteger(count) || count < 2 || !Array.isArray(edges)) return null;
+    if (count > maxDenseTabs) return sparsePartition(count, edges);
+    if (edges.length !== count * (count - 1) / 2) return null;
+    const raw = new Float64Array(count * count).fill(NaN);
+    const metric = new Float64Array(count * count);
+    for (const edge of edges) {
+      if (!validEdge(edge, count)) return null;
+      const {i, j} = edge;
+      if (!Number.isNaN(raw[i * count + j])) return null;
+      raw[i * count + j] = raw[j * count + i] = edge.raw;
+      metric[i * count + j] = metric[j * count + i] = edge.metric;
+    }
+    const nearRaw = neighborhoods(count, raw);
+    const nearMetric = neighborhoods(count, metric);
+    const affinity = new Float64Array(count * count);
+    for (const edge of edges) {
+      const value = pairLogit(edge, nearMetric, nearRaw);
+      affinity[edge.i * count + edge.j] = affinity[edge.j * count + edge.i] = value;
+    }
+    const size = new Int32Array(count).fill(1);
+    const labels = Array.from({length: count}, (_, i) => i);
+    for (;;) {
+      let best = cutoff;
+      let a = -1, b = -1;
+      for (let i = 1; i < count; i++) if (size[i]) {
+        for (let j = 0; j < i; j++) if (size[j] && affinity[i * count + j] > best) {
+          best = affinity[i * count + j];
+          a = i;
+          b = j;
+        }
+      }
+      if (a < 0) break;
+      const total = size[a] + size[b];
+      for (let k = 0; k < count; k++) if (size[k] && k !== a && k !== b) {
+        const average = (size[a] * affinity[a * count + k] + size[b] * affinity[b * count + k]) / total;
+        affinity[b * count + k] = affinity[k * count + b] = average;
+      }
+      size[b] = total;
+      size[a] = 0;
+      for (let k = 0; k < count; k++) if (labels[k] === a) labels[k] = b;
+    }
+    return labels;
+  }
+
+  return Object.freeze({partition, cutoff, maxDenseTabs});
+})();

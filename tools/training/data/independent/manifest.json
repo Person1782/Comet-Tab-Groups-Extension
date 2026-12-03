@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "families": {
+    "gmail": {
+      "cases": 200,
+      "tab_appearances": 2103,
+      "mail_appearances": 944,
+      "number_of_groups": {
+        "3": 118,
+        "2": 44,
+        "4": 38
+      },
+      "zero_activity": 164
+    },
+    "general": {
+      "cases": 200,
+      "tab_appearances": 2058,
+      "mail_appearances": 50,
+      "number_of_groups": {
+        "3": 115,
+        "2": 55,
+        "4": 30
+      },
+      "zero_activity": 164
+    }
+  },
+  "tasks": 40,
+  "authored_cards": 160,
+  "independent_evidence_pages": 320,
+  "distinct_case_signatures": 400,
+  "sources_overlap": 0,
+  "benchmark_sha256": "9d64cef3c145a2991806e19d042a85c3c2577bde9288b92683b69233e916bf89",
+  "separate_handwritten_sha256": "ff51d96d45d9474e30a47551981ef2a68ac66c6e1041f8fce3d46ead59707e67",
+  "source_forms": [
+    {
+      "family": "gmail",
+      "mail": false,
+      "generic_title": false,
+      "n": 891
+    },
+    {
+      "family": "gmail",
+      "mail": true,
+      "generic_title": false,
+      "n": 790
+    },
+    {
+      "family": "gmail",
+      "mail": true,
+      "generic_title": true,
+      "n": 154
+    },
+    {
+      "family": "gmail",
+      "mail": false,
+      "generic_title": true,
+      "n": 268
+    },
+    {
+      "family": "general",
+      "mail": false,
+      "generic_title": true,
+      "n": 429
+    },
+    {
+      "family": "general",
+      "mail": false,
+      "generic_title": false,
+      "n": 1579
+    },
+    {
+      "family": "general",
+      "mail": true,
+      "generic_title": false,
+      "n": 42
+    },
+    {
+      "family": "general",
+      "mail": true,
+      "generic_title": true,
+      "n": 8
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "counts": {
+    "train": {
+      "windows": {
+        "general": 10000,
+        "email": 2000
+      },
+      "pairs": {
+        "general": 120000,
+        "email": 24000
+      }
+    },
+    "validation": {
+      "windows": {
+        "general": 1000,
+        "email": 200
+      },
+      "pairs": {
+        "general": 12000,
+        "email": 2400
+      }
+    },
+    "test": {
+      "windows": {
+        "general": 1000,
+        "email": 200
+      },
+      "pairs": {
+        "general": 12000,
+        "email": 2400
+      }
+    }
+  },
+  "uncompressed_sha256": {
+    "documents": "d7cac80c23e4c32cac93743d51d3c5685cfb659a978f8b2f434a088e1e4c8bd5",
+    "versions": "10d5da4919fd217c17b43893b21c76e4a8692ef4c15f694b8dadb02c810273b8",
+    "versions-pairs": "380315b7deddbfc47337032683d51de6c774488e70fbeee693515a167ddd60f3"
+  },
+  "labels": {
+    "world-history": "History",
+    "english-class": "English",
+    "assigned-reading": "Reading",
+    "leisure-books": "Outside reading",
+    "reading-club": "Book club",
+    "math": "Math",
+    "biology": "Biology",
+    "chemistry": "Chemistry",
+    "physics": "Physics",
+    "spanish": "Spanish",
+    "economics": "Economics",
+    "programming-course": "Computer science",
+    "hackathons": "Hackathons",
+    "tech-meetups": "Technology meetups",
+    "concerts": "Concerts",
+    "weddings": "Wedding planning",
+    "grocery-run": "Shopping \u00b7 Groceries",
+    "home-furniture": "Shopping \u00b7 Home",
+    "clothing": "Shopping \u00b7 Clothing",
+    "consumer-electronics": "Shopping \u00b7 Electronics",
+    "gift-shopping": "Shopping \u00b7 Gifts",
+    "vex-robot": "VEX robotics",
+    "conrad-optics": "Wearable optics",
+    "track-team": "Track team",
+    "soccer": "Soccer",
+    "basketball": "Basketball",
+    "swimming": "Swimming",
+    "ceramics": "Ceramics",
+    "stage-production": "Theater production",
+    "debate": "Debate",
+    "woodworking": "Woodworking",
+    "gardening": "Gardening",
+    "meal-planning": "Cooking",
+    "travel": "Travel",
+    "hiking": "Hiking",
+    "video-games": "Games",
+    "film-night": "Film",
+    "software-maintenance": "Software development",
+    "research-lab": "Research",
+    "job-search": "Job applications",
+    "budgeting": "Budgeting",
+    "photography": "Photography",
+    "browser-help": "Browser support",
+    "life-hacks": "Household tips",
+    "medical-physics": "Medical physics",
+    "clinic-scheduling": "Clinic appointments",
+    "medical-billing": "Medical billing",
+    "imaging": "Diagnostic imaging",
+    "oncology-literature": "Cancer outcomes review",
+    "radiation-monitoring": "Workplace dosimetry",
+    "clinic-admin": "Clinic administration",
+    "personal-wellbeing": "Personal wellbeing",
+    "water-monitoring": "Watershed monitoring",
+    "community-radio": "Community radio",
+    "museum-exhibit": "Museum exhibition",
+    "transit-analysis": "Transit service analysis",
+    "accessibility": "Accessibility review",
+    "renewable-energy": "Solar design"
+  },
+  "new_purpose_count": 14
+}

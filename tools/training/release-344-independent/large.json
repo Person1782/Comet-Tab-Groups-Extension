@@ -1,0 +1,235 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "large",
+  "banks": {
+    "large": "e499b93fcb20eac40a21065e60f78d28d5f6d0fa877797856620aab717eb0845"
+  },
+  "browserVersion": "157.0.8103.51",
+  "runtime_sha256": {
+    "background.js": "d0a54de99b8f0c9a1cb021f7f9d752b556106e5227712538870347c9b77fe5cb",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "local-translation.js": "209917bc79df8f757af82db0f945cdb36804e2320b77864c982fd5be07874b05",
+    "manifest.json": "8b6c96cfac8f857def3ec7522c7a278281ba556ae99864ba03c99865b36c0152",
+    "page-content.js": "5f20c179c79d3322d85874b1d4a7847aaf411273f83313ae66026deee33f34ef",
+    "project-model.js": "c7160f5e819c748242805c2e87a3f90f0b13abcbb82742484b3f5ae183431229",
+    "project-sorter.js": "d852a8071a4bc01f5afd0b4fe4536a065ceb74879b759700c68b38d8c46a1e3d",
+    "vendor/bergamot/engine.wasm": "95a2b58dd6773bf1b3f345d71f9149928b9f75f4ec9c9064c0b3e42c298671b2",
+    "vendor/bergamot/lex.50.50.esen.s2t.bin": "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969",
+    "vendor/bergamot/lex.50.50.fren.s2t.bin": "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea",
+    "vendor/bergamot/model.esen.intgemm.alphas.bin": "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0",
+    "vendor/bergamot/model.fren.intgemm.alphas.bin": "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09",
+    "vendor/bergamot/runtime.js": "95a537e4518db149fe31eda25fb80ab5a7a1a4717a2044782cf237188f5bc22a",
+    "vendor/bergamot/vocab.esen.spm": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845",
+    "vendor/bergamot/vocab.fren.spm": "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a",
+    "vendor/e5/model-part1.bin": "737dbc67ce5d8d10076d4375d5ce46812fbe5a8bbe743e5b44a7d021966aa9e3",
+    "vendor/e5/model-part2.bin": "d45508c56cfc26b39f8adf8b94538525b13c6fffa6162dd5caebf1a9f3bec53c",
+    "vendor/e5/secondary.js": "f051565cf2be84ede479fb317b0b21dc19711bdd613434fc747feff0e81f4fa1",
+    "vendor/e5/tokenizer.js": "625d00b7830ab0345c076457ea593b80e63babd2aa7a0a7c53637e14af5b9c78",
+    "vendor/e5/tokenizer.json": "24845927c35eb41a075cf0a3fb8a7a0f81e7a8518c9e01dafdf7c90deac679c3",
+    "vendor/minilm/model_quantized.onnx": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+    "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+    "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "worker.js": "dff9dcf166459519a538b3414c33c58ff0ff1a80d4bec81c1f7360d9165dfb39"
+  },
+  "assetSignature": "41bea2f93e8ba2583b7f0954a5dc8c073bd50fc750ed60507de8881223e8d7f3",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "strings_encoded": 2722,
+  "secondary_views": 0,
+  "translated_tabs": 4,
+  "shards": [
+    {
+      "index": 0,
+      "windows": 4,
+      "elapsedMs": 22211,
+      "assetSignature": "41bea2f93e8ba2583b7f0954a5dc8c073bd50fc750ed60507de8881223e8d7f3",
+      "input_sha256": "f811ec4672491a96d2bbbf36285bbec6df350ed1cf67b90f541c544ae9d9a0b0",
+      "placements_sha256": "9a776d824b2838b500f3c8bbfe598f5543e022d049cc74e8f731122ec6488ab3",
+      "stringsEncoded": 2722,
+      "secondaryViews": 0,
+      "translatedTabs": 4,
+      "browserVersion": "157.0.8103.51"
+    }
+  ],
+  "window_ids_sha256": "edfcdd15560f308ac1778c36c5cd5e94381cf8ea4eb7aa9d4885175989088090",
+  "input_sha256": "f811ec4672491a96d2bbbf36285bbec6df350ed1cf67b90f541c544ae9d9a0b0",
+  "families": {
+    "large": {
+      "windows": 4,
+      "allPairs": {
+        "tp": 1098,
+        "fp": 43,
+        "fn": 94,
+        "tn": 60573,
+        "tabs": 660,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.962314,
+        "micro_recall": 0.921141,
+        "micro_f1": 0.941277
+      },
+      "emailToReferencePairs": {
+        "tp": 12,
+        "fp": 2,
+        "fn": 0,
+        "tn": 1282,
+        "tabs": 660,
+        "duplicate_proposals": 0,
+        "exact": 2,
+        "micro_precision": 0.857143,
+        "micro_recall": 1,
+        "micro_f1": 0.923077
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 660,
+          "relatedTabs": 648,
+          "withCorrectCompanion": 635,
+          "groupedTabs": 646,
+          "withUnrelatedCompanion": 40,
+          "withOnlyCorrectCompanions": 606,
+          "withEveryCorrectCompanionOnly": 529
+        },
+        "gmailThreads": {
+          "tabAppearances": 8,
+          "relatedTabs": 4,
+          "withCorrectCompanion": 4,
+          "groupedTabs": 6,
+          "withUnrelatedCompanion": 2,
+          "withOnlyCorrectCompanions": 4,
+          "withEveryCorrectCompanionOnly": 4
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 648,
+          "relatedTabs": 644,
+          "withCorrectCompanion": 631,
+          "groupedTabs": 640,
+          "withUnrelatedCompanion": 38,
+          "withOnlyCorrectCompanions": 602,
+          "withEveryCorrectCompanionOnly": 525
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 4,
+          "withCorrectCompanion": 4,
+          "groupedTabs": 6,
+          "withUnrelatedCompanion": 2,
+          "withOnlyCorrectCompanions": 4,
+          "withEveryCorrectCompanionOnly": 4
+        }
+      }
+    }
+  },
+  "perWindow": [
+    {
+      "id": "stress-103-forward",
+      "tabs": 103,
+      "duplicate_proposals": 0,
+      "tp": 144,
+      "fp": 13,
+      "fn": 6,
+      "tn": 5090,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "assigned": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-103-reversed",
+      "tabs": 103,
+      "duplicate_proposals": 0,
+      "tp": 144,
+      "fp": 13,
+      "fn": 6,
+      "tn": 5090,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "assigned": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-227-forward",
+      "tabs": 227,
+      "duplicate_proposals": 0,
+      "tp": 404,
+      "fp": 11,
+      "fn": 42,
+      "tn": 25194,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "assigned": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-227-reversed",
+      "tabs": 227,
+      "duplicate_proposals": 0,
+      "tp": 406,
+      "fp": 6,
+      "fn": 40,
+      "tn": 25199,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "assigned": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    }
+  ]
+}

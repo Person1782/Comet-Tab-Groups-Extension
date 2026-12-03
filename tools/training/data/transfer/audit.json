@@ -1,0 +1,122 @@
+{
+  "counts": {
+    "train": {
+      "general": {
+        "versions": 10000,
+        "cross_project_threads_in_same_window": 0,
+        "medical_physics_with_another_medical_purpose": 480,
+        "pairs": 120000,
+        "positive": 60000,
+        "cross_host_positive": 56848,
+        "same_host_negative": 11974,
+        "different_thread_negative": 0,
+        "negative": 60000
+      },
+      "email": {
+        "versions": 2000,
+        "cross_project_threads_in_same_window": 2000,
+        "medical_physics_with_another_medical_purpose": 569,
+        "pairs": 24000,
+        "positive": 12000,
+        "cross_host_positive": 11580,
+        "same_host_negative": 5710,
+        "different_thread_negative": 3774,
+        "negative": 12000
+      }
+    },
+    "validation": {
+      "general": {
+        "versions": 1000,
+        "cross_project_threads_in_same_window": 0,
+        "medical_physics_with_another_medical_purpose": 53,
+        "pairs": 12000,
+        "positive": 6000,
+        "cross_host_positive": 5638,
+        "same_host_negative": 1192,
+        "different_thread_negative": 0,
+        "negative": 6000
+      },
+      "email": {
+        "versions": 200,
+        "cross_project_threads_in_same_window": 200,
+        "medical_physics_with_another_medical_purpose": 57,
+        "pairs": 2400,
+        "positive": 1200,
+        "cross_host_positive": 1165,
+        "same_host_negative": 548,
+        "different_thread_negative": 367,
+        "negative": 1200
+      }
+    },
+    "test": {
+      "general": {
+        "versions": 1000,
+        "cross_project_threads_in_same_window": 0,
+        "medical_physics_with_another_medical_purpose": 48,
+        "pairs": 12000,
+        "positive": 6000,
+        "cross_host_positive": 5667,
+        "same_host_negative": 1191,
+        "different_thread_negative": 0,
+        "negative": 6000
+      },
+      "email": {
+        "versions": 200,
+        "cross_project_threads_in_same_window": 200,
+        "medical_physics_with_another_medical_purpose": 57,
+        "pairs": 2400,
+        "positive": 1200,
+        "cross_host_positive": 1164,
+        "same_host_negative": 581,
+        "different_thread_negative": 369,
+        "negative": 1200
+      }
+    }
+  },
+  "documents": 27978,
+  "thread_documents": {
+    "train": 3712,
+    "validation": 1160,
+    "test": 1160
+  },
+  "thread_documents_with_non_english_sentences": {
+    "train": 996,
+    "validation": 299,
+    "test": 308
+  },
+  "cross_split_thread_overlap": {
+    "title": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "body": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "text": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "subject": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    }
+  },
+  "cross_split_combined_input_overlap": {
+    "train__validation": 0,
+    "train__test": 0,
+    "validation__test": 0
+  },
+  "pairs_in_both_new_and_prior_sources": 0,
+  "shared_old_new_tab_sets": 0,
+  "shared_old_new_purpose_sets": 0,
+  "distinct_pairs_per_window": {
+    "positive": 6,
+    "negative": 6
+  },
+  "distinct_new_unordered_pairs": 172800
+}

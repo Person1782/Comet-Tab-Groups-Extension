@@ -1,0 +1,230 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "410",
+  "banks": {
+    "sampled": "9d64cef3c145a2991806e19d042a85c3c2577bde9288b92683b69233e916bf89",
+    "handwritten": "ff51d96d45d9474e30a47551981ef2a68ac66c6e1041f8fce3d46ead59707e67"
+  },
+  "source": "guarded-e5",
+  "stageSHA": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+  "neuralSHA": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+  "e5SHA": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+  "input_sha256": "df7f4812e6714e20ae85c78229e02288c3d6b89c046173eddb1921be53dab125",
+  "families": {
+    "gmail": {
+      "windows": 200,
+      "allPairs": {
+        "tp": 1876,
+        "fp": 266,
+        "fn": 173,
+        "tn": 8253,
+        "tabs": 2103,
+        "duplicate_proposals": 0,
+        "exact": 100,
+        "micro_precision": 0.875817,
+        "micro_recall": 0.915569,
+        "micro_f1": 0.895252
+      },
+      "emailToReferencePairs": {
+        "tp": 1174,
+        "fp": 139,
+        "fn": 118,
+        "tn": 4128,
+        "tabs": 2103,
+        "duplicate_proposals": 0,
+        "exact": 100,
+        "micro_precision": 0.894136,
+        "micro_recall": 0.908669,
+        "micro_f1": 0.901344
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 2103,
+          "relatedTabs": 1836,
+          "withCorrectCompanion": 1739,
+          "groupedTabs": 1823,
+          "withUnrelatedCompanion": 301,
+          "withOnlyCorrectCompanions": 1522,
+          "withEveryCorrectCompanionOnly": 1424
+        },
+        "gmailThreads": {
+          "tabAppearances": 944,
+          "relatedTabs": 744,
+          "withCorrectCompanion": 687,
+          "groupedTabs": 731,
+          "withUnrelatedCompanion": 124,
+          "withOnlyCorrectCompanions": 607,
+          "withEveryCorrectCompanionOnly": 565
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 1150,
+          "relatedTabs": 1092,
+          "withCorrectCompanion": 1052,
+          "groupedTabs": 1092,
+          "withUnrelatedCompanion": 177,
+          "withOnlyCorrectCompanions": 915,
+          "withEveryCorrectCompanionOnly": 859
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 744,
+          "withCorrectCompanion": 681,
+          "groupedTabs": 721,
+          "withUnrelatedCompanion": 97,
+          "withOnlyCorrectCompanions": 624,
+          "withEveryCorrectCompanionOnly": 603
+        }
+      }
+    },
+    "general": {
+      "windows": 200,
+      "allPairs": {
+        "tp": 1920,
+        "fp": 200,
+        "fn": 119,
+        "tn": 7931,
+        "tabs": 2058,
+        "duplicate_proposals": 0,
+        "exact": 129,
+        "micro_precision": 0.90566,
+        "micro_recall": 0.941638,
+        "micro_f1": 0.923299
+      },
+      "emailToReferencePairs": {
+        "tp": 82,
+        "fp": 0,
+        "fn": 19,
+        "tn": 330,
+        "tabs": 2058,
+        "duplicate_proposals": 0,
+        "exact": 189,
+        "micro_precision": 1,
+        "micro_recall": 0.811881,
+        "micro_f1": 0.896175
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 2058,
+          "relatedTabs": 1799,
+          "withCorrectCompanion": 1742,
+          "groupedTabs": 1789,
+          "withUnrelatedCompanion": 199,
+          "withOnlyCorrectCompanions": 1590,
+          "withEveryCorrectCompanionOnly": 1500
+        },
+        "gmailThreads": {
+          "tabAppearances": 50,
+          "relatedTabs": 50,
+          "withCorrectCompanion": 39,
+          "groupedTabs": 39,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 39,
+          "withEveryCorrectCompanionOnly": 39
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 1962,
+          "relatedTabs": 1749,
+          "withCorrectCompanion": 1703,
+          "groupedTabs": 1750,
+          "withUnrelatedCompanion": 199,
+          "withOnlyCorrectCompanions": 1551,
+          "withEveryCorrectCompanionOnly": 1461
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 50,
+          "withCorrectCompanion": 39,
+          "groupedTabs": 39,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 39,
+          "withEveryCorrectCompanionOnly": 39
+        }
+      }
+    },
+    "handwritten": {
+      "windows": 10,
+      "allPairs": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 2,
+        "tn": 157,
+        "tabs": 71,
+        "duplicate_proposals": 0,
+        "exact": 9,
+        "micro_precision": 1,
+        "micro_recall": 0.966667,
+        "micro_f1": 0.983051
+      },
+      "emailToReferencePairs": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 1,
+        "tn": 76,
+        "tabs": 71,
+        "duplicate_proposals": 0,
+        "exact": 9,
+        "micro_precision": 1,
+        "micro_recall": 0.975,
+        "micro_f1": 0.987342
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 71,
+          "relatedTabs": 60,
+          "withCorrectCompanion": 59,
+          "groupedTabs": 59,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 59,
+          "withEveryCorrectCompanionOnly": 57
+        },
+        "gmailThreads": {
+          "tabAppearances": 29,
+          "relatedTabs": 20,
+          "withCorrectCompanion": 20,
+          "groupedTabs": 20,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 20,
+          "withEveryCorrectCompanionOnly": 19
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 40,
+          "relatedTabs": 40,
+          "withCorrectCompanion": 39,
+          "groupedTabs": 39,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 39,
+          "withEveryCorrectCompanionOnly": 38
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 20,
+          "withCorrectCompanion": 20,
+          "groupedTabs": 20,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 20,
+          "withEveryCorrectCompanionOnly": 19
+        }
+      }
+    }
+  },
+  "exposure": {
+    "gmail": {
+      "absent": 200,
+      "exposed": 34,
+      "mailbox": 9,
+      "mailboxWithCompanion": 0
+    },
+    "general": {
+      "absent": 0,
+      "exposed": 0,
+      "mailbox": 46,
+      "mailboxWithCompanion": 0
+    },
+    "handwritten": {
+      "absent": 9,
+      "exposed": 0,
+      "mailbox": 2,
+      "mailboxWithCompanion": 0
+    }
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "primaryTexts": 26813,
+  "e5Texts": 4105
+}

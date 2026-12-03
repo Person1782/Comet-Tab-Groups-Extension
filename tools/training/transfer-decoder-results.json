@@ -1,0 +1,300 @@
+{
+  "selection": "Maximize worst precision/recall of all three validation families. Fixed full-batch train-only regularized logistic coefficients; final diagnostics use independent test windows.",
+  "coverage": {
+    "windows": {
+      "transfer-general": 10000,
+      "transfer-email": 2000
+    },
+    "edges": 1580283,
+    "positive_edges": 195362,
+    "window_ids_sha256": "f780bb7e49c024294f637b41e017434a04fc1cb4b09cae51ff820f5389757195",
+    "raw_edge_sha256": "ea7bd052458cad6f2cacc68bd45f79f779ffdaae79197053b9c406291b1c1d85",
+    "raw_manifests_sha256": "f2c0eaded38286839f77c1424080da034ae5752e7469b0cad3e49c08df3328dd"
+  },
+  "validation_input_sha256": "75bf98a027535c20e89dd36049fee42a258e1afd641e9ce85200abfdff13d009",
+  "steps": [
+    {
+      "edges": 1580283,
+      "step_norm": 5.228617655
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 2.385970949
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 1.978653381
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 1.639801571
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 1.4471817
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 1.179601264
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 0.586787764
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 0.110045099
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 0.0036576
+    },
+    {
+      "edges": 1580283,
+      "step_norm": 4.237e-06
+    }
+  ],
+  "class_confidence_scale": 1.0,
+  "cutoff": -0.9,
+  "quantized_coefficient_sha256": "661f905c43da1215b28b411e967847346bdb0e03e5011d7d5b2089f432f779fb",
+  "coefficients": [
+    -3.92605188,
+    0.15647352,
+    1.85915291,
+    2.27030395,
+    0.00179269,
+    2.57777343,
+    0.36222319,
+    1.04714132,
+    1.19230655,
+    3.73382161,
+    2.60092199,
+    2.12154857,
+    0.84072492,
+    -0.0941951,
+    -0.10456646,
+    1.84819487,
+    0.208279,
+    0.56250376,
+    0.57781982,
+    1.60546413,
+    0.22399663,
+    0.1018686,
+    0.46058607,
+    0.15135579,
+    0.61433631,
+    0.39161606
+  ],
+  "validation": {
+    "old-general": {
+      "precision": 0.946911,
+      "recall": 0.92691,
+      "tp": 22117,
+      "fp": 1240,
+      "fn": 1744
+    },
+    "transfer-general": {
+      "precision": 0.955103,
+      "recall": 0.977749,
+      "tp": 16742,
+      "fp": 787,
+      "fn": 381
+    },
+    "transfer-email": {
+      "precision": 0.92787,
+      "recall": 0.925676,
+      "tp": 2740,
+      "fp": 213,
+      "fn": 220
+    }
+  },
+  "trials": [
+    {
+      "class_confidence_scale": 1.0,
+      "newton_steps": [
+        {
+          "edges": 1580283,
+          "step_norm": 5.228617655
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.385970949
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.978653381
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.639801571
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.4471817
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.179601264
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.586787764
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.110045099
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.0036576
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 4.237e-06
+        }
+      ],
+      "best_min_rate_so_far": 0.925676
+    },
+    {
+      "class_confidence_scale": 0.33,
+      "newton_steps": [
+        {
+          "edges": 1580283,
+          "step_norm": 6.444679719
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.617828044
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.218779336
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.90080793
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.50758218
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.919805723
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.28090181
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.020855889
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.00011141
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 3e-09
+        }
+      ],
+      "best_min_rate_so_far": 0.925676
+    },
+    {
+      "class_confidence_scale": 0.1,
+      "newton_steps": [
+        {
+          "edges": 1580283,
+          "step_norm": 8.392354793
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.884767711
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.658591308
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.114066043
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.483894048
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.805329056
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.206955689
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.011175183
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 3.1897e-05
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.0
+        }
+      ],
+      "best_min_rate_so_far": 0.925676
+    },
+    {
+      "class_confidence_scale": 0.04,
+      "newton_steps": [
+        {
+          "edges": 1580283,
+          "step_norm": 8.315625498
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 3.147181946
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.812214416
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.12467733
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 1.491855805
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.805342818
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.203815811
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.010685587
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 2.8765e-05
+        },
+        {
+          "edges": 1580283,
+          "step_norm": 0.0
+        }
+      ],
+      "best_min_rate_so_far": 0.925676
+    }
+  ],
+  "feature_extractor_sha256": "4d4df45e0a607f66d40192c86652522932a1d1cff949b82069eda1baeb96a5e2",
+  "js_template_sha256": "c313fd7a6c235123d95547f883ff0571fa0e166330c926899614ec81a033ae0f",
+  "sparse_attachment_checkpoint_sha256": "464d72f52a75b58f89df7d5670a0579fafa977852016ddae7f82ae39ebeb432f"
+}

@@ -1,0 +1,32 @@
+{
+  "documents": {
+    "train": 14728,
+    "validation": 2948,
+    "test": 2948,
+    "challenge": 54
+  },
+  "pairs": {
+    "train": 147520,
+    "validation": 29594,
+    "test": 29596
+  },
+  "labels": {
+    "1": 103355,
+    "0": 103355
+  },
+  "challengePairs": 100,
+  "projectCount": 46,
+  "pairKinds": {
+    "intent_positive": 103040,
+    "same_host": 20608,
+    "same_domain": 37632,
+    "same_form": 20608,
+    "random_negative": 24192,
+    "behavior_ambiguous": 630
+  },
+  "uncompressedSha256": {
+    "documents.jsonl.gz": "c58a7b09aa87794cb293f91f6ffb7efc353c0dc1db73645092f0679dd70bd795",
+    "pairs.jsonl.gz": "1f9f05cc307644201824cd1d94ee57361634249210a05598d65091632568dee1",
+    "challenge.jsonl.gz": "8bdde52365e44f2731d394772365171b0e753657601dc1b4db902e57b2d5e241"
+  }
+}

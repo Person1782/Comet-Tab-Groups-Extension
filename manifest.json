@@ -1,9 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Comet Tab Archive",
-  "version": "2.5.0",
+  "version": "3.4.4",
   "minimum_chrome_version": "114",
-  "description": "Save, organize, and restore tab groups from the browser side panel.",
+  "description": "Group tabs by project with one click and on-device AI. Save and restore groups from the side panel.",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self'"
+  },
   "icons": {
     "16": "icon16.png",
     "32": "icon32.png",
@@ -13,10 +16,12 @@
   "permissions": [
     "tabs",
     "tabGroups",
+    "scripting",
     "sidePanel",
     "storage",
     "alarms"
   ],
+  "host_permissions": ["http://*/*", "https://*/*"],
   "action": {
     "default_title": "Open Comet Tab Archive",
     "default_icon": {
@@ -30,6 +35,6 @@
     "default_path": "sidebar.html"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "worker.js"
   }
 }

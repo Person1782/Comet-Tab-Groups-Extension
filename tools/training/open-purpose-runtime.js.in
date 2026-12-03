@@ -1,0 +1,276 @@
+// Local evidence for grouping unfamiliar work. Fitted entirely on synthetic training windows.
+globalThis.LocalOpenPurpose = (() => {
+  'use strict';
+  const forest = __PAIR_MODEL__;
+  const threshold = -1.6;
+  const familiarityBoost = 1.3;
+
+  function classify(features) {
+    let score = forest.base;
+    for (let node of forest.trees) {
+      while (Array.isArray(node)) node = features[node[0]] < node[1] ? node[2] : node[3];
+      score += node;
+    }
+    return score;
+  }
+
+  function dot(a, b) {
+    let value = 0;
+    for (let i = 0; i < a.length; i++) value += a[i] * b[i];
+    return value;
+  }
+
+  function unfamiliarity(vector) {
+    const values = globalThis.LocalBroadPurpose.classify(vector);
+    let first = -Infinity, second = -Infinity;
+    for (const value of values) {
+      if (value > first) { second=first; first=value; }
+      else second=Math.max(second,value);
+    }
+    const logit = 2.3574489 + 2.0802128*(first-.61766)/.282865 +
+      1.2951513*(first-second-.415877)/.278418;
+    return 1/(1+Math.exp(logit));
+  }
+
+  function buildContext(context, vectors, prior) {
+    const counts = new Map();
+    for (const label of prior) counts.set(label, (counts.get(label)||0)+1);
+    return context.rows.map((row,i) => {
+      const vector = row.vector, focus = vectors.get(row.doc.focus) || vector;
+      if (!vector.foundation || !focus.foundation) return null;
+      const decision = context.decisions[i];
+      return {
+        vector, focus, mail:row.doc.host==='mail.google.com', terms:row.doc.body?.keys || row.doc.keys,
+        probability:decision.confidence, affinity:row.centers[decision.best], peak:Math.max(...row.scores),
+        unknown:unfamiliarity(vector.foundation), grouped:counts.get(prior[i])-1, anchored:Boolean(row.project?.isLive)
+      };
+    });
+  }
+
+  function supportAt(row, target, list, values) {
+    const v = values[target];
+    const others = list.filter(k=>k!==target);
+    return {first:v-(values[others[0]]??0), second:v-(values[others[1]]??0),
+      median:v-(values[others[others.length >> 1]]??0),
+      rank:1/(1+others.filter(k=>values[k]>v).length)};
+  }
+
+  function localNeighborhoods(rows, semantic) {
+    const n=rows.length;
+    return rows.map((row,i)=>{
+      const others=Array.from({length:n},(_,k)=>k).filter(k=>k!==i).sort((a,b)=>semantic[i][b]-semantic[i][a]);
+      return {all:others, mail:others.filter(k=>rows[k].mail), web:others.filter(k=>!rows[k].mail)};
+    });
+  }
+
+  function openFeatures(rows, edges, prior) {
+    const n=rows.length;
+    const semantic=Array.from({length:n},()=>new Float64Array(n));
+    const direct=Array.from({length:n},()=>new Float64Array(n));
+    const features=[];
+    for (const edge of edges) {
+      const {i,j}=edge, a=rows[i], b=rows[j];
+      const focus=dot(a.focus.foundation,b.focus.foundation), full=dot(a.vector.foundation,b.vector.foundation);
+      const adapted=dot(a.focus,b.focus);
+      let shared=0;
+      for(const term of a.terms) if(b.terms.has(term)) shared++;
+      const words=shared/Math.max(1,Math.sqrt(a.terms.size*b.terms.size));
+      const mixed=.58*focus+.30*full+.12*edge.metric;
+      semantic[i][j]=semantic[j][i]=mixed;
+      direct[i][j]=direct[j][i]=.65*focus+.35*full;
+      features.push([focus,full,adapted,edge.raw,edge.metric,edge.words,words,Math.log1p(edge.switches),
+        Number(Boolean(edge.opener)),edge.gap,edge.agreement,Number(Boolean(edge.same)),Number(a.mail!==b.mail),
+        Number(a.mail&&b.mail),Math.min(a.probability,b.probability),Math.max(a.probability,b.probability),
+        Math.min(a.affinity,b.affinity),Math.max(a.affinity,b.affinity),Math.min(a.peak,b.peak),
+        Math.max(a.peak,b.peak),mixed,focus-full]);
+    }
+    const nearest=localNeighborhoods(rows,semantic);
+    const medians=new Float64Array(n);
+    const probabilities=direct.map((values,i)=>{
+      const highest=Math.max(.28,...values);
+      values[i]=highest;
+      const sorted=Array.from(values).sort((a,b)=>a-b);
+      medians[i]=(sorted[(n-1)>>1]+sorted[n>>1])/2;
+      const out=Float64Array.from(values,v=>Math.exp((v-highest)/.055));
+      const sum=out.reduce((a,b)=>a+b,0);
+      return out.map(v=>v/sum);
+    });
+    function relative(i,j) {
+      const order=nearest[i];
+      const list=rows[i].mail===rows[j].mail ? order.all : rows[j].mail ? order.mail : order.web;
+      const own=supportAt(i,j,list,semantic[i]);
+      const rival=order.all.find(k=>k!==j);
+      return [own.first,own.second,own.median,semantic[i][j]-(semantic[i][rival]??0),own.rank];
+    }
+    for(const [k,{i,j}] of edges.entries()) {
+      const v=features[k], x=relative(i,j), y=relative(j,i);
+      for(let f=0;f<x.length;f++) v.push(Math.min(x[f],y[f]),Math.max(x[f],y[f]));
+      let first=-Infinity,second=-Infinity,overlap=0,shared=0;
+      for(let t=0;t<n;t++) {
+        if(t!==i&&t!==j) {
+          const support=Math.min(semantic[i][t],semantic[j][t]);
+          if(support>first){second=first;first=support;} else second=Math.max(second,support);
+        }
+        const a=probabilities[i][t], b=probabilities[j][t];
+        overlap+=Math.sqrt(a*b);
+        shared=Math.max(shared,Math.min(a,b));
+      }
+      const ai=rows[i].unknown, bj=rows[j].unknown;
+      const either=1-(1-ai)*(1-bj), same=Number(prior[i]===prior[j]);
+      const q=probabilities[i][j], r=probabilities[j][i];
+      v.push(Number.isFinite(first)?first:0, Number.isFinite(second)?second:0, Math.log1p(n),
+        same,Math.min(ai,bj),Math.max(ai,bj),either,overlap,shared,
+        direct[i][j]-(medians[i]+medians[j])/2,Math.max(q,r),Math.min(q,r),
+        Math.log1p(Math.min(rows[i].grouped,rows[j].grouped)),
+        Math.log1p(Math.max(rows[i].grouped,rows[j].grouped)), same*(1-either));
+    }
+    return features;
+  }
+
+  function corroborationPenalty(left, right, rows, topics, activity, ranked) {
+    for (const i of left) for (const j of right) if (activity[i][j]) return 0;
+    const components = [left,right];
+    const members = new Set([...left,...right]);
+    let weakest = 1, leastMargin = 2, supportSum = 0, internalGap = 0;
+    // Each member needs support from the other side of the proposed merge.
+    // A reference page provides stronger evidence for an email's purpose
+    // than another conversation about a superficially similar activity.
+    for (let side=0; side<2; side++) {
+      const own=components[side], other=components[1-side];
+      const references=other.filter((j) => !rows[j].mail);
+      const targets=references.length ? references : other;
+      for (const i of own) {
+        let best=-1, second=-1;
+        for (const j of targets) {
+          const value=topics[i][j];
+          if (value > best) { second=best; best=value; }
+          else if (value > second) second=value;
+        }
+        const support=second >= 0 ? .8*best + .2*second : best;
+        const outsiders=references.length ? ranked[i].web : ranked[i].all;
+        const rival=outsiders.find((j) => !members.has(j));
+        const outside=rival===undefined ? -.05 : Math.max(-.05,topics[i][rival]);
+        weakest=Math.min(weakest,support);
+        leastMargin=Math.min(leastMargin,support-outside);
+        supportSum+=support;
+        for (const j of own) if (i!==j) internalGap=Math.max(internalGap,topics[i][j]-best);
+      }
+    }
+    const bounded=(value) => Math.max(0,Math.min(1,value));
+    const weak=bounded((.27-weakest)/.22);
+    const rival=bounded((.065-leastMargin)/.14);
+    const thin=bounded((.32-supportSum/members.size)/.16);
+    const separate=bounded((internalGap-.20)/.28);
+    return .30*(3*weak*rival + thin + 2*separate);
+  }
+
+  const threadAvailability = __AVAILABILITY_MODEL__;
+function threadCandidates(n,mail,prior,pred,table){
+ const refs=[],threads=[];for(let i=0;i<n;i++)(mail[i]?threads:refs).push(i);
+ if(!refs.length)return [];
+ const targets=[...new Set(refs.map(i=>pred[i]))].map(label=>refs.filter(i=>pred[i]===label));
+ const lookup=threads.map(i=>targets.map(group=>{
+   const links=group.map(j=>table[i*n+j]),rank=[];
+   for(const col of [0,1,4,6,7,8,9,10,20,32,33,35,38,39,40,47]){
+    const v=links.map(f=>f[col]).sort((a,b)=>b-a);rank.push(v[0],v[1]??v[0],v.reduce((a,b)=>a+b,0)/v.length);
+   }
+   return rank;
+ }));
+ const global=[];
+ for(const [t,i] of threads.entries())for(const [dest,g] of targets.entries()){
+  const numPrior=g.filter(j=>prior[j]===prior[i]).length;
+  const b=lookup[t][dest],f=[...b];
+  const rivals=lookup[t].filter((_,j)=>j!==dest);
+  for(const col of [0,3,6,9,12,15,21,24,27,30,33,36,39,42,45]){
+   const scores=rivals.map(z=>z[col]).sort((a,b)=>b-a);f.push(b[col]-(scores[0]??b[col]),b[col]-(scores[scores.length>>1]??b[col]));
+  }
+  const globalFocus=lookup.map(a=>Math.max(...a.map(z=>z[0]))).sort((a,b)=>a-b);
+  const others=[];for(let j=0;j<threads.length;j++)if(t!==j){
+   const rel=table[i*n+threads[j]],other=lookup[j][dest];
+   others.push({f:rel[0],direct:other[0],evidence:other[45],prior:prior[i]===prior[threads[j]],new:pred[i]===pred[threads[j]]});
+  }
+  const similarity=others.map(o=>Math.max(0,o.f)*Math.max(0,o.direct)).sort((a,b)=>b-a);
+  f.push(Math.log1p(refs.length),Math.log1p(threads.length),Math.log1p(targets.length),Math.log1p(g.length),g.length/refs.length,refs.length/(1+threads.length),
+    numPrior/g.length,Number(numPrior>0),Number(refs.some(j=>prior[j]===prior[i])),Number(pred[i]===pred[g[0]]),
+    globalFocus[0],globalFocus[globalFocus.length>>1],globalFocus.at(-1),similarity[0]??0,similarity[1]??0,
+    others.filter(x=>x.new).length/(1+others.length),Math.log1p(others.filter(x=>x.prior).length));
+  global.push({i,group:g,picked:pred[i]===pred[g[0]],old:numPrior>=Math.min(2,g.length),f});
+ }
+ return global;
+}
+
+  function filterUnmatchedThreads(rows,prior,labels,features,edges,affinity) {
+    const n=rows.length, mail=rows.map(row=>row.mail);
+    if(!mail.some(Boolean)||mail.every(Boolean))return labels;
+    const table=Array(n*n);
+    for(const [k,e] of edges.entries()){
+      const value=[...features[k],affinity[e.i][e.j]];
+      table[e.i*n+e.j]=table[e.j*n+e.i]=value;
+    }
+    const facts=threadCandidates(n,mail,prior,labels,table).filter(f=>f.picked);
+    for(const fact of facts) {
+      let score=threadAvailability.base;
+      for(let node of threadAvailability.trees){
+        while(Array.isArray(node))node=fact.f[node[0]]<node[1]?node[2]:node[3];
+        score+=node;
+      }
+      fact.score=score;
+    }
+    const live=new Set(prior.filter((_,i)=>rows[i].anchored));
+    for(const fact of facts) {
+      if(fact.old||live.has(prior[fact.i])||live.has(prior[fact.group[0]]))continue;
+      const confirmed=facts.some(peer=>peer.i!==fact.i&&
+        ((peer.old&&peer.f[0]>=.25)||(peer.score>=3&&peer.f[0]>=.35)));
+      // The catalog covers only a limited set of purposes. For a previously unseen
+      // subject, the ranker has to rely more on the reference pages themselves.
+      const novelty=Math.max(0,(fact.f[38]-.8)/.2);
+      const cutoff=(confirmed?-.2:2.2)-2.5*novelty;
+      // Two independently similar references can establish a new native or
+      // unfamiliar research task immediately, including its first conversation.
+      const direct=fact.group.length>1&&fact.f[0]>=.52&&fact.f[1]>=.4&&fact.f[48]>=.12;
+      if(fact.score<cutoff&&!direct)labels[fact.i]=4*n+fact.i;
+    }
+    return labels;
+  }
+
+  function review(context, edges, prior, vectors) {
+    const n=prior?.length;
+    if (!Array.isArray(prior) || n<2 || n>72 || edges?.length!==n*(n-1)/2 || !globalThis.LocalBroadPurpose) return prior;
+    const rows=buildContext(context,vectors,prior);
+    if(rows.some(row=>!row))return prior;
+    const anchored=new Set(prior.filter((_,i)=>rows[i].anchored));
+    const features=openFeatures(rows,edges,prior);
+    const affinity=Array.from({length:n},()=>new Float64Array(n));
+    const topics=Array.from({length:n},()=>new Float64Array(n));
+    const activity=Array.from({length:n},()=>new Uint8Array(n));
+    for(const [k,e] of edges.entries()) {
+      const x=features[k], same=prior[e.i]===prior[e.j];
+      const score=classify(x)+familiarityBoost*(1-x[38])*(same?1:-1);
+      affinity[e.i][e.j]=affinity[e.j][e.i]=score;
+      topics[e.i][e.j]=topics[e.j][e.i]=.65*x[0]+.35*x[1];
+      activity[e.i][e.j]=activity[e.j][e.i]=Number(e.switches>=2 || e.opener);
+    }
+    const ranked=localNeighborhoods(rows,topics);
+    const groups=rows.map((_,i)=>[i]).filter(g=>!anchored.has(prior[g[0]]));
+    for (;;) {
+      let best=threshold, a=-1, b=-1;
+      for (let i=1;i<groups.length;i++) for(let j=0;j<i;j++) {
+        let total=0;
+        for(const left of groups[i])for(const right of groups[j])total+=affinity[left][right];
+        const mean=total/(groups[i].length*groups[j].length);
+        if(mean<=best)continue;
+        const score=mean-corroborationPenalty(groups[i],groups[j],rows,topics,activity,ranked);
+        if(score>best){best=score;a=i;b=j;}
+      }
+      if(a<0)break;
+      groups[b].push(...groups[a]);
+      groups.splice(a,1);
+    }
+    const result=prior.slice();
+    // Native members keep their first-pass label and membership. New labels sit
+    // above the range used by the earlier decoder, including its singletons.
+    for(const group of groups) for(const row of group) result[row]=3*n+group[0];
+    return filterUnmatchedThreads(rows,prior,result,features,edges,affinity);
+  }
+  return Object.freeze({review});
+})();

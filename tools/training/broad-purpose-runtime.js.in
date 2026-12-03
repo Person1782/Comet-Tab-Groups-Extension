@@ -1,0 +1,38 @@
+// Multilingual tab-purpose classifier fitted from independent local training examples.
+globalThis.LocalBroadPurpose = (() => {
+  const model = MODEL_DATA;
+  const width = 384;
+  const cache = new WeakMap();
+  function unpack(matrix) {
+    const bytes = new Int8Array(Uint8Array.from(atob(matrix.data), (c) => c.charCodeAt(0)).buffer);
+    const rows = [];
+    for (const [i, scale] of matrix.scales.entries()) {
+      rows.push(Float32Array.from(bytes.subarray(i * width, (i+1) * width), (v) => scale*v));
+    }
+    return rows;
+  }
+  const weights = unpack(model.weights), examples = unpack(model.examples);
+  function dot(a, b) {
+    let result = 0;
+    for (let i=0; i<width; i++) result += a[i]*b[i];
+    return result;
+  }
+  function classify(vector) {
+    if (cache.has(vector)) return cache.get(vector);
+    const scores = new Float32Array(model.labels.length);
+    let index = 0;
+    for (const [k, count] of model.counts.entries()) {
+      let first = -1, second = -1, third = -1;
+      for (let j=0; j<count; j++) {
+        const match = dot(vector, examples[index++]);
+        if (match > first) { third = second; second = first; first = match; }
+        else if (match > second) { third = second; second = match; }
+        else if (match > third) third = match;
+      }
+      scores[k] = model.bias[k] + dot(vector, weights[k]) + .22*(first+second+third)/3;
+    }
+    cache.set(vector, scores);
+    return scores;
+  }
+  return Object.freeze({ labels:model.labels, classify });
+})();

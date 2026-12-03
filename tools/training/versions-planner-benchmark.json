@@ -1,0 +1,53 @@
+{
+  "method": "comet-cold-window-v1",
+  "held_out_split": "test",
+  "windows": 96,
+  "window_ids_sha256": "364d399713d2d64bac1e25269ad6e235196100269db04a186d137a539dec07cb",
+  "dataset_sha256": "f10fc2d3f96efadcd45f3d7b61f1252f92801a76c1b261901f1744d47293adea",
+  "input_sha256": "1f311334774af29bff8239ae4aac58471754a91ce6250cfaf25f04484f09774b",
+  "runtime_sha256": {
+    "project-model.js": "c11a2eff6d2293643ff8258397379a8a04f7443847e713e71386f4be1aa22b70",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "local-semantic.js": "1a3ee616bd66ed7db0df6f6aef635c7eaddacd62a76d6b9f2f7e3b9d659c8f74",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "browser_version": "159.0.8154.6",
+  "strings_encoded_per_model": 2150,
+  "v3.3.2": {
+    "model_sha256": "b2d3db23f98513642ed91d9a7c5e97707bee8edf33bdaee6e6f130dd23a84361",
+    "tp": 881,
+    "fp": 411,
+    "fn": 1477,
+    "tn": 15009,
+    "tabs": 1849,
+    "duplicate_proposals": 3,
+    "exact": 1,
+    "micro_precision": 0.681889,
+    "micro_recall": 0.373622,
+    "micro_f1": 0.48274
+  },
+  "scenario_candidate": {
+    "model_sha256": "ef8919c21a9c8aced28e60ba912168b8f5b591f2131e772ea0adfb1116aad845",
+    "tp": 891,
+    "fp": 356,
+    "fn": 1467,
+    "tn": 15064,
+    "tabs": 1849,
+    "duplicate_proposals": 1,
+    "exact": 1,
+    "micro_precision": 0.714515,
+    "micro_recall": 0.377863,
+    "micro_f1": 0.494313
+  },
+  "window_pair_f1": {
+    "improved": 20,
+    "tied": 62,
+    "worse": 14
+  },
+  "paired_window_bootstrap_micro_f1_change_95pct": [
+    0.001765,
+    0.022385
+  ],
+  "limits": "Cold-start, single-pass synthetic windows. Pair agreement ignores group names. Gold purposes can be finer than broad native display groups. Simulated switch counts are decayed using the older endpoint age."
+}

@@ -1,0 +1,223 @@
+Polar clock
+W|Keeping a telescope on the same star|Align the little tracking mount with the north celestial pole before starting a long exposure. The direction of trailing tells you which adjustment to make.
+W|Why the stars stretch at the edge|Pictures of the night sky can drift while the shutter is open. Correct a misaligned equatorial axis before blaming the camera lens.
+W|Prueba junto al patio|Medimos cuánto se apartaba la estrella de la cruz de la cámara durante tres minutos. Girar el soporte al norte ayudó.
+E|Last night’s second run|The stars stayed almost round this time. Could you look at the edge of the thirty-second exposure before I nudge the mount again?
+S|¿Ves esa raya?|En el centro parece un punto, pero arriba se estira. Tal vez tengamos que orientar un poco mejor el eje antes de sacar otra foto.
+
+Crosswalk glare
+W|Night crossing audit|Bright lamps behind the bus shelter silhouette pedestrians. Volunteers should stand where a turning driver would first see the crossing.
+W|Comparing shields on street lights|The proposed hood directs light down onto the striped pavement. At present it shines across the intersection at eye level.
+W|Le carrefour après la tombée du jour|Depuis le siège du conducteur, un piéton disparaît dans l'éblouissement juste avant le passage protégé. Le quartier veut essayer une visière.
+E|Friday after sunset|Can we meet by the shelter with the cardboard hood? I'd like two pictures from the driver's side to show the council why people are hard to see.
+F|Une photo de chaque côté|On voit à peine les chaussures sur les bandes blanches. Essaie de masquer le réverbère du fond pour notre dossier du quartier.
+
+Morse recital
+W|A rhythm hidden in a telegram|The composition assignment turns dots and dashes from a short historic message into percussion. Keep actual silences between letters in the score.
+W|From call sign to snare part|Make long marks three beats and short marks one. The class will perform the encoded words on a single drum without accompaniment.
+W|O código como partitura|O exercício pede que se ouça a mensagem no ritmo da caixa. Uma pausa separa as letras e outra, mais longa, separa as palavras.
+E|Can you count us in?|I keep losing the gap between letters halfway through the snare piece. Could you mark the rests on our part before rehearsal?
+P|Posso trocar a última pausa?|Se eu entrar cedo demais ninguém reconhece a palavra. Dá para contar em voz alta quando tocarmos a mensagem?
+
+Parcel inquiry
+W|Package stalled after a handoff|A sender can open a missing-parcel inquiry only after the promised delivery date. Keep the acceptance slip with the tracking number.
+W|Evidence for a lost shipment|Attach a photograph of the posting receipt and a description of the box. A delivery scan in another town can help trace the parcel.
+W|Shipment status detail|No movement since the sorting depot accepted the carton. A search request is available to the original shipper.
+E|Still at the depot|Our box never reached the apartment. Can you send a picture of the little slip from the counter so I can ask them to trace it?
+S|Sigue sin llegar|La caja figura en otro pueblo. ¿Tienes el comprobante de envío? Lo piden para reclamar al transportista.
+
+Vowel map
+W|How our town says “pen”|A linguistics assignment compares the vowels in pin and pen. Use anonymized speaker recordings from two nearby towns and plot formants.
+W|Reading formant plots in Praat|For a regional accent map, measure F1 and F2 at the midpoint of each vowel and mark the speaker’s home region.
+W|Dos pueblos y una vocal|La clase compara grabaciones anónimas de pares de palabras. Cada punto del gráfico representa la pronunciación de un hablante.
+E|Which recording was this?|The two words sound nearly identical on clip seven. Could you check which town the speaker came from before I color that point on the vowel plot?
+F|Pour notre carte|Le son au milieu du mot est plus aigu dans le deuxième village. Peux-tu reprendre la mesure sur l'enregistrement sans le bruit de fond ?
+
+Library soundproofing
+W|Quiet room door gap survey|Measure the gap below the study room door before ordering a sweep. A surprising amount of hallway chatter enters through that opening.
+W|Speech carrying from the foyer|The library tested temporary seals and wall panels. Repeat the sound-level reading at the same desk with the corridor door shut.
+W|Uma sala silenciosa na biblioteca|Antes de comprar painéis, o conselho mediu a conversa que passava por baixo da porta da sala de estudo.
+E|Try the folded towel|We could block the crack under the door for one reading. If voices from the foyer disappear we don't need the expensive panels.
+P|O ruído do corredor|Mesmo com a porta fechada dá para ouvir a conversa na mesa. Leva a fita para vedar a fresta no teste de amanhã.
+
+Counterweight mobile
+W|Balance from scraps|In the sculpture workshop, a mobile hangs level when the pull of each found object balances the length of its arm.
+W|Hanging a kinetic sculpture|Mark the point where each wire bar balances before attaching the fishing line. The spoon can go nearer the middle than the paper leaf.
+W|Note de montage du mobile|Le morceau de verre est plus lourd. Rapprochez-le du fil de suspension pour que la branche reste horizontale.
+E|Bring the little spoon|The lower bar tips left when the paper bird is on. I think moving the spoon two finger-widths toward the knot will level the sculpture.
+S|Se inclina al colgarlo|La pieza con la cuchara pesa más. ¿Probamos otro punto de suspensión antes de la muestra?
+
+Wheelchair ramp
+W|Side entrance slope check|Compare the vertical rise to the horizontal run on the community center ramp. Record whether a wheelchair can turn on the landing beside the door.
+W|Landing and handrail inspection|The access committee needs clear dimensions for the turn at the top of the entrance ramp. Take measurements before proposing a longer run.
+W|Accès par la cour|Le palier contre la porte doit laisser assez de place pour tourner un fauteuil. La pente actuelle fatigue les usagers.
+E|Could we use the side door?|There’s only a short landing before the handle. Can you measure the rise too so we can draw the gentler approach for the access committee?
+F|Le virage devant la porte|Mon fauteuil touche le garde-corps quand j'essaie d'ouvrir. On devrait revoir les cotes du palier dans le dossier.
+
+Bookbinding repair
+W|Repairing a cracked cloth hinge|Reattach a loose cover to its old book with a strip of Japanese tissue. Keep paste out of the joint so the boards still open.
+W|Cloth case repair bench notes|The spine covering is intact. The tear is in the hinge between the endpaper and the front board, so save the original binding.
+W|Le livre ne tient plus|Le plat avant se détache. Une bande de papier japonais collée dans la charnière permet de garder la couverture d'origine.
+E|Save that blue cover|I found tissue thin enough for the split by the endpaper. Could you bring the paste brush when we fix the atlas?
+P|A capa ainda serve|Não quero trocar a lombada do atlas. Podemos prender de novo a folha de guarda com uma tira fina?
+
+Comic lettering
+W|Speech bubbles that read in order|Plan the lettering on the comic page before inking the characters. A tail should point to the speaker without crossing another bubble.
+W|Panel proof with dialogue|The final strip has two people speaking at once. Move the first balloon higher so the punch line lands in the last panel.
+W|Rotulación de una historieta|La cola del bocadillo tapa una cara. Conviene dibujar el texto primero y dejar la última respuesta para la viñeta de abajo.
+E|I read the joke backwards|Would you shift Mara's bubble up? My eye goes straight to the last line before the character by the door has answered.
+S|Se adelanta el remate|El globo pequeño parece ser el primero. ¿Puedes moverlo a la derecha para que la tira se lea en orden?
+
+Ice timing
+W|Reading distances on a curling sheet|Time a stone from hog line to hog line to estimate its weight. Ice speed can change halfway through a curling match.
+W|Skip’s practice sheet|Record how many seconds each draw takes between the painted lines. Tell the sweepers if the surface is quicker after the break.
+W|Un lancer trop long|Le capitaine du curling note le temps de passage de la pierre. Un changement de glace explique pourquoi elle dépasse la maison.
+E|That last draw flew|I got a much shorter split between the red lines after halftime. Tell the sweepers before we try the same shot at practice.
+F|Avant la prochaine manche|La pierre dépassait la cible avec le même geste. As-tu relevé les secondes entre les lignes après la pause ?
+
+Picnic cold box
+W|Ice retention during the day trip|Keep a small thermometer between the sandwiches and the ice packs. The club is testing which cooler arrangement lasts until lunch.
+W|Packing the food cooler|Prechill the box and place frozen bottles at the top. Log the temperature every hour without leaving the lid open.
+W|Como manter o almoço frio|O grupo vai medir a temperatura dentro da caixa térmica durante a viagem. Garrafas congeladas substituem os cubos de gelo.
+E|Lunch on the coach|Will you put the little thermometer between the two wraps this time? The lid was open too long during our last cooler trial.
+P|As garrafas já congelaram|Para testar a caixa térmica, deixa o sensor no meio dos sanduíches até a parada do almoço.
+
+Ship log lesson
+W|Estimating longitude at sea|For the history of navigation lesson, compare local noon in a captain's log to the marine chronometer. Each hour corresponds to fifteen degrees of longitude.
+W|A day from the captain’s journal|Read the surviving log entry and explain how the clock from Greenwich helped the crew position the ship before radio signals.
+W|Midi à bord|Pour le devoir, repérez le moment où le soleil est au plus haut dans le journal du capitaine, puis comparez-le à l'heure de Greenwich.
+E|Which time is local?|In the journal excerpt the sun peaks when the ship's clock from home reads three. I want to explain that difference in our navigation essay.
+S|La hora de a bordo|¿El capitán anotaba el mediodía del sol o la hora de Greenwich? Me falta esa distinción para terminar el comentario histórico.
+
+Ferry commute
+W|Commuter ferry connection guide|The early boat meets a bus on the island side. Check which afternoon sailings accept bicycles without a separate reservation.
+W|Weekday crossings and bike spaces|A missed transfer at the pier adds forty minutes. The commuter pass works both directions, but bicycle spaces can fill up.
+W|Travessia antes do trabalho|O barco mais cedo deixa passageiros perto do ônibus. É preciso confirmar se há lugar para levar a bicicleta na volta.
+E|Can I bring the bike back?|I may catch the later boat after work. Does that sailing still meet the bus by the pier, and is a bike spot included with the pass?
+P|Vou sair mais tarde|Será que a última travessia aceita a bicicleta sem reserva? Quero chegar ao ônibus da ilha depois do expediente.
+
+Tenor reed
+W|Breaking in a bassoon reed|Soak the double reed briefly and test low notes before removing cane from the blade. A stuffy response may come from a tight opening.
+W|Reed adjustment diary|The low register speaks after a longer soak. Compare the two blades under a lamp before scraping either side of the bassoon reed.
+W|L’anche de secours|Le basson répond mal dans le grave. Avant de gratter le roseau, essayez une autre ouverture et notez le résultat.
+E|Low notes finally spoke|I used the spare double reed and left it in water another minute. Could you listen before I take any more cane off the blade?
+F|Tu l’entends aussi ?|Le basson démarre mieux après le trempage. J'hésite à retoucher l'anche avant le cours.
+
+Reed bed birds
+W|Counting bitterns at the marsh|Listen for the booming call at dawn from the boardwalk. Map the point in the reed bed without approaching nesting birds.
+W|Wetland listening survey sheet|Surveyors note the bearing of every low call and compare simultaneous records to avoid counting the same bittern twice.
+W|Censo al amanecer|Desde la pasarela escucharemos al avetoro entre los carrizos. Cada pareja apunta la dirección del canto sin acercarse al nido.
+E|The boom from the far bank|Did yours happen at 5:42 too? Our listening posts may have heard the same bird across the marsh and I don't want to count it twice.
+S|¿Era el mismo canto?|Apunté la hora y la dirección desde la pasarela. Compáralas con tu registro antes de sumar otro avetoro.
+
+Lantern shadow show
+W|Cutouts for a shadow play|A narrow flashlight behind the white curtain gives the paper puppet crisp edges. Move the hinge pins so the dragon's jaw can open.
+W|Behind the sheet at rehearsal|Make silhouettes large enough to read from the back row. Mark the operator's standing spots relative to the lamp and screen.
+W|Sombras para a apresentação|O dragão de papel precisa abrir a boca atrás da cortina branca. A distância da lanterna muda o tamanho da sombra.
+E|Try the tiny pin|The dragon’s jaw won't open past halfway behind the sheet. Could we put the hinge closer to its cheek before the puppet rehearsal?
+P|Não aparece o focinho|Quando chego perto da luz a figura sai da tela. Podemos marcar no chão onde segurar o boneco?
+
+Eclipse cone
+W|Measuring an eclipse shadow|Use similar triangles to calculate where the Moon’s umbra meets the surface. Draw the Sun and Moon disks to scale on the geometry worksheet.
+W|Umbra or penumbra?|The math problem asks for the longest distance at which the smaller disk blocks the entire solar disk. Use the ratio of their diameters.
+W|Deux disques et un cône|L'exercice demande la longueur de l'ombre totale avec des triangles semblables. Les rayons du Soleil encadrent le diamètre de la Lune.
+E|My triangles don't meet|For the eclipse problem, is the small base the lunar diameter or its radius? My calculated shadow is twice as long as the answer.
+F|Sur le dessin de géométrie|Où prolonger les rayons pour la pointe du cône ? Je voudrais vérifier mon rapport avant de rendre l'exercice.
+
+Dutch oven loaf
+W|Scoring dough before the bake|A shallow angled slash lets the sourdough loaf expand inside the hot covered pot. Chill the shaped dough to make the cut easier.
+W|Why the crust opens at the side|Insufficient scoring or a tight surface can cause a blowout. Compare the baked ear with the photograph taken just before loading.
+W|Cortar antes do forno|Uma lâmina quase deitada abre espaço para o pão crescer na panela. Uma fenda curta fez a massa rasgar na lateral.
+E|Look at that split|The loaf opened on the wrong side again. Next time I'll chill it longer; can you watch the angle of the blade before I put the lid on?
+S|Volvió a romperse por abajo|¿Pruebo un corte más largo en la masa antes de meterla en la olla? La corteza quedó bien salvo por esa grieta.
+
+Volcanic loaf
+W|Identifying breadcrust bombs|In geology lab a volcanic bomb with a cracked outer rind can resemble a loaf. The cracks open as gas expands within the still-hot interior.
+W|Cooling textures in ejected rock|Compare the dense outer shell to the vesicular core in the specimen tray. Explain which layer solidified first after ejection.
+W|Roche en croûte de pain|En travaux pratiques, décrivez les fissures de l'enveloppe de la bombe volcanique et les bulles visibles au centre.
+E|Sample six from the tray|I drew bubbles inside but none in the dark rind. Does that support the idea the shell cooled before the gas expanded for our geology writeup?
+F|La coupe de l'échantillon|Pour le compte rendu de géologie, tu décrirais l'extérieur fissuré avant ou après les cavités du cœur ?
+
+Dog nosework
+W|First birch-scent search|Hide the scented cotton swab in a vented tin away from the reward. Let the dog locate the odor herself before marking the find.
+W|Container search practice record|Randomize identical boxes so the dog cannot rely on position. Reward her when she pauses at the target birch odor.
+W|Búsqueda olfativa en casa|Pon el algodón con el olor de abedul en una caja diferente en cada ronda. Premia al perro cuando se detenga delante.
+E|She picked the left box again|Let's shuffle the containers while she's outside. I want to know if she is following the birch smell or remembering yesterday's hiding spot.
+S|Cambia la lata de sitio|Mi perra parece recordar el rincón. ¿Puedes esconder el algodón mientras espero con ella fuera del cuarto?
+
+Perfume purchase
+W|Discovery set comparison|The fragrance shop offers small samples of powdery iris and woody vetiver. Compare how long each scent lasts on skin before choosing a bottle.
+W|Sample cart and return policy|A discovery voucher can be applied to a full-size eau de parfum. Compare prices and check whether the bottle can be exchanged unopened.
+W|Uma amostra de cada perfume|A loja desconta o preço do estojo na compra do frasco grande. Teste a duração na pele antes de escolher.
+E|Before I order the big one|The iris sample faded after an hour. Do you think the voucher works on the woody bottle too, or only on the scent from that little set?
+P|Vale para o frasco maior?|Gostei mais da amostra amadeirada. Queria confirmar o desconto antes de comprar o perfume.
+
+Loom sampler
+W|Repairing a weaving draft|The twill diagonal breaks every fourth pick. Check the treadling sequence on the sampler before rethreading the loom.
+W|Twill sample pinned beside draft|Trace the weft line across the woven strip. The threading is correct but one treadle was repeated, interrupting the diagonal.
+W|Un salto en el tejido|La diagonal del telar se corta cada cuatro pasadas. La tejedora compara el orden de los pedales con la muestra.
+E|Fourth row looks odd|I think I pressed the same treadle twice rather than threading it wrong. Could you follow the diagonal on the woven sample to check?
+F|Le motif s'interrompt|Ma serge fait un petit escalier à la quatrième duite. Regarde la suite de pédales avant que je défasse la chaîne.
+
+Crossword construction
+W|A blocked American grid|The crossword editor asks for rotational symmetry and no two-letter answers. Move one black square to open the southeast corner for easier fill.
+W|Clue review in the corner|Two crossing answers are both obscure proper names. Replace one entry and check that the new clues still fit the puzzle theme.
+W|Grade de palavras cruzadas|Um quadrado preto quebra a simetria. O editor pediu outra solução para que duas respostas difíceis não se cruzem.
+E|Can you fill the bottom right?|I've got an obscure surname crossing a tiny river. If you move the black square and its partner, do any friendlier answers fit our puzzle?
+P|Essa pista ficou injusta|Mudei um quadrado no canto e apareceu uma palavra comum. Você consegue manter a simetria sem perder o tema?
+
+Guitar intonation
+W|Twelve-fret harmonic comparison|Tune the open string, then compare the harmonic with the fretted twelfth fret. A sharp fretted note usually means the saddle needs to move back.
+W|Bridge setup record|After changing string gauge, the guitar plays in tune at the nut but sharp up the neck. Adjust one saddle and retune between tests.
+W|Réglage au chevalet|La note frettée à la douzième case est trop aiguë par rapport à l'harmonique. Il faut corriger la longueur de la corde.
+E|It goes sharp up high|The open E is fine. Can you hold the tuner while I compare the twelfth fret and slide the saddle back a little?
+S|Arriba suena aguda|Desde que cambié las cuerdas la octavación quedó rara. Ayúdame a comparar el armónico con la nota pisada.
+
+Bridge crossing counts
+W|Cycle bridge count sheet|Count northbound and southbound cyclists separately during the morning peak. Mark when a cargo bike must stop for someone coming the other way.
+W|Evidence for widening the footbridge|Volunteers will summarize passing conflicts and total cycle traffic on the narrow river crossing for the transport meeting.
+W|Comptage du matin|Sur la passerelle étroite on compte les vélos dans chaque sens. Notez aussi quand un usager doit s'arrêter pour laisser passer l'autre.
+E|The 8:15 slot is open|Could you take the south end and tally riders heading into town? The council wants numbers on the bike bottleneck before it widens the bridge.
+F|À l'heure de pointe|J'ai compté les vélos côté gare. Additionnons seulement les passages vers le nord pour éviter les doublons dans le rapport.
+
+Theatrical surtitles
+W|Making the stage translation readable|Project short translated lines above the stage as the actors speak. The operator advances each cue manually, following the script.
+W|Surtitling rehearsal sheet|Split a long translated sentence at the actor's pause. Check that viewers in the front row can read the projection without losing the scene.
+W|Sobretítulos na peça|O operador avança a tradução por deixa do ator. Cada linha deve caber na tela acima do palco e respeitar as pausas.
+E|One line comes too soon|During the second scene the translation gives away her answer before she says it. Could you split the projection cue at the pause?
+P|A frase entrega a surpresa|Vamos segurar a segunda linha até a atriz responder? No ensaio o público leu a tradução cedo demais.
+
+Bus stop lettering
+W|Legibility at the temporary stop|Test the destination lettering from the opposite curb. The transit crew needs high contrast and larger route numbers on the replacement bus sign.
+W|Street sign proof for diversions|Compare the two print proofs from a passenger's usual waiting distance. The route number must be distinguishable while the bus is approaching.
+W|Leer el cartel desde la acera|En la parada provisional las cifras de la línea se confunden. La asociación pidió pruebas con números más grandes y mejor contraste.
+E|I couldn't tell 18 from 16|From across the road those route numbers look the same. Can we print the bigger version before the temporary stop opens?
+S|El número no se distingue|Prueba la segunda impresión desde la fila del autobús. El cartel amarillo se pierde cuando da el sol.
+
+Fruit tree graft
+W|Keeping a graft union moist|Align the green cambium of a pear scion with its rootstock. Wrap the splice until it heals without leaving the tie tight enough to girdle it.
+W|Orchard grafting log|Check that buds on the new variety are swelling above the graft union. Remove shoots emerging from the stock below it.
+W|Le greffon du poirier|Les deux couches vertes doivent se toucher sous le ruban. La pousse du porte-greffe n'est pas celle de la nouvelle variété.
+E|Something is sprouting low down|The bud is below the taped join on the pear. Should we rub it off and wait for leaves from the little branch we grafted onto it?
+F|La pousse vient du bas|Elle sort sous la ligature, pas sur le rameau greffé. Je la coupe avant qu'elle prenne toute la vigueur du poirier ?
+
+Borrowed costume return
+W|After the final curtain|Return all borrowed costumes with the numbered garment tags. The wardrobe lender charges for missing hangers and requests that alterations be undone.
+W|Costume return checklist|Check the coat pockets and unpick temporary hems before packing the theater rental. Separate damaged items so the lender can inspect them.
+W|Devolver os figurinos|A oficina exige os cabides numerados e as bainhas provisórias desfeitas. Guarde cada casaco no saco indicado na nota de empréstimo.
+E|Found the matching hanger|Do you still have the tag for the borrowed gray coat? We have to undo that temporary hem before the costume shop collects everything.
+P|Achei a etiqueta do casaco|Falta soltar a bainha que fizemos para a atriz. O ateliê vem buscar os figurinos alugados amanhã.
+
+Mosaic grout
+W|Finishing a glass mosaic|Remove spacers before spreading grout between the glass tiles. A damp sponge cleans the surface without emptying the joints.
+W|Grout color sample board|The art club’s mural has a pale border that disappears against white grout. Compare charcoal on a spare cluster before filling the whole mosaic.
+W|Juntas do painel de vidro|O grupo vai testar uma massa mais escura entre as pastilhas para o contorno não desaparecer no mural.
+E|Try the darker mix on a scrap|The pale glass is hard to see when the joints are white. Let's do just one patch before filling the whole mural after school.
+S|Las piezas se pierden|Con la junta blanca no se ve el borde del mosaico. ¿Probamos gris oscuro en unas teselas sobrantes?
+
+Bird feeder window
+W|Making the garden glass visible|Exterior dots spaced across the pane help birds avoid colliding with its reflection. Cover the whole window near the feeder, including the corners.
+W|Backyard collision tally|Record strikes before and after applying visible marks to the outside of the glass. Reflected branches make the window look like open habitat.
+W|Les oiseaux contre la vitre|Des marques rapprochées sur l'extérieur cassent le reflet des arbres. Notez les chocs avant et après la pose.
+E|One hit the corner again|We marked the middle but there's still a clear patch above the feeder. Let's finish the dots and keep counting strikes this week.
+F|Il reste un coin transparent|Les mésanges y voient encore le reflet du jardin. On colle les derniers points dehors avant de reprendre le comptage ?

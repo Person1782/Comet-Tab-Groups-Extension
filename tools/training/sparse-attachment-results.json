@@ -1,0 +1,141 @@
+{
+  "backbone_sha256": "ef8919c21a9c8aced28e60ba912168b8f5b591f2131e772ea0adfb1116aad845",
+  "previous_decoder_sha256": "4f314b2dfe9bc1d6a6c2262733fd6031a4775a231c858eb9b82f4388078c2a1c",
+  "accepted_comparison_hash": "1816230db22af1750647644450986e2245fe2678511ef6d3549e68a218326619",
+  "shipped_decoder_sha256": "661f905c43da1215b28b411e967847346bdb0e03e5011d7d5b2089f432f779fb",
+  "checkpoint_sha256": "464d72f52a75b58f89df7d5670a0579fafa977852016ddae7f82ae39ebeb432f",
+  "fitter_sha256": "af2415f4f7d9a3e282ec24a23b94ecf23f84639b44b26484cd97b550b1aaead9",
+  "source_files": {
+    "attachment-observations.jsonl.gz": "fb48401a46afb2ac14a328ba85e8b234cf8b370fff106e43c99d5d288d9d925c",
+    "windows.jsonl.gz": "6fd3c1d355d64380582a05a23928e0db647a154308302b2d194c3096d906b071"
+  },
+  "selection": "Train-only logistic regression on the fraction of members with the same true purpose. Fits used ridge penalties 5, 40 or 150. On 18 disjoint calibration windows select the threshold and rival margin maximizing pair F1 while retaining baseline precision within 0.5 percentage points. The 192 cases contain 89\u2013228 synthetic tabs, 3,516 source documents, and 1,744,092 shortlisted pairs before collapsing to alternative groups.",
+  "calibration": {
+    "baseline": {
+      "precision": 0.9535140439102171,
+      "recall": 0.8600508905852418,
+      "f1": 0.9043741275011633
+    },
+    "accepted": {
+      "precision": 0.9522254475084664,
+      "recall": 0.8710034295829184,
+      "f1": 0.9098052811001329
+    }
+  },
+  "full_planner_confirmation_18_windows_3026_tabs": {
+    "regular": [
+      {
+        "tp": 7796,
+        "fp": 237,
+        "fn": 1109,
+        "tn": 262028,
+        "tabs": 3026,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.970497,
+        "micro_recall": 0.875463,
+        "micro_f1": 0.920534
+      },
+      {
+        "tp": 7937,
+        "fp": 266,
+        "fn": 968,
+        "tn": 261999,
+        "tabs": 3026,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.967573,
+        "micro_recall": 0.891297,
+        "micro_f1": 0.92787
+      }
+    ],
+    "reversed": [
+      {
+        "tp": 7779,
+        "fp": 247,
+        "fn": 1126,
+        "tn": 262018,
+        "tabs": 3026,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.969225,
+        "micro_recall": 0.873554,
+        "micro_f1": 0.918906
+      },
+      {
+        "tp": 7921,
+        "fp": 276,
+        "fn": 984,
+        "tn": 261989,
+        "tabs": 3026,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.966329,
+        "micro_recall": 0.8895,
+        "micro_f1": 0.926324
+      }
+    ]
+  },
+  "independent_native_controls": {
+    "previously_diagnostic_four_windows_760_tabs": {
+      "baseline": {
+        "tp": 4360,
+        "fp": 251,
+        "fn": 842,
+        "precision": 0.9455649533723705,
+        "recall": 0.8381391772395232,
+        "f1": 0.8886171405278712,
+        "native_groups_preserved": true
+      },
+      "accepted": {
+        "tp": 4495,
+        "fp": 251,
+        "fn": 707,
+        "precision": 0.9471133586177835,
+        "recall": 0.8640907343329489,
+        "f1": 0.9036992360273421,
+        "native_groups_preserved": true
+      }
+    },
+    "fresh_two_windows_398_tabs": {
+      "baseline": {
+        "tp": 2240,
+        "fp": 142,
+        "fn": 576,
+        "precision": 0.9403862300587741,
+        "recall": 0.7954545454545454,
+        "f1": 0.8618699499807618,
+        "native_groups_preserved": true
+      },
+      "accepted": {
+        "tp": 2254,
+        "fp": 142,
+        "fn": 562,
+        "precision": 0.9407345575959933,
+        "recall": 0.8004261363636364,
+        "f1": 0.8649270913277053,
+        "native_groups_preserved": true
+      }
+    }
+  },
+  "other_reserved_sparse_evidence": {
+    "windows": 12,
+    "baseline": [
+      0.9456501226646538,
+      0.8318393094289509,
+      0.8851011216108805
+    ],
+    "candidate": [
+      0.9428466752152409,
+      0.8544156706507304,
+      0.8964556300618305
+    ]
+  },
+  "equivalence": {
+    "sparse": 240,
+    "dense": 2200,
+    "attachments": 283,
+    "all_original_groups_preserved": true
+  },
+  "limits": "Synthetic windows. Results across forward and reversed order count the same underlying windows twice. Results in the reserved sparse-evidence slice describe the partitioner alone."
+}

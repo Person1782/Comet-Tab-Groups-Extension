@@ -1,0 +1,93 @@
+{
+  "auditedWindows": 1302,
+  "report_sha256": "0e39ea4924e27ee21585ade10c7a1d91821cb5a8e489d0a3679550aef311fd69",
+  "assetSignature": "302b0cefbd08d04e05f955b2786a1ee376a5300bdb8cbf2ba0aea7fe79596abe",
+  "placements_sha256": "08a1185c642277baf22d99f49bf48d77b8b431e13b34b4f49b53309b4eff73da",
+  "placements_gzip_sha256": "74a1b46b3bb9bd2d93b00a013264eb741ed9bb3929c4201648b8f8fb13cb3fa0",
+  "families": {
+    "general": {
+      "windows": 1000,
+      "tp": 16296,
+      "fp": 548,
+      "fn": 712,
+      "tn": 118253,
+      "tabs": 16778,
+      "duplicate_proposals": 0,
+      "exact": 640,
+      "micro_precision": 0.967466,
+      "micro_recall": 0.958137,
+      "micro_f1": 0.962779,
+      "coverage": {
+        "relatedTabs": 15281,
+        "withCorrectCompanion": 14951,
+        "groupedTabs": 15226,
+        "withUnrelatedCompanion": 751,
+        "withOnlyCorrectCompanions": 14475,
+        "withEveryCorrectCompanionOnly": 13890
+      }
+    },
+    "email": {
+      "windows": 200,
+      "tp": 2668,
+      "fp": 144,
+      "fn": 198,
+      "tn": 24178,
+      "tabs": 3359,
+      "duplicate_proposals": 1,
+      "exact": 115,
+      "micro_precision": 0.948791,
+      "micro_recall": 0.930914,
+      "micro_f1": 0.939768,
+      "coverage": {
+        "relatedTabs": 2857,
+        "withCorrectCompanion": 2754,
+        "groupedTabs": 2822,
+        "withUnrelatedCompanion": 194,
+        "withOnlyCorrectCompanions": 2628,
+        "withEveryCorrectCompanionOnly": 2465
+      }
+    },
+    "historical96": {
+      "windows": 96,
+      "tp": 2134,
+      "fp": 75,
+      "fn": 224,
+      "tn": 15345,
+      "tabs": 1849,
+      "duplicate_proposals": 0,
+      "exact": 38,
+      "micro_precision": 0.966048,
+      "micro_recall": 0.905004,
+      "micro_f1": 0.93453,
+      "coverage": {
+        "relatedTabs": 1645,
+        "withCorrectCompanion": 1597,
+        "groupedTabs": 1649,
+        "withUnrelatedCompanion": 108,
+        "withOnlyCorrectCompanions": 1541,
+        "withEveryCorrectCompanionOnly": 1339
+      }
+    },
+    "examples": {
+      "windows": 6,
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "tn": 119,
+      "tabs": 44,
+      "duplicate_proposals": 0,
+      "exact": 6,
+      "micro_precision": 1,
+      "micro_recall": 1,
+      "micro_f1": 1,
+      "coverage": {
+        "relatedTabs": 36,
+        "withCorrectCompanion": 36,
+        "groupedTabs": 36,
+        "withUnrelatedCompanion": 0,
+        "withOnlyCorrectCompanions": 36,
+        "withEveryCorrectCompanionOnly": 36
+      }
+    }
+  }
+}

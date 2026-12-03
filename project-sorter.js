@@ -1,0 +1,618 @@
+// Sorting runs only for an explicit sidebar request. Usage observations stay
+// in browser session storage. Native group events still update the archive.
+(() => {
+  const CONFIG = 'projectSortConfig';
+  const HISTORY = 'projectSortUsage';
+  const REPORT = 'projectSortReport';
+  const EXCLUSIONS = 'projectSortExcludedPages';
+  const LEGACY_SORT_ALARM = 'project-sort-periodic';
+  const MAX_EDGES = 900;
+  const MAX_VISITS = 600;
+  const MAX_GAP = 20 * 60 * 1000;
+  const HOUR = 3600000;
+  const CONTENT_BATCH_SIZE = 4;
+  const normalized = (name) => String(name || '').trim().normalize('NFKC').toLowerCase();
+  const canRead = (tab) => Number.isInteger(tab?.id) && !tab.incognito && !tab.pinned && /^https?:\/\//i.test(tab.url || '');
+  const stablePage = (tab) => canRead(tab) && !tab.pendingUrl && tab.status !== 'loading';
+  const isWindow = (win) => Number.isInteger(win?.id) && !win.incognito && win.type === 'normal';
+  const samePage = (a, b) => stablePage(b) && a.windowId === b.windowId && a.url === b.url && a.title === b.title;
+  const emptyReport = () => ({lastRun: 0, sorted: 0, summary: '', assignments: []});
+
+  function forgetActivity(history, id) {
+    delete history.visits[id];
+    delete history.lastViewed[id];
+    for (const key of Object.keys(history.edges)) {
+      if (key.startsWith(`${id}:`) || key.endsWith(`:${id}`)) {
+        delete history.edges[key];
+        delete history.lastSwitch[key];
+      }
+    }
+    for (const [windowId, view] of Object.entries(history.active)) {
+      if (view.id === id) delete history.active[windowId];
+      else if (view.from === id) view.from = null;
+    }
+  }
+
+  function freshness(at, now, halfLife) {
+    if (!Number.isFinite(at)) return 0;
+    const elapsed = Math.floor(Math.max(0, now - at) / (HOUR / 4)) / 4;
+    return 2 ** (-elapsed / halfLife);
+  }
+
+  function bump(counts, times, key, limit, at, since, amount = 1) {
+    counts[key] = Math.min(32, (counts[key] || 0) * freshness(times[key] ?? since, at, 12) + amount);
+    times[key] = at;
+    const keys = Object.keys(counts);
+    if (keys.length > limit) {
+      const oldest = keys.reduce((a, b) => (times[a] ?? since) <= (times[b] ?? since) ? a : b);
+      delete counts[oldest];
+      delete times[oldest];
+    }
+  }
+
+  async function pageKey(url) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url));
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  function install({applySafely = (operation) => operation(), api = globalThis.chrome,
+    model = globalThis.ProjectModel, semantic = globalThis.LocalSemantic, pageContent, language, now = Date.now} = {}) {
+    const events = [api.tabs?.onActivated, api.tabs?.onUpdated, api.tabs?.onRemoved, api.windows?.onRemoved];
+    if (!api.storage?.local || !api.storage?.session || events.some((event) => !event?.addListener)) {
+      api.runtime.onMessage.addListener((message, sender, respond) => {
+        if (message?.type !== 'project-sort' || sender.id !== api.runtime.id) return false;
+        respond({ok: false, error: 'This browser does not provide the APIs needed for local tab sorting.'});
+        return false;
+      });
+      return;
+    }
+    const local = api.storage.local;
+    const session = api.storage.session;
+    let history;
+    let excludedPages;
+    let report;
+    let initialization;
+    let working = false;
+    let writes = Promise.resolve();
+    let pending;
+    const rollbacks = new Set();
+    const placing = new Map();
+    let manualCorrections;
+    let readingPages;
+
+    // Only obsolete sorter settings and its old periodic alarm are removed.
+    // Archive recovery uses a separate alarm and independent storage keys.
+    function ready() {
+      if (!initialization) initialization = Promise.all([
+        local.get([CONFIG, EXCLUSIONS]), session.get([HISTORY, REPORT]), api.alarms?.clear?.(LEGACY_SORT_ALARM)
+      ]).then(async ([settings, transient]) => {
+        if (Object.hasOwn(settings, CONFIG)) await local.remove(CONFIG);
+        const old = transient[HISTORY];
+        history = {visits: {}, edges: {}, active: {}, excluded: {}, placed: {}, userGrouped: {},
+          since: now(), lastViewed: {}, lastSwitch: {}, ...old};
+        // Date the old, untimestamped counts once so they can gradually expire
+        // across worker restarts. They do not count as recent tab openings.
+        if (old && !Number.isFinite(old.since)) await session.set({[HISTORY]: history});
+        excludedPages = new Set(settings[EXCLUSIONS] || []);
+        report = transient[REPORT] || emptyReport();
+        // A previous version could store the obsolete window-selection error
+        // or say there were no matches after it had already grouped tabs.
+        if (/(?:Choose|Open) a regular browser window\b/i.test(report.summary)) report.summary = '';
+        else if (/^No confident project matches\b/.test(report.summary)) report.summary = 'No new matches.';
+      }).catch((error) => { initialization = null; throw error; });
+      return initialization;
+    }
+
+    function write(operation) {
+      const result = writes.then(ready).then(operation);
+      writes = result.catch(() => {});
+      return result;
+    }
+    const status = () => ({...report, mode: 'on-demand', running: working});
+    async function setWorking(value) {
+      if (working === value) return;
+      working = value;
+      await session.set({projectSortBusy: value});
+    }
+
+    const saveHistory = () => session.set({[HISTORY]: history});
+    const ownedGroup = (tab) => {
+      const placed = history.placed[tab.id];
+      return placed && placed.groupId === tab.groupId && placed.windowId === tab.windowId;
+    };
+    const eligible = (tab) => stablePage(tab) && !manualCorrections?.has(tab.id) && !tab.autoSortExcluded;
+    const current = (pass) => pass.scoredAt === pass.changed.size;
+    const logFailure = (error) => console.warn('Local project sorting:', error?.message || error);
+
+    async function recordActivation({tabId, windowId}, at) {
+      const [tab, win] = await Promise.all([api.tabs.get(tabId).catch(() => null), api.windows.get(windowId).catch(() => null)]);
+      if (!isWindow(win) || win.focused === false || tab?.windowId !== windowId || !canRead(tab)) {
+        if (history.active[windowId]) { delete history.active[windowId]; await saveHistory(); }
+        return;
+      }
+      const previous = history.active[windowId];
+      if (previous?.id === tabId) return;
+      bump(history.visits, history.lastViewed, String(tabId), MAX_VISITS, at, history.since);
+      const elapsed = at - (previous?.at || 0);
+      const connected = previous && elapsed >= 300 && elapsed <= MAX_GAP;
+      // Deliberate quick returns count as weaker evidence. Skimming a row of
+      // tabs using a shortcut does not connect every page in that row.
+      if (connected && (elapsed >= 1200 || previous.from === tabId)) {
+        const ids = [previous.id, tabId].sort((a, b) => a - b);
+        bump(history.edges, history.lastSwitch, ids.join(':'), MAX_EDGES, at, history.since, elapsed >= 1200 ? 1 : 0.65);
+      }
+      history.active[windowId] = {id: tabId, at, from: connected ? previous.id : null};
+      await saveHistory();
+    }
+
+    async function inputFor(windowId) {
+      const [win, tabs, groups, archive] = await Promise.all([
+        api.windows.get(windowId), api.tabs.query({windowId}), api.tabGroups.query({windowId}),
+        local.get(['savedTabGroups', 'savedTabCollections', 'activeCollectionGroups'])
+      ]);
+      if (!isWindow(win)) return null;
+      const pages = tabs.filter(eligible);
+      const ownedTabIds = [];
+      await Promise.all(pages.map(async (tab) => {
+        const placed = ownedGroup(tab) ? history.placed[tab.id] : null;
+        if (placed && placed.pageKey === await pageKey(tab.url) && placed === history.placed[tab.id]) ownedTabIds.push(tab.id);
+      }));
+      const origins = archive.activeCollectionGroups || {};
+      if (typeof origins !== 'object' || Array.isArray(origins)) throw new Error('Could not identify open collection groups.');
+      const liveGroups = groups.filter((g) => !g.shared && !Object.hasOwn(origins, g.id));
+      const permitted = new Set(liveGroups.map((g) => g.id));
+      const usable = pages.filter((tab) => tab.groupId < 0 || permitted.has(tab.groupId));
+      const visibleIds = new Set(usable.map((tab) => tab.id));
+      const owned = new Set(ownedTabIds);
+      const subjectGroupIds = [];
+      const nativeMembers = new Map();
+      for (const tab of tabs) {
+        if (tab.groupId < 0) continue;
+        if (!nativeMembers.has(tab.groupId)) nativeMembers.set(tab.groupId, []);
+        nativeMembers.get(tab.groupId).push(tab);
+      }
+      for (const group of liveGroups) {
+        if (group.color !== 'grey' || !group.title) continue;
+        const members = nativeMembers.get(group.id) || [];
+        if (!members.length || members.some((t) => !visibleIds.has(t.id) || t.autoSortExcluded || history.userGrouped[t.id])) continue;
+        // Accept generated labels from current placements or an older release.
+        const namedBySorter = members.every((t) => owned.has(t.id) && history.placed[t.id].generatedTitle === group.title);
+        if (namedBySorter || model.matchesGeneratedTitle?.({group, tabs: members})) subjectGroupIds.push(group.id);
+      }
+      const usage = {visits: {}, edges: {}, recent: {}};
+      const at = now();
+      for (const tab of usable) {
+        const seen = history.lastViewed[tab.id];
+        const lastAccess = Math.max(seen || 0, tab.lastAccessed || 0);
+        if (lastAccess) usage.recent[tab.id] = +freshness(lastAccess, at, 4).toFixed(2);
+        if (history.visits[tab.id]) usage.visits[tab.id] =
+          +(history.visits[tab.id] * freshness(seen ?? history.since, at, 12)).toFixed(2);
+      }
+      for (const [key, count] of Object.entries(history.edges)) {
+        if (!key.split(':').every((id) => visibleIds.has(Number(id)))) continue;
+        const weight = count * freshness(history.lastSwitch[key] ?? history.since, at, 12);
+        if (weight >= 0.1) usage.edges[key] = +weight.toFixed(2);
+      }
+      return {tabs: usable, groups: liveGroups, collections: archive.savedTabCollections || [],
+        savedGroups: archive.savedTabGroups || [], usage, reassessGrouped: true, subjectGroupIds,
+        ownedTabIds: ownedTabIds.filter((id) => visibleIds.has(id)).sort((a, b) => a - b)};
+    }
+
+    function invalidateContent(id, removed = false) {
+      if (readingPages && (!readingPages.ids || readingPages.ids.has(id))) readingPages.changed.add(id);
+      if (removed) pageContent?.remove(id);
+      else pageContent?.invalidate(id);
+    }
+
+    async function readPages(input, pass, snippets) {
+      const readable = input.tabs.filter((t) => !snippets.has(t.id) && !t.discarded && !t.frozen && !t.autoSortExcluded);
+      for (let i = 0; i < readable.length && current(pass); i += CONTENT_BATCH_SIZE) {
+        await Promise.all(readable.slice(i, i + CONTENT_BATCH_SIZE).map(async (tab) => {
+          try {
+            const text = await pageContent.read(tab, {refresh: true});
+            snippets.set(tab.id, typeof text === 'string' ? text.slice(0, 4096) : '');
+          } catch { snippets.set(tab.id, ''); }
+        }));
+      }
+      input.tabs = input.tabs.map((tab) => snippets.get(tab.id) ? {...tab, pageContent: snippets.get(tab.id)} : tab);
+    }
+
+    async function undoUnnamedGroup(groupId, originals, input) {
+      const [group, members] = await Promise.all([api.tabGroups.get(groupId).catch(() => null), api.tabs.query({groupId})]);
+      if (!group || group.title || !members.length || members.some((t) => !originals.some((a) => a.id === t.id && samePage(a, t)))) return;
+      // A manual pass may have drawn a tab from another native group.
+      // Restore that membership only if the original group remains intact.
+      const origins = (await local.get('activeCollectionGroups')).activeCollectionGroups || {};
+      for (const member of members) {
+        const previous = originals.find((tab) => tab.id === member.id);
+        if (previous.groupId >= 0) {
+          const source = await api.tabGroups.get(previous.groupId).catch(() => null);
+          const before = input.groups.find((g) => g.id === previous.groupId);
+          if (!source || source.shared || source.windowId !== previous.windowId || source.title !== before?.title || Object.hasOwn(origins, source.id)) continue;
+          const live = await api.tabs.get(member.id).catch(() => null);
+          if (live?.groupId === groupId && samePage(previous, live)) await api.tabs.group({groupId:source.id, tabIds:[member.id]});
+        } else {
+          const live = await api.tabs.get(member.id).catch(() => null);
+          if (live?.groupId !== groupId || !samePage(previous, live)) continue;
+          rollbacks.add(member.id);
+          try { await api.tabs.ungroup([member.id]); }
+          catch (error) { rollbacks.delete(member.id); throw error; }
+        }
+      }
+    }
+
+    function recordChoices(choices, originals, result, moved) {
+      for (const choice of choices) {
+        moved.add(choice.tabId);
+        result.sorted++;
+        if (result.assignments.length < 12) result.assignments.push({tabTitle: (originals.get(choice.tabId).title || '').slice(0, 180), project: choice.project, reason: String(choice.reason || '').slice(0, 240)});
+      }
+    }
+
+    async function applyProject(windowId, project, choices, input, pass, result, moved) {
+      if (!current(pass)) return;
+      const matches = (groups) => groups.filter((g) => normalized(g.title) === normalized(project));
+      const originalTargets = matches(input.groups);
+      const [destinations, stored, liveTabs, win] = await Promise.all([
+        api.tabGroups.query({windowId}), local.get('activeCollectionGroups'), api.tabs.query({windowId}), api.windows.get(windowId)
+      ]);
+      if (!current(pass) || !isWindow(win)) return;
+      const targets = matches(destinations);
+      const target = targets[0];
+      const origins = stored.activeCollectionGroups ?? {};
+      if (typeof origins !== 'object' || Array.isArray(origins)) throw new Error('Could not identify open collection groups.');
+      if (targets.length > 1 || originalTargets.length !== targets.length || target &&
+          (target.id !== originalTargets[0].id || target.shared || Object.hasOwn(origins, target.id))) return;
+      // If the project was edited or its evidence disappeared during inference,
+      // the next pass can re-evaluate the new context.
+      if (target) {
+        const originalMembers = input.tabs.filter((t) => t.groupId === target.id);
+        if (originalMembers.some((t) => !moved.has(t.id) && !liveTabs.some((live) => live.id === t.id && live.groupId === target.id && samePage(t, live)))) return;
+      }
+      const originals = new Map(input.tabs.map((t) => [t.id, t]));
+      const live = new Map(liveTabs.map((t) => [t.id, t]));
+      const subjectMembers = new Set(choices.filter((c) => c.subject === true).map((c) => c.tabId));
+      // Consolidate only entire eligible groups with unanimous recommendations.
+      // Check the complete native membership again after inference, including
+      // protected or newly added tabs that the model never saw.
+      const complete = new Set(subjectMembers.size && input.subjectGroupIds.length ? input.subjectGroupIds.filter((id) => {
+        const before = input.groups.find((g) => g.id === id);
+        const source = destinations.find((g) => g.id === id);
+        if (!source || source.shared || source.color !== 'grey' || source.title !== before.title || Object.hasOwn(origins, id)) return false;
+        const members = input.tabs.filter((t) => t.groupId === id);
+        return members.length > 0 && members.length === liveTabs.filter((t) => t.groupId === id).length &&
+          members.every((t) => subjectMembers.has(t.id) && live.get(t.id)?.groupId === id && samePage(t, live.get(t.id)) &&
+            !history.excluded[t.id] && !manualCorrections?.has(t.id) && !history.userGrouped[t.id]);
+      }) : []);
+      const verified = choices.filter((choice) => {
+        const tab = live.get(choice.tabId);
+        const original = originals.get(choice.tabId);
+        if (!tab || tab.groupId !== original.groupId || !samePage(original, tab) || manualCorrections?.has(tab.id)) return false;
+        if (choice.subject === true && tab.groupId >= 0) return complete.has(tab.groupId);
+        if (!eligible(tab)) return false;
+        if (tab.groupId === -1) return true;
+        const source = destinations.find((group) => group.id === original.groupId);
+        const before = input.groups.find((group) => group.id === original.groupId);
+        return source && !source.shared && !Object.hasOwn(origins, source.id) && source.title === before?.title && source.id !== target?.id;
+      });
+      const moving = new Set(verified.map((choice) => choice.tabId));
+      const keptSources = new Set(liveTabs.filter((tab) => !moving.has(tab.id)).map((tab) => tab.groupId));
+      const safe = verified.filter((choice) => {
+        const source = originals.get(choice.tabId).groupId;
+        return source < 0 || keptSources.has(source) || complete.has(source);
+      });
+      // An inferred pair can disappear mid-pass. Only explicitly named or
+      // previously observed projects may start with one remaining page.
+      const known = input.savedGroups.some((g) => normalized(g.title) === normalized(project)) ||
+        input.collections.some((c) => normalized(c.title) === normalized(project) || (c.groups || []).some((g) => normalized(g.title) === normalized(project)));
+      if (!safe.length || (!target && !known && safe.length < 2) || !current(pass)) return;
+      // Rename one whole group in place first. The destination survives a
+      // failed second operation, and the next pass can finish the merge.
+      if (!target && complete.size) {
+        const [anchor] = complete;
+        const renamed = await api.tabGroups.update(anchor, {title: project});
+        if (renamed.title !== project || renamed.windowId !== windowId) return;
+        const staying = safe.filter((choice) => originals.get(choice.tabId).groupId === anchor);
+        const joining = safe.filter((choice) => originals.get(choice.tabId).groupId !== anchor);
+        try {
+          if (joining.length && current(pass)) {
+            const updated = {...input, groups: input.groups.map((group) => group.id === anchor ? renamed : group),
+              subjectGroupIds: input.subjectGroupIds.filter((id) => id !== anchor)};
+            await applyProject(windowId, project, joining, updated, pass, result, moved);
+          }
+        } finally {
+          recordChoices(staying, originals, result, moved);
+        }
+        return;
+      }
+      const ids = safe.map((choice) => choice.tabId);
+      // A user's intervening move/navigation must never become our placement,
+      // even if the tab moves away and comes back before tabs.group resolves.
+      const events = new Map(ids.map((id) => [id, {seenGroup: null, interrupted: false}]));
+      for (const [id, watch] of events) placing.set(id, watch);
+      try {
+        const groupId = await api.tabs.group(target ? {groupId: target.id, tabIds: ids} : {createProperties: {windowId}, tabIds: ids});
+        if (!target) {
+          try { await api.tabGroups.update(groupId, {title: project, color: 'grey'}); }
+          catch (error) {
+            await undoUnnamedGroup(groupId, safe.map((c) => originals.get(c.tabId)), input);
+            throw error;
+          }
+        }
+        const generated = !target || input.tabs.some((t) => t.groupId === groupId && history.placed[t.id]?.generatedTitle === project);
+        await write(async () => {
+          const restoredKeys = new Set();
+          await Promise.all(ids.map(async (id) => {
+            const original = originals.get(id);
+            const [liveTab, key] = await Promise.all([
+              api.tabs.get(id).catch(() => null), pageKey(original.url)
+            ]);
+            const watch = events.get(id);
+            if (!watch.interrupted && (watch.seenGroup === null || watch.seenGroup === groupId) &&
+                liveTab?.groupId === groupId && samePage(original, liveTab)) {
+              history.placed[id] = {windowId, groupId, pageKey: key, ...(generated ? {generatedTitle: project} : {})};
+              if (history.excluded[id] || excludedPages.has(key)) result.reconsidered++;
+              delete history.excluded[id];
+              if (excludedPages.has(key)) restoredKeys.add(key);
+            }
+          }));
+          // A one-time sort reconsiders pages previously left ungrouped.
+          if (restoredKeys.size) {
+            const next = new Set([...excludedPages].filter((key) => !restoredKeys.has(key)));
+            await local.set({[EXCLUSIONS]: [...next]});
+            excludedPages = next;
+          }
+          await saveHistory();
+        });
+      } finally {
+        for (const id of ids) placing.delete(id);
+      }
+      recordChoices(safe, originals, result, moved);
+    }
+
+    async function sortWindow(windowId, result) {
+      const changed = new Set();
+      const moved = new Set();
+      const snippets = new Map();
+      readingPages = {ids: null, changed};
+      try {
+        let input = await inputFor(windowId);
+        if (!input) return;
+        result.windowsChecked++;
+        const ids = new Set(input.tabs.map((tab) => tab.id));
+        readingPages.ids = ids;
+        for (const id of changed) if (!ids.has(id)) changed.delete(id);
+        let first = true;
+        while (true) {
+          // Even a changed example that was never a candidate must not
+          // influence another page. Re-rank the remaining pages; a chat
+          // updating its title repeatedly can invalidate only one tab.
+          const pass = {changed, scoredAt: changed.size};
+          const tabs = input.tabs.filter((tab) => ids.has(tab.id) && !changed.has(tab.id));
+          const usage = changed.size ? {...input.usage, edges: Object.fromEntries(
+            Object.entries(input.usage.edges).filter(([edge]) => !edge.split(':').some((id) => changed.has(Number(id))))
+          )} : input.usage;
+          const before = moved.size;
+          await scoreWindow(windowId, pass, result, {...input, tabs, usage}, moved, snippets, first);
+          first = false;
+          if (current(pass)) return;
+          // If native state already changed, rank against the actual new
+          // memberships. Each retry drops at least one original tab.
+          if (moved.size > before) {
+            input = await inputFor(windowId);
+            if (!input) return;
+          }
+        }
+      } finally { readingPages = undefined; }
+    }
+
+    async function scoreWindow(windowId, pass, result, input, moved, snippets, first) {
+      const reviewable = new Set(input.subjectGroupIds);
+      const candidates = new Map(input.tabs.filter((tab) => !moved.has(tab.id) &&
+        (eligible(tab) || reviewable.has(tab.groupId))).map((tab) => [tab.id, tab]));
+      const eligibleCount = candidates.size;
+      if (!eligibleCount) return;
+      if (first) result.considered += eligibleCount;
+      if (pageContent) await readPages(input, pass, snippets);
+      if (!current(pass)) return;
+      // Keep the browser's original URLs and titles for the final navigation check.
+      const modelInput = language ? {...input, tabs: await language.prepare(input.tabs)} : input;
+      if (!current(pass)) return;
+      const texts = model.texts(modelInput);
+      const vectors = texts.length ? await semantic.embed(texts) : new Map();
+      if (!current(pass)) return;
+      const accepted = new Map();
+      const names = new Map(input.groups.map((group) => [group.id, normalized(group.title)]));
+      for (const choice of model.plan({...modelInput, vectors})) {
+        const tab = candidates.get(choice.tabId);
+        if (!tab || accepted.has(tab.id) || typeof choice.project !== 'string' || !choice.project.trim()) continue;
+        if (tab.groupId >= 0 && (choice.subject === true ? !reviewable.has(tab.groupId) : !eligible(tab))) continue;
+        const project = choice.project.trim().slice(0, 100);
+        if (tab.groupId >= 0 && names.get(tab.groupId) === normalized(project)) continue;
+        accepted.set(tab.id, {...choice, project});
+      }
+      // A project can have several outgoing recommendations. Keep an established
+      // group intact when every one of its known members would otherwise leave.
+      const keptSources = new Set(input.tabs.filter((t) => !accepted.has(t.id)).map((t) => t.groupId));
+      const byProject = new Map();
+      for (const [id, choice] of accepted) {
+        const source = candidates.get(id).groupId;
+        if (source >= 0 && !keptSources.has(source) && !(choice.subject === true && reviewable.has(source))) continue;
+        if (!byProject.has(choice.project)) byProject.set(choice.project, []);
+        byProject.get(choice.project).push(choice);
+      }
+      for (const [project, choices] of byProject) {
+        await writes;
+        if (!current(pass)) return;
+        await applySafely(() => applyProject(windowId, project, choices, input, pass, result, moved));
+      }
+    }
+
+    async function run() {
+      await writes;
+      const result = {...emptyReport(), windowsChecked: 0, considered: 0, reconsidered: 0};
+      let failure;
+      try {
+        await setWorking(true);
+        const windows = await api.windows.getAll({windowTypes: ['normal']});
+        for (const win of windows.filter(isWindow)) {
+          try {
+            await sortWindow(win.id, result);
+          } catch (error) {
+            // A closed window or a failed assignment must not skip later windows.
+            failure ||= error;
+          }
+        }
+        const scope = result.windowsChecked > 1 ? ` across ${result.windowsChecked} windows` : '';
+        const reviewed = `Reviewed ${result.considered} tab${result.considered === 1 ? '' : 's'}${scope}.`;
+        result.summary = result.sorted ? `Sorted ${result.sorted} tab${result.sorted === 1 ? '' : 's'} by project${scope}.` :
+          result.considered ? `${reviewed} No new matches.` : `No eligible tabs to sort${scope}.`;
+        if (result.reconsidered) {
+          result.summary += ` Included ${result.reconsidered} previously ungrouped tab${result.reconsidered === 1 ? '' : 's'}.`;
+        }
+        if (failure) result.summary = `Sorting could not finish in one or more windows. Sorted ${result.sorted} before stopping. ${failure.message || failure}`;
+        result.lastRun = now();
+        if (!result.assignments.length) result.assignments = report.assignments;
+        report = result;
+        await session.set({[REPORT]: result});
+        if (failure) throw new Error(result.summary);
+      } finally {
+        await setWorking(false);
+      }
+    }
+
+    function requestSort() {
+      if (!pending) {
+        manualCorrections = new Set();
+        pending = run().finally(() => {
+          manualCorrections = null;
+          pending = undefined;
+        });
+      }
+      return pending;
+    }
+
+    async function handle(message) {
+      await ready();
+      if (message.action === 'status') await writes;
+      else if (message.action === 'sortNow') await requestSort();
+      else throw new Error('Unknown local sorting command.');
+      return status();
+    }
+
+    api.runtime.onMessage.addListener((message, sender, respond) => {
+      if (message?.type !== 'project-sort' || sender.id !== api.runtime.id) return false;
+      handle(message).then((result) => respond({ok: true, result}), (error) => respond({ok: false, error: error.message}));
+      return true;
+    });
+    api.tabs.onActivated.addListener((event) => {
+      const at = now();
+      write(() => recordActivation(event, at)).catch(logFailure);
+    });
+    api.tabs.onUpdated.addListener((id, changes, tab) => {
+      if (tab.incognito) return;
+      const navigated = Object.hasOwn(changes, 'url') || Object.hasOwn(changes, 'pendingUrl');
+      if (navigated || changes.status === 'loading' || 'title' in changes || 'pinned' in changes ||
+          'discarded' in changes || 'frozen' in changes || ('groupId' in changes && !placing.has(id))) invalidateContent(id);
+      const ungrouped = changes.groupId === -1 && !rollbacks.delete(id);
+      const regrouped = changes.groupId >= 0;
+      const watch = placing.get(id);
+      if (!watch && (ungrouped || regrouped)) manualCorrections?.add(id);
+      if (watch) {
+        if (navigated || ungrouped || regrouped && watch.seenGroup !== null && watch.seenGroup !== changes.groupId) watch.interrupted = true;
+        if (regrouped) watch.seenGroup = changes.groupId;
+      }
+      if (navigated || ungrouped || regrouped) write(async () => {
+        const placed = history.placed[id];
+        // Preserve a person's explicit regroup even when its grey title
+        // happens to match a name generated by an older release.
+        if (regrouped && !watch && placed?.groupId !== changes.groupId) history.userGrouped[id] = true;
+        if (placed && (navigated || ungrouped || regrouped && changes.groupId !== placed.groupId)) delete history.placed[id];
+        // Some browsers report a temporary ungroup while moving between two
+        // groups. Respect the final membership before recording an exclusion.
+        if (ungrouped) {
+          const currentTab = await api.tabs.get(id).catch(() => null);
+          if (currentTab?.groupId !== -1) return;
+          history.excluded[id] = true;
+        }
+        if (regrouped && !watch) delete history.excluded[id];
+        if (navigated) {
+          forgetActivity(history, id);
+          // A reused tab can now contain a completely different task. Wait
+          // for its committed URL; the exact page still has its saved hash.
+          if (!ungrouped && history.excluded[id] && changes.url && changes.url === tab.url &&
+              !excludedPages.has(await pageKey(changes.url))) delete history.excluded[id];
+        }
+        await saveHistory();
+
+        // Keep explicit ungrouping across browser restarts without persisting
+        // a browsing log. Grouping this exact page again reverses the decision.
+        if (!canRead(tab) || !(ungrouped || regrouped && !watch && excludedPages.size)) return;
+        const key = await pageKey(tab.url);
+        const changed = ungrouped ? !excludedPages.has(key) : excludedPages.has(key);
+        if (!changed) return;
+        const next = new Set(excludedPages);
+        if (ungrouped) next.add(key);
+        else next.delete(key);
+        if (next.size > 300) next.delete(next.values().next().value);
+        await local.set({[EXCLUSIONS]: [...next]});
+        excludedPages = next;
+      }).catch(logFailure);
+    });
+    api.windows.onFocusChanged?.addListener((id) => {
+      const at = now();
+      // A previous window's tab was not being used while another window/app
+      // had focus. End that observation before recording another switch.
+      write(async () => {
+        for (const key of Object.keys(history.active)) {
+          if (Number(key) !== id) delete history.active[key];
+        }
+        if (id >= 0) {
+          const [win, tabs] = await Promise.all([api.windows.get(id).catch(() => null), api.tabs.query({windowId: id, active: true})]);
+          const activeTab = tabs[0];
+          if (isWindow(win) && win.focused !== false && canRead(activeTab) && history.active[id]?.id !== activeTab.id) {
+            bump(history.visits, history.lastViewed, String(activeTab.id), MAX_VISITS, at, history.since);
+            history.active[id] = {id: activeTab.id, at};
+          }
+        }
+        await saveHistory();
+      }).catch(logFailure);
+    });
+    function forgetTabIdentity(id) {
+      invalidateContent(id, true);
+      const watch = placing.get(id);
+      if (watch) watch.interrupted = true;
+      write(async () => {
+        forgetActivity(history, id);
+        delete history.excluded[id];
+        delete history.placed[id];
+        delete history.userGrouped[id];
+        rollbacks.delete(id);
+        await saveHistory();
+      }).catch(logFailure);
+    }
+    api.tabs.onRemoved.addListener(forgetTabIdentity);
+    api.tabs.onReplaced?.addListener((added, removed) => {
+      forgetTabIdentity(removed);
+      forgetTabIdentity(added);
+    });
+    api.tabs.onDetached?.addListener((id) => {
+      invalidateContent(id);
+      const watch = placing.get(id);
+      if (watch) watch.interrupted = true;
+      write(async () => {
+        if (!history.placed[id]) return;
+        delete history.placed[id];
+        await saveHistory();
+      }).catch(logFailure);
+    });
+    api.windows.onRemoved.addListener((id) => {
+      write(async () => { delete history.active[id]; await saveHistory(); }).catch(logFailure);
+    });
+    ready().catch(logFailure);
+    return {handle};
+  }
+
+  globalThis.ProjectSorter = {install};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {install};
+})();

@@ -108,8 +108,11 @@ test('shipped extension in a real Chromium browser', { timeout: 90000 }, async (
       await waitFor(local, (data) => data.savedTabGroups.length === 0, 'restored archive consumed only after success');
       const groups = await sidebar.evaluate(() => chrome.tabGroups.query({}));
       assert.equal(groups.length, 1);
-      const tabs = await sidebar.evaluate((groupId) => chrome.tabs.query({ groupId }), groups[0].id);
-      assert.deepEqual(new Set(tabs.map((tab) => tab.url)), new Set([0, 1, 2, 3, 4, 5].map((i) => `${base}/saved/${i}`)));
+      // The restore can finish while background tabs are still committing their URLs.
+      await expect.poll(async () => {
+        const tabs = await sidebar.evaluate((groupId) => chrome.tabs.query({ groupId }), groups[0].id);
+        return tabs.map((tab) => tab.url).sort();
+      }, { timeout: 15000 }).toEqual([0, 1, 2, 3, 4, 5].map((i) => `${base}/saved/${i}`));
     });
     await t.test('a real browser restart retains autosaved tabs and existing collections', async () => {
       const expected = [0, 1, 2].map((i) => `${base}/restart/${i}`);

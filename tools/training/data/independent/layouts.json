@@ -1,0 +1,178 @@
+{
+  "twins": [
+    "beam reimbursement",
+    "recruiting sponsor",
+    "clothes dance",
+    "astronomy photography",
+    "choir podcast",
+    "civics reporting",
+    "translation trip",
+    "calculus budget",
+    "robotics eyewear",
+    "furniture gift",
+    "coding contest",
+    "contest meetup",
+    "books essay",
+    "books club",
+    "history browser",
+    "foodshop cooking",
+    "gardening outdoor",
+    "restoration podcast",
+    "ceramics gift",
+    "track clothes",
+    "swimmers sponsor",
+    "botany gardening",
+    "codingclass coding",
+    "repair transit",
+    "photography eyewear",
+    "reporting history",
+    "recruiting swimmers",
+    "transit civics",
+    "repair outdoor",
+    "track sponsor",
+    "clothes gift",
+    "budget reimbursement",
+    "club essay",
+    "restoration photography",
+    "codingclass contest",
+    "botany beam",
+    "foodshop gift",
+    "meetup choir",
+    "robotics sponsor",
+    "translation books"
+  ],
+  "negative": [
+    [
+      "Re: later today",
+      "I found the missing key under the kitchen mat. The spare is still in the small drawer by the door."
+    ],
+    [
+      "Does Saturday still work?",
+      "Someone will be home for the furniture pickup between two and four. Give the doorbell an extra second."
+    ],
+    [
+      "About the printout…",
+      "The printer has paper again. I left the printed return label in the tray by the front door."
+    ],
+    [
+      "Change of address",
+      "The invitation went to the old apartment. Please use the new mailing address from my last message."
+    ],
+    [
+      "One quick check",
+      "I looked through the lost-and-found and found a green umbrella. Is the wooden handle yours?"
+    ],
+    [
+      "Re: the booking",
+      "The table has been reserved under the original name; two people can join a little later."
+    ],
+    [
+      "Can you let them in?",
+      "The building manager is coming to read the meter in the utility cupboard on Wednesday afternoon."
+    ],
+    [
+      "Question about the parcel",
+      "The downstairs neighbor accepted our package while we were out. Could you pick it up this evening?"
+    ],
+    [
+      "Later train, same plan?",
+      "My train is delayed. I can still bring the spare keys, but wait until I text before coming to the station."
+    ],
+    [
+      "Recording our voicemail",
+      "We changed the home phone greeting. Let me know whether you can hear the first sentence clearly."
+    ],
+    [
+      "The elevator is back",
+      "The lift technician has finished replacing the button. Both elevators are working again."
+    ],
+    [
+      "Bag on the chair",
+      "I left the tote with the spare charger beside the coat rack. Could you grab it before you go?"
+    ]
+  ],
+  "negative_sites": [
+    [
+      "Invoice settings",
+      "This account menu controls where receipts are sent. Select an email address to receive future confirmations."
+    ],
+    [
+      "Two-factor sign-in",
+      "Enter the code from your authenticator to continue to the account."
+    ],
+    [
+      "Delivery status",
+      "The parcel was left at reception this afternoon. The tracking number appears on the order receipt."
+    ],
+    [
+      "Office calendar",
+      "The front desk is closed on the holiday. Appointments can be rescheduled from the account menu."
+    ],
+    [
+      "Saved items",
+      "The saved list is empty. Select the bookmark symbol on a product page to add an item."
+    ],
+    [
+      "Updates to the terms",
+      "These changes apply to all account holders. Review the revised account and privacy settings."
+    ],
+    [
+      "Inbox",
+      ""
+    ],
+    [
+      "Starred",
+      ""
+    ],
+    [
+      "Search results",
+      ""
+    ],
+    [
+      "My account",
+      "Settings for email notifications, account name and sign-in preferences."
+    ]
+  ],
+  "general_neutral": [
+    "Wednesday’s notes",
+    "Resource 2",
+    "Shared document",
+    "Overview",
+    "A closer look",
+    "Reference",
+    "Discussion notes",
+    "Draft copy",
+    "Read before Tuesday",
+    "Excerpts",
+    "The comparison",
+    "View attachment"
+  ],
+  "mail_neutral": [
+    "Re: one more question",
+    "Fwd: Can you check this?",
+    "About tomorrow…",
+    "A small correction",
+    "Is this the right one?",
+    "Re: Tuesday, after lunch",
+    "Could you send that again?",
+    "A thought before we meet",
+    "Still on for Friday?",
+    "A quick follow-up",
+    "Thanks for the notes",
+    "Re: the attachment"
+  ],
+  "hosts": [
+    "docs.google.com",
+    "drive.google.com",
+    "classroom.google.com",
+    "notion.so",
+    "www.youtube.com",
+    "sheets.google.com",
+    "community.example.invalid",
+    "library.example.invalid",
+    "instructions.example.invalid",
+    "archive.example.invalid",
+    "reading.example.invalid",
+    "calendar.example.invalid"
+  ]
+}

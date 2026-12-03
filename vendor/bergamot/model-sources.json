@@ -1,0 +1,48 @@
+{
+  "esen": {
+    "model": {
+      "name": "model.esen.intgemm.alphas.bin",
+      "size": 17140755,
+      "estimatedCompressedSize": 13215960,
+      "expectedSha256Hash": "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0",
+      "modelType": "prod"
+    },
+    "lex": {
+      "name": "lex.50.50.esen.s2t.bin",
+      "size": 3860888,
+      "estimatedCompressedSize": 1978538,
+      "expectedSha256Hash": "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969",
+      "modelType": "prod"
+    },
+    "vocab": {
+      "name": "vocab.esen.spm",
+      "size": 825463,
+      "estimatedCompressedSize": 414566,
+      "expectedSha256Hash": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845",
+      "modelType": "prod"
+    }
+  },
+  "fren": {
+    "model": {
+      "name": "model.fren.intgemm.alphas.bin",
+      "size": 17140961,
+      "estimatedCompressedSize": 12641501,
+      "expectedSha256Hash": "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09",
+      "modelType": "prod"
+    },
+    "lex": {
+      "name": "lex.50.50.fren.s2t.bin",
+      "size": 8818768,
+      "estimatedCompressedSize": 4761904,
+      "expectedSha256Hash": "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea",
+      "modelType": "prod"
+    },
+    "vocab": {
+      "name": "vocab.fren.spm",
+      "size": 831382,
+      "estimatedCompressedSize": 419721,
+      "expectedSha256Hash": "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a",
+      "modelType": "prod"
+    }
+  }
+}

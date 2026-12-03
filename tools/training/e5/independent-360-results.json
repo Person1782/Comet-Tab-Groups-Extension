@@ -1,0 +1,159 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "360",
+  "banks": {
+    "bank": "f51a7e83520aee0af776176bceb66ccfc7ee8735c2906a375e2dbde127860033"
+  },
+  "source": "guarded-e5",
+  "stageSHA": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+  "neuralSHA": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+  "e5SHA": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+  "input_sha256": "6a8ea437f737efd7af1b5b9cb988709316a9e42e8792fcc38a08bfec2002c317",
+  "families": {
+    "gmail": {
+      "windows": 240,
+      "allPairs": {
+        "tp": 1425,
+        "fp": 473,
+        "fn": 276,
+        "tn": 8429,
+        "tabs": 2308,
+        "duplicate_proposals": 0,
+        "exact": 99,
+        "micro_precision": 0.75079,
+        "micro_recall": 0.837743,
+        "micro_f1": 0.791887
+      },
+      "emailToReferencePairs": {
+        "tp": 1001,
+        "fp": 219,
+        "fn": 256,
+        "tn": 4091,
+        "tabs": 2308,
+        "duplicate_proposals": 0,
+        "exact": 100,
+        "micro_precision": 0.820492,
+        "micro_recall": 0.79634,
+        "micro_f1": 0.808236
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 2308,
+          "relatedTabs": 1948,
+          "withCorrectCompanion": 1662,
+          "groupedTabs": 1871,
+          "withUnrelatedCompanion": 502,
+          "withOnlyCorrectCompanions": 1369,
+          "withEveryCorrectCompanionOnly": 1236
+        },
+        "gmailThreads": {
+          "tabAppearances": 1207,
+          "relatedTabs": 887,
+          "withCorrectCompanion": 708,
+          "groupedTabs": 852,
+          "withUnrelatedCompanion": 274,
+          "withOnlyCorrectCompanions": 578,
+          "withEveryCorrectCompanionOnly": 560
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 1061,
+          "relatedTabs": 1061,
+          "withCorrectCompanion": 954,
+          "groupedTabs": 1019,
+          "withUnrelatedCompanion": 228,
+          "withOnlyCorrectCompanions": 791,
+          "withEveryCorrectCompanionOnly": 676
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 887,
+          "withCorrectCompanion": 704,
+          "groupedTabs": 808,
+          "withUnrelatedCompanion": 184,
+          "withOnlyCorrectCompanions": 624,
+          "withEveryCorrectCompanionOnly": 617
+        }
+      }
+    },
+    "general": {
+      "windows": 120,
+      "allPairs": {
+        "tp": 343,
+        "fp": 229,
+        "fn": 52,
+        "tn": 2298,
+        "tabs": 882,
+        "duplicate_proposals": 0,
+        "exact": 42,
+        "micro_precision": 0.59965,
+        "micro_recall": 0.868354,
+        "micro_f1": 0.709411
+      },
+      "emailToReferencePairs": {
+        "tp": 40,
+        "fp": 11,
+        "fn": 6,
+        "tn": 143,
+        "tabs": 882,
+        "duplicate_proposals": 0,
+        "exact": 110,
+        "micro_precision": 0.784314,
+        "micro_recall": 0.869565,
+        "micro_f1": 0.824742
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 882,
+          "relatedTabs": 742,
+          "withCorrectCompanion": 641,
+          "groupedTabs": 734,
+          "withUnrelatedCompanion": 286,
+          "withOnlyCorrectCompanions": 448,
+          "withEveryCorrectCompanionOnly": 446
+        },
+        "gmailThreads": {
+          "tabAppearances": 30,
+          "relatedTabs": 30,
+          "withCorrectCompanion": 25,
+          "groupedTabs": 27,
+          "withUnrelatedCompanion": 7,
+          "withOnlyCorrectCompanions": 20,
+          "withEveryCorrectCompanionOnly": 20
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 832,
+          "relatedTabs": 712,
+          "withCorrectCompanion": 616,
+          "groupedTabs": 707,
+          "withUnrelatedCompanion": 279,
+          "withOnlyCorrectCompanions": 428,
+          "withEveryCorrectCompanionOnly": 426
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 30,
+          "withCorrectCompanion": 25,
+          "groupedTabs": 27,
+          "withUnrelatedCompanion": 7,
+          "withOnlyCorrectCompanions": 20,
+          "withEveryCorrectCompanionOnly": 20
+        }
+      }
+    }
+  },
+  "exposure": {
+    "gmail": {
+      "absent": 320,
+      "exposed": 60,
+      "mailbox": 40,
+      "mailboxWithCompanion": 0
+    },
+    "general": {
+      "absent": 0,
+      "exposed": 0,
+      "mailbox": 20,
+      "mailboxWithCompanion": 0
+    }
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "primaryTexts": 21687,
+  "e5Texts": 3130
+}

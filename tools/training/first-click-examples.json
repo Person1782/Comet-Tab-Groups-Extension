@@ -1,0 +1,41 @@
+[
+  {
+    "scenario": "mail and simulation references",
+    "groups": [
+      [
+        ["https://mail.google.com/mail/u/1/#inbox/FMfcgz001DEMO", "Re: next week's lab meeting - user@example.test - Gmail", "For our radiation therapy project, could you compare the estimated dose in the tumor volume with the phantom measurement? Bring the uncertainty plot to our research meeting."],
+        ["https://docs.example.test/a17", "DoseActor and energy deposition", "OpenGATE documentation for medical physics simulations. Tally deposited energy per voxel in a water phantom and report uncertainty in the absorbed-dose map."],
+        ["https://notebooks.example.test/w82", "Transport run notes", "Compare the simulated treatment beam profile against the phantom measurement. The next Monte Carlo batch should reduce uncertainty in the dose distribution."]
+      ],
+      [
+        ["https://mail.google.com/mail/u/1/#label/Finance/Qgrc010DEMO", "Re: the hospital statement - user@example.test - Gmail", "Accounting needs the insurance explanation of benefits for my radiation therapy visit. The patient charge on the statement differs from my copayment receipt."],
+        ["https://portal.example.test/e21", "Understanding your hospital bill", "Match each invoice line to your insurance benefits statement. How to dispute an incorrect copayment or request an itemized statement."]
+      ]
+    ],
+    "alone": [
+      ["https://mail.google.com/mail/u/1/#inbox", "Inbox (3) - user@example.test - Gmail", ""],
+      ["https://events.example.test/j53", "Radiation in cinema", "Tickets to a documentary screening and a conversation with the director about nuclear imagery on film."]
+    ]
+  },
+  {
+    "scenario": "one email account, three different tasks",
+    "groups": [
+      [
+        ["https://mail.google.com/mail/u/0/#inbox/FMfcgz002DEMO", "Saturday check-in - user@example.test - Gmail", "Bring a laptop for the overnight build. Teams submit a working demo to the judges before noon, and volunteer mentors can help with the prototype."],
+        ["https://bridge-builds.devpost.com/", "Bridge Builds", "Student hackathon registration and project gallery. View submission requirements and the judging rubric."]
+      ],
+      [
+        ["https://mail.google.com/mail/u/0/#inbox/FMfcgz003DEMO", "Saturday check-in - user@example.test - Gmail", "Coach moved the away soccer match to field three. Bring shin guards and the blue kit. We meet the other team at kickoff."],
+        ["https://calendar.example.test/ms7", "Away fixtures and fields", "The soccer team's league schedule, kickoff times and field assignments for the weekend."]
+      ],
+      [
+        ["https://mail.google.com/mail/u/0/#inbox/FMfcgz004DEMO", "Saturday check-in - user@example.test - Gmail", "The supplier confirmed the braided cord is for the VEX robot's lift spool. Check the mechanism sketch before ordering another roll."],
+        ["https://cad.example.test/v49", "VEX Robotics | Lift mechanism notebook", "Our competition robot raises the carriage with line wound onto a winch. Compare the spool dimensions to the new braided cord."]
+      ]
+    ],
+    "alone": [
+      ["https://mail.google.com/mail/u/0/#search/Saturday", "Search results - user@example.test - Gmail", ""],
+      ["https://tips.example.test/o71", "Packing hacks for a weekend away", "Roll your clothes and use a small toiletries bag for the overnight trip."]
+    ]
+  }
+]

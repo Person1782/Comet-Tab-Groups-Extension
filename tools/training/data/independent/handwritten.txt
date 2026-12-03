@@ -1,0 +1,81 @@
+# Invoice and treatment study
+A|mail|That bright patch on the right…|The minimum on yesterday’s color bar was misleading. Can you compare the liver dose in that region against the film in the phantom before our radiation physics meeting?
+A|journal.example.invalid|Small-field measurements in a liver model|Film placed inside the organ-shaped phantom records absorbed dose at six depths. The investigators compare the profile with their radiation transport calculation.
+A|research-notes.example.invalid|How we read the film|The dose map saturates near the center of the beam. For our treatment-planning experiment we will repeat the phantom measurement using a lower exposure.
+B|mail|Re: Could you explain line 4?|I already made the copay when I arrived. Please check whether the insurer's adjustment was applied to my balance before sending a second bill.
+B|portal.example.invalid|Explanation of benefits|The billed amount on this claim differs from the allowed amount. Deductibles and payments appear in the patient responsibility column.
+B|accounts.example.invalid|A charge after the office visit|The billing office can review an itemized statement against your insurance remittance.
+X|mail|Found it!|The spare garage remote was in the glove compartment. I'll bring it over on Sunday.
+X|inbox|Inbox|A mailbox listing with snippets from several unrelated conversations.
+# Sponsor outreach and family purchases
+A|mail|A logo on the robot?|If the neighborhood machine shop can cover our entry fee, the team can put their name on the pit banner. Can you send the sponsor packet and talk to their manager?
+A|team-site.example.invalid|Support our competition season|Local businesses can sponsor the robotics team. The season budget shows registration fees alongside recognition on the pit banner.
+A|drive.example.invalid|Community partners, spring|The outreach committee tracks which shops received a sponsorship letter, who will follow up, and when the robot will visit each partner.
+B|mail|Should we go with the blue one?|The medium rain jacket fits over my sweater. Could you check whether the store will exchange it if the sleeves turn out short?
+B|retail.example.invalid|Waterproof commuter shell|This everyday rain jacket comes in navy and moss. Compare sleeve lengths, layering room and the returns policy.
+B|reviews.example.invalid|Three jackets on a wet walk home|We tried each waterproof coat over a wool layer and compared the pocket layout and cuffs.
+X|mail|Dinner at 7:15?|I moved the reservation to the patio and added an extra chair.
+# A class essay and a football match
+A|mail|Last sentence, paragraph 2|I can see the description of the narrator's tone, but where does the passage support that interpretation? Bring a revised claim to English tomorrow.
+A|classroom.example.invalid|Commentary on an unreliable narrator|In your literary analysis, quote the passage that supports your claim about voice and explain how the word choice shifts the tone.
+A|docs.example.invalid|Draft with margin comments|The second paragraph describes the narrator as dismissive. Add evidence from the text before revising the thesis.
+B|mail|Thursday: near post or far?|The corner kick routine was crowded at practice. Please start at the back post and run across the goalkeeper when our captain signals.
+B|coach.example.invalid|Attacking corners|The soccer team is rehearsing set pieces. For the second run the striker arrives late while the central defender challenges for the header.
+B|match-video.example.invalid|Clips from the second half|At 54:20 the winger sends a corner to the far post. Watch the defenders lose their marks inside the penalty area.
+X|mail|The side door sticks|The caretaker said the door handle needs to be lifted before the deadbolt will turn.
+# Orchestra versus buying an instrument case
+A|mail|Pickup to measure 38?|Please leave the first beat light so the viola entrance comes through. The conductor will run that passage before the full orchestra rehearsal.
+A|scores.example.invalid|Viola entrance at rehearsal mark E|The orchestral score marks a pickup and short crescendo. The section leader penciled in the agreed bowing.
+A|ensemble.example.invalid|Strings only, first half-hour|We will rehearse the offbeat entrance with violas and second violins, then put it back together with the winds.
+B|mail|Will it fit in the overhead bin?|That hard violin case looks a little too deep for carry-on. Could you compare the outer measurements and refund policy before we order it?
+B|shop.example.invalid|Compact violin cases for air travel|Outside dimensions, empty weight and handle clearance are listed for the two hard-shell cases. Customers can return an unused case within thirty days.
+B|airline.example.invalid|Cabin baggage dimensions|A small instrument case can travel in the overhead compartment when its external dimensions fit within the published limit.
+X|mail|Lights on in the driveway?|The motion sensor stopped after the storm. I set the porch lamp to stay on tonight.
+# Student newspaper and camera shopping
+A|mail|Can we quote the last answer?|I need permission to name the council member in Friday’s student paper. Please send the audio timestamp so our editor can check the quote against the interview.
+A|press.example.invalid|Source check for city hall coverage|The newspaper’s editor has asked the reporter to verify a council member’s quotation, attribution and meeting date before publication.
+A|audio.example.invalid|City hall interview, clean transcript|The recording accompanies student reporting on the council vote. The editor marked one sentence for a quotation check.
+B|mail|Used lens — another question|The seller says that zoom has haze near the rear element. I'd like to compare the inspection photos with a cleaner used copy before paying.
+B|market.example.invalid|Condition report, standard zoom|The listing shows the rear glass, focus ring and tiny marks in the coating. Price and return terms reflect the used condition.
+B|camera-review.example.invalid|What lens haze looks like in a backlit photo|Compare contrast in a clear optical element with a sample showing internal fog. The buying checklist covers inspecting used lenses.
+X|mail|Spare folding table|The neighbors can lend the white table if somebody can pick it up before six.
+# Robotics lift and an outdoor gear purchase
+A|mail|Slips on the second pull|When the competition lift gets to the high rung the line walks off the spool. Let's redo the winding test before fitting the mechanism back in our VEX robot.
+A|team-lab.example.invalid|Lift drum, run 6|The robot lift stalls near the top. We recorded line travel per revolution while adjusting the spool guide on the chassis.
+A|parts.example.invalid|Low-stretch braided line for lift repair|This listing gives the breaking load and outside diameter of the cord selected for the competition robot's winding drum.
+B|mail|Will it take the cold?|I want the lighter sleeping bag for our overnight hike if it will still hold up near freezing. Does the trail shop allow a return after we try the fit?
+B|outfitter.example.invalid|Comparing two three-season sleeping bags|The temperature comfort ratings, packed volume and return terms differ between the two backpacking bags.
+B|wilderness.example.invalid|What we packed for the ridge campsite|The overnight hiking gear list compares a heavier insulated sleeping bag with the compact model for colder weather.
+X|inbox|Inbox|A mailbox listing.
+# Housing paperwork and building a shelf
+A|mail|Initial beside the change, please|The landlord agreed to move the lease start to the sixteenth. Please look at the new move-in date and sign the revised apartment addendum.
+A|rentals.example.invalid|Lease addendum for delayed possession|The tenant and property manager must initial the adjustment to the start date and the prorated rent.
+A|housing.example.invalid|Before you sign your rental agreement|Check the deposit, move-in date and named occupants against any changes agreed with the landlord.
+B|mail|Do the ends need glue?|The plywood shelf fits the recess now. Should I pin the hardwood edging after the glue dries, or clamp it again across the front?
+B|workshop.example.invalid|Edging a plywood shelf|Cut the hardwood strip slightly oversize. Glue and clamp it to the plywood front, then trim the face flush.
+B|joinery.example.invalid|The built-in by the stairs|A measured drawing shows the shelf recess, front lip and allowance for the decorative hardwood edge.
+X|mail|Tuesday, after the dentist|The bakery has the cake order under my name. Please take the cooler if it is still warm out.
+# Cooking and a school lab
+A|mail|That crust still tears!|I chilled the pie dough but it cracked going into the tin. Could you send the pastry proportions you used for the pear tart?
+A|recipes.example.invalid|Pear tart with a short crust|Work cold butter into flour, rest the pastry, then roll and line the tart tin before adding pears.
+A|baking.example.invalid|Fixing a crumbly pastry|Too little liquid makes shortcrust split as it bends. The bakery demonstrates patching the dough before blind baking.
+B|mail|Do we discard the first run?|My titration went pink before I wrote down the first burette reading. Can I keep the two consistent runs for the chemistry lab report?
+B|lab-manual.example.invalid|Acid-base titration data|Record the initial and final burette readings. Repeat until the endpoint and delivered volume agree within the specified tolerance.
+B|school-notes.example.invalid|Results, trial two|The indicator turned pale pink after the last drop of base. The lab notebook compares this endpoint with the overshot first titration.
+X|mail|Dog bed by the window|The spare cover is clean; can you let me know which size fits?
+# Public history and a leisure audiobook
+A|mail|Which wall did the fire reach?|For the local history exhibition, do we have a contemporary newspaper account of the warehouse fire? The curator needs a dated primary source for the label.
+A|archive.example.invalid|Waterfront newspapers, 1902|Digitized local reports document the warehouse district fire and its effects on the old riverfront settlement.
+A|museum.example.invalid|Writing the riverfront exhibit label|The exhibit team is verifying its account of the historical warehouse fire against contemporary photographs and newspapers.
+B|mail|Something less grim for the train?|I'd like an audiobook for the holiday, preferably a funny mystery. Did you enjoy that narrator's sample or should I borrow the other novel?
+B|library.example.invalid|Listen to a mystery on holiday|Preview two narrators, check audiobook length and borrow the comic detective novel for personal reading.
+B|bookshop.example.invalid|Whodunits with a lighter touch|These humorous crime novels work well for leisure listening. Each recommendation includes a short audio sample.
+X|mail|Receipt for the train|The reimbursement form asks for the ticket reference number. Do you have the PDF?
+# Meet registration and statistics homework
+A|mail|Two relay cards, one scratched?|Coach needs our swimmer order for Saturday. Since Maya is out of the 200 free relay, can you confirm the alternate and update the heat sheet?
+A|aquatics.example.invalid|Saturday relay entries|The swim team must confirm its four freestyle swimmers before seeding. Heat and lane assignments appear in the revised meet program.
+A|teamcalendar.example.invalid|Changes at the pool|Check in with the swim coach before warm-ups so scratched relay entries can be updated with the meet desk.
+B|mail|Why is the center so close to zero?|In our statistics assignment I shuffled the labels, but I'm unsure how to count the permutation results more extreme than the observed difference.
+B|course.example.invalid|Randomization test for a group difference|Shuffle group labels many times. Compare the observed statistic against the permutation distribution under the null hypothesis.
+B|study.example.invalid|Checking my p-value|A student counted simulated differences at least as extreme as the observed sample statistic for the AP Statistics exercise.
+X|mail|Lost-and-found bin|A green water bottle is on the reception desk if that was yours.

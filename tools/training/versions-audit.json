@@ -1,0 +1,72 @@
+{
+  "context_dependent_memberships": 3656,
+  "fingerprint": "SHA-256 of sorted NFKC casefolded title/body digests; excludes order, IDs, host and usage",
+  "overlap_between_splits": {
+    "train/test": {
+      "docs": 0,
+      "partitions": 0,
+      "purpose_combinations": 0,
+      "texts": 0,
+      "windows": 0
+    },
+    "train/validation": {
+      "docs": 0,
+      "partitions": 0,
+      "purpose_combinations": 0,
+      "texts": 0,
+      "windows": 0
+    },
+    "validation/test": {
+      "docs": 0,
+      "partitions": 0,
+      "purpose_combinations": 0,
+      "texts": 0,
+      "windows": 0
+    }
+  },
+  "previous_corpus_sampled_pair_overlap": 0,
+  "splits": {
+    "test": {
+      "distinct_labeled_partitions": 1000,
+      "distinct_unordered_purpose_combinations": 1000,
+      "effective_windows": 1000,
+      "max_windows_per_purpose": 139,
+      "min_windows_per_purpose": 83,
+      "purposes": 44,
+      "sorted_version_ids_sha256": "9c164ddac07bf439ed50a4c8ba55cd8a0be00724cd7c42dd188a4df15dba6198",
+      "tab_ids": 2922,
+      "training_or_evaluation_pairs": 12000,
+      "unique_title_body_combinations": 2922
+    },
+    "train": {
+      "distinct_labeled_partitions": 10000,
+      "distinct_unordered_purpose_combinations": 10000,
+      "effective_windows": 10000,
+      "max_windows_per_purpose": 1357,
+      "min_windows_per_purpose": 913,
+      "purposes": 44,
+      "sorted_version_ids_sha256": "2aae2bce836c68a95dbef6751c09c7990db106724d0156bacdb1fd63aa7f47ce",
+      "tab_ids": 14713,
+      "training_or_evaluation_pairs": 120000,
+      "unique_title_body_combinations": 14713
+    },
+    "validation": {
+      "distinct_labeled_partitions": 1000,
+      "distinct_unordered_purpose_combinations": 1000,
+      "effective_windows": 1000,
+      "max_windows_per_purpose": 135,
+      "min_windows_per_purpose": 80,
+      "purposes": 44,
+      "sorted_version_ids_sha256": "03141eb6a1a14c07628496b49d5322e8b95fcf4424b9155f6f07d93f16a1e5ca",
+      "tab_ids": 2920,
+      "training_or_evaluation_pairs": 12000,
+      "unique_title_body_combinations": 2920
+    }
+  },
+  "training_verified": {
+    "epochs": 16,
+    "scenario_pair_observations": 1920000,
+    "scenario_pairs_each_epoch": 120000,
+    "versions_each_epoch": 10000
+  }
+}
