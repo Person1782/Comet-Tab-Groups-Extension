@@ -178,10 +178,10 @@
       if (!isWindow(win)) return null;
       const pages = tabs.filter(tab => eligible(tab) || includeLoading && tab.status === 'loading' &&
         !tab.pendingUrl && canRead(tab) && !tab.autoSortExcluded && !manualCorrections?.has(tab.id));
-      const ownedTabIds = [];
+      const placements = new Set();
       await Promise.all(pages.map(async (tab) => {
         const placed = ownedGroup(tab) ? history.placed[tab.id] : null;
-        if (placed && placed.pageKey === await pageKey(tab.url) && placed === history.placed[tab.id]) ownedTabIds.push(tab.id);
+        if (placed && placed.pageKey === await pageKey(tab.url) && placed === history.placed[tab.id]) placements.add(tab.id);
       }));
       const origins = archive.activeCollectionGroups || {};
       if (typeof origins !== 'object' || Array.isArray(origins)) throw new Error('Could not identify open collection groups.');
@@ -189,9 +189,9 @@
       const permitted = new Set(liveGroups.map((g) => g.id));
       const usable = pages.filter((tab) => tab.groupId < 0 || permitted.has(tab.groupId));
       const visibleIds = new Set(usable.map((tab) => tab.id));
-      const owned = new Set(ownedTabIds);
       const subjectGroupIds = [];
       const generatedTitles = new Map();
+      const replayedTitles = new Set();
       const nativeMembers = new Map();
       for (const tab of tabs) {
         if (tab.groupId < 0) continue;
@@ -203,9 +203,17 @@
         const members = nativeMembers.get(group.id) || [];
         if (!members.length || members.some((t) => !visibleIds.has(t.id) || t.autoSortExcluded || history.userGrouped[t.id])) continue;
         // Accept generated labels from current placements or an older release.
-        const namedBySorter = members.every((t) => owned.has(t.id) && history.placed[t.id].generatedTitle === group.title);
+        const namedBySorter = members.every((t) => placements.has(t.id) && history.placed[t.id]?.generatedTitle === group.title);
+        const replayed = !namedBySorter && model.matchesGeneratedTitle?.({group, tabs:members});
         if (namedBySorter) generatedTitles.set(group.id, history.placed[members[0].id].sourceTitle || group.title);
-        if (namedBySorter || model.matchesGeneratedTitle?.({group, tabs: members})) subjectGroupIds.push(group.id);
+        // An extension reload loses session placements. Replay the previous
+        // generator across the full group, but never over a recorded edit.
+        if (!namedBySorter && members.every(t => !history.placed[t.id] && !history.excluded[t.id]) &&
+            titles.needsTopicLabel(group.title, members) && (replayed || model.matchesGeneratedReferenceTitle?.({group, tabs:members}))) {
+          replayedTitles.add(group.id);
+          generatedTitles.set(group.id, group.title);
+        }
+        if (namedBySorter && members.every(t => !history.placed[t.id].labelOnly) || replayed) subjectGroupIds.push(group.id);
       }
       const usage = {visits: {}, edges: {}, recent: {}};
       const at = now();
@@ -222,9 +230,9 @@
         if (weight >= 0.1) usage.edges[key] = +weight.toFixed(2);
       }
       return {tabs: usable, groups: liveGroups, collections: archive.savedTabCollections || [],
-        savedGroups: archive.savedTabGroups || [], usage, reassessGrouped: true, subjectGroupIds, generatedTitles,
+        savedGroups: archive.savedTabGroups || [], usage, reassessGrouped: true, subjectGroupIds, generatedTitles, replayedTitles,
         allGroupTitles: groups.map((group) => group.title),
-        ownedTabIds: ownedTabIds.filter((id) => visibleIds.has(id)).sort((a, b) => a - b)};
+        ownedTabIds: [...placements].filter(id => visibleIds.has(id) && history.placed[id] && !history.placed[id].labelOnly).sort((a, b) => a - b)};
     }
 
     function invalidateContent(id, removed = false, frozen = false) {
@@ -394,7 +402,7 @@
             const watch = events.get(id);
             if (!watch.interrupted && (watch.seenGroup === null || watch.seenGroup === groupId) &&
                 liveTab?.groupId === groupId && samePage(original, liveTab)) {
-              const originalTitle = safe[0].sourceTitle || input.generatedTitles.get(groupId);
+              const originalTitle = input.generatedTitles.get(groupId) || safe[0].sourceTitle;
               history.placed[id] = {windowId, groupId, pageKey: key, ...(generated ? {generatedTitle: project} : {}),
                 ...(generated && originalTitle && originalTitle !== project ? {sourceTitle: originalTitle} : {})};
               if (history.excluded[id] || excludedPages.has(key)) result.reconsidered++;
@@ -473,50 +481,67 @@
     async function shortTitles(windowId, input, choices, pass, result) {
       const aliases = new Map();
       const reserved = new Set();
-      const saved = new Set(input.savedGroups.concat(input.collections,
-        input.collections.flatMap((collection) => collection.groups || [])).map((entry) => normalized(entry.title)));
+      const archivedNames = (groups, collections) => new Set(groups.concat(collections,
+        collections.flatMap(collection => collection.groups || [])).map(entry => normalized(entry.title)));
+      const saved = archivedNames(input.savedGroups, input.collections);
       const native = new Set(input.allGroupTitles.map(normalized));
       const byName = new Map();
       const tabs = new Map(input.tabs.map((tab) => [tab.id, tab]));
       for (const {tabId, project} of choices) {
         if (typeof project !== 'string' || !project.trim() || !tabs.has(tabId)) continue;
-        const name = project.trim();
+        const name = project.trim().slice(0,100);
         if (!byName.has(name)) byName.set(name, []);
         byName.get(name).push(tabs.get(tabId));
       }
       for (const key of [...saved, ...native, ...[...byName.keys()].map(normalized)]) reserved.add(key);
-      const usedSources = new Set();
+      const sourceCounts = new Map();
+      for (const source of input.generatedTitles.values()) {
+        const key = normalized(source);
+        sourceCounts.set(key, (sourceCounts.get(key) || 0) + 1);
+      }
       for (const [id, source] of input.generatedTitles) {
         const group = input.groups.find((entry) => entry.id === id);
         const sourceKey = normalized(source);
-        // Existing private, shared and collection groups never enter this map.
-        // A user-chosen title always owns its exact name in this window.
-        if (source !== group.title && !native.has(sourceKey) && !saved.has(sourceKey)) {
-          if (usedSources.has(sourceKey)) aliases.delete(sourceKey);
-          else aliases.set(sourceKey, group.title);
-          usedSources.add(sourceKey);
-          continue;
-        }
-        if (!titles.needsTopicLabel(group.title) || saved.has(sourceKey) || !current(pass) ||
-            input.allGroupTitles.filter((title) => normalized(title) === normalized(group.title)).length !== 1) continue;
+        const displayKey = normalized(group.title);
+        const freeSource = !native.has(sourceKey) && !saved.has(sourceKey);
+        if (freeSource) aliases.set(sourceKey, sourceCounts.get(sourceKey) === 1 ? group.title : null);
         const members = input.tabs.filter((tab) => tab.groupId === id);
-        const shorter = titles.shorten(group.title, members, reserved);
+        if (!titles.needsTopicLabel(group.title, members) || saved.has(sourceKey) || saved.has(displayKey) || !current(pass) ||
+            input.allGroupTitles.filter(title => normalized(title) === displayKey).length !== 1) continue;
+        // A subject merge is already replacing this whole group's name.
+        if (members.every(tab => choices.some(choice => choice.tabId === tab.id && choice.subject &&
+            normalized(choice.project) !== displayKey && normalized(choice.project) !== sourceKey))) continue;
+        const available = new Set(reserved);
+        available.delete(displayKey);
+        const shorter = titles.shorten(titles.needsTopicLabel(source, members) ? source : group.title, members, available);
         if (shorter === group.title) continue;
+        const replayed = input.replayedTitles.has(id);
         const renamed = await applySafely(async () => {
           const [live, actual, stored] = await Promise.all([
-            api.tabGroups.query({windowId}), api.tabs.query({groupId:id}), local.get('activeCollectionGroups')
+            api.tabGroups.query({windowId}), api.tabs.query({groupId:id}),
+            local.get(['activeCollectionGroups', 'savedTabGroups', 'savedTabCollections'])
           ]);
           const target = live.find((entry) => entry.id === id);
+          const nowSaved = archivedNames(stored.savedTabGroups || [], stored.savedTabCollections || []);
           if (!current(pass) || !target || target.shared || target.color !== 'grey' || target.title !== group.title ||
-              Object.hasOwn(stored.activeCollectionGroups || {}, id) || live.some((g) => normalized(g.title) === normalized(shorter)) ||
-              actual.length !== members.length || actual.some((tab) => manualCorrections?.has(tab.id) || !ownedGroup(tab) ||
+              nowSaved.has(displayKey) || nowSaved.has(sourceKey) || nowSaved.has(normalized(shorter)) ||
+              Object.hasOwn(stored.activeCollectionGroups || {}, id) || live.some(g => g.id !== id && normalized(g.title) === normalized(shorter)) ||
+              actual.length !== members.length || actual.some((tab) => manualCorrections?.has(tab.id) || history.userGrouped[tab.id] ||
+                (replayed ? history.placed[tab.id] || history.excluded[tab.id] :
+                  !ownedGroup(tab) || history.placed[tab.id].generatedTitle !== group.title) ||
                 !members.some((old) => old.id === tab.id && samePage(old, tab)))) return false;
           const updated = await api.tabGroups.update(id, {title: shorter});
           if (updated.title !== shorter) return false;
           await write(async () => {
-            for (const tab of actual) if (ownedGroup(tab) && history.placed[tab.id].generatedTitle === group.title) {
-              history.placed[tab.id].generatedTitle = shorter;
-              history.placed[tab.id].sourceTitle = source;
+            for (const tab of actual) {
+              if (replayed && !history.placed[tab.id]) {
+                // The replay proves the previous title, not a tab placement.
+                history.placed[tab.id] = {groupId:id, windowId, pageKey:await pageKey(tab.url), labelOnly:true};
+              }
+              if (ownedGroup(tab)) {
+                history.placed[tab.id].generatedTitle = shorter;
+                history.placed[tab.id].sourceTitle = source;
+              }
             }
             await saveHistory();
           });
@@ -524,13 +549,14 @@
         });
         if (!renamed) continue;
         input.groups = input.groups.map((entry) => entry.id === id ? {...entry, title:shorter} : entry);
-        aliases.set(sourceKey, shorter);
+        aliases.set(displayKey, shorter);
+        if (freeSource && sourceCounts.get(sourceKey) === 1) aliases.set(sourceKey, shorter);
         reserved.add(normalized(shorter));
         result.renamed = (result.renamed || 0) + 1;
       }
       for (const [name, members] of byName) {
         const key = normalized(name);
-        if (!titles.needsTopicLabel(name) || aliases.has(key) || native.has(key) || saved.has(key)) continue;
+        if (!titles.needsTopicLabel(name, members) || aliases.has(key) || native.has(key) || saved.has(key)) continue;
         const shorter = titles.shorten(name, members, reserved);
         aliases.set(key, shorter);
         reserved.add(normalized(shorter));
@@ -577,11 +603,13 @@
       for (const choice of choices) {
         const tab = candidates.get(choice.tabId);
         if (!tab || accepted.has(tab.id) || typeof choice.project !== 'string' || !choice.project.trim()) continue;
-        if (mailSources.has(tab.id)) {
-          if (!choice.verifiedThreadMove || !input.groups.some(group => group.title === choice.project)) continue;
-        } else if (tab.groupId >= 0 && (choice.subject === true ? !reviewable.has(tab.groupId) : !eligible(tab))) continue;
         const sourceTitle = choice.project.trim().slice(0, 100);
-        const project = aliases.get(normalized(sourceTitle)) || sourceTitle;
+        const key = normalized(sourceTitle);
+        const project = aliases.has(key) ? aliases.get(key) : sourceTitle;
+        if (!project) continue;
+        if (mailSources.has(tab.id)) {
+          if (!choice.verifiedThreadMove || !input.groups.some(group => group.title === project)) continue;
+        } else if (tab.groupId >= 0 && (choice.subject === true ? !reviewable.has(tab.groupId) : !eligible(tab))) continue;
         if (tab.groupId >= 0 && names.get(tab.groupId) === normalized(project)) continue;
         accepted.set(tab.id, {...choice, project, ...(sourceTitle !== project ? {sourceTitle} : {})});
       }

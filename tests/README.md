@@ -22,6 +22,7 @@ For an installed Comet browser, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its exec
 | --- | --- |
 | [Project classification](project-model.test.js) | Shared and distinct shopping purposes, hackathon registrations, school subjects, outside reading, sports, project names, Gmail threads, paraphrases, switching signals, conflicting evidence and protected groups. |
 | [One-click sorting](project-sorter.test.js) | Multi-window targeting, retiring automatic sorting, recent visits and return switches, concurrent clicks, pages changing mid-sort, native group reuse, manual changes and rollback. |
+| [Group names](group-titles.test.js) | Short names from chat prompts, school portals, repeated project headings and page text. Covers capitalization, names already in use, and sign-in text shared by unrelated pages. |
 | [Page excerpts](page-content.test.js) | Navigation and permission changes, slow-loading or inaccessible pages, repeated reads and fresh Gmail replies at the same URL. |
 | [Local translation](local-translation.test.js) | Excerpt translation, protected pages, missing resources, preserving original tab titles and URLs, and selecting Portuguese for local translation. |
 | [Offline pair comparisons](qwen-client.test.js) · [headless Chromium model check](../tools/training/qwen/verify_browser.cjs) | On-demand GPU inference, score ordering, duplicate comparisons, bounded batches, cache reuse and recovery when the GPU cannot finish. |

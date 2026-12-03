@@ -788,6 +788,98 @@ test('a generic generated label uses a topic shared by multiple member headings'
   assert.equal((await h.sort()).sorted, 0);
 });
 
+function generatedPlacement(tab, generatedTitle, sourceTitle) {
+  const {createHash} = require('node:crypto');
+  return {groupId:tab.groupId, windowId:1, generatedTitle, sourceTitle,
+    pageKey:createHash('sha256').update(tab.url).digest('hex')};
+}
+
+test('repairing a previously shortened label keeps both names attached to its existing group', async () => {
+  const source = 'An introduction to coral reef restoration';
+  const old = 'Research';
+  const tabs = [page(1,{groupId:10,title:'Coral reef restoration'}),page(2,{groupId:10,title:'Coral reef survey'}),
+    page(3,{title:'Coral reef maps'}),page(4,{title:'Coral reef sampling'})];
+  const placed = {1:generatedPlacement(tabs[0],old,source),2:generatedPlacement(tabs[1],old,source)};
+  const h = await fixture(tabs,[{id:10,title:old,color:'grey'}],()=>[verdict(3,old),verdict(4,source)],
+    {session:{projectSortUsage:{placed}}});
+  const report = await h.sort();
+  assert.equal(report.renamed,1);
+  const name = h.liveGroups.get(10).title;
+  assert.match(name,/coral|reef/i);
+  assert.equal(h.liveGroups.size,1);
+  assert.deepEqual(tabs.map(t=>h.liveTabs.get(t.id).groupId),[10,10,10,10]);
+  for (const t of tabs) assert.equal(h.session.projectSortUsage.placed[t.id].sourceTitle,source);
+  assert.equal((await h.sort()).renamed,undefined);
+  assert.equal(h.liveGroups.get(10).title,name);
+});
+
+test('a cold reload replays the full former heading without claiming its tabs as placements', async () => {
+  const original = 'We plan to do Mount Hood';
+  const tabs = [page(1,{groupId:10,title:original,url:'https://www.perplexity.ai/search/hood-route'}),
+    page(2,{groupId:10,title:'mount hood - Google Search',url:'https://www.google.com/search?q=mount+hood'}),
+    page(3,{groupId:10,title:original,url:'https://www.perplexity.ai/search/hood-lodging'})];
+  const replay = require('../project-model').matchesGeneratedReferenceTitle;
+  const model = {matchesGeneratedReferenceTitle:replay,texts:()=>[],plan:input=>{
+    assert.deepEqual(input.ownedTabIds,[]);
+    return [];
+  }};
+  assert.equal(replay({group:{title:original},tabs}),true);
+  assert.equal(replay({group:{title:original},tabs:[...tabs,page(4,{title:'Linear algebra worksheet'})]}),false);
+  const h = await fixture(tabs,[{id:10,title:original,color:'grey'}],null,{model});
+  assert.equal((await h.sort()).renamed,1);
+  assert.equal(h.liveGroups.get(10).title.toLowerCase(),'mount hood');
+  assert.equal((await h.sort()).renamed,undefined);
+  assert.equal(h.calls.filter(c=>c.name==='tabs.group').length,0);
+});
+
+test('an ambiguous old name cannot route fresh tabs into either of two existing projects', async () => {
+  const source = 'Introduction to alpine terrain survey';
+  const groups = [{id:10,title:'Terrain maps',color:'grey'},{id:20,title:'Soil sampling',color:'grey'}];
+  const tabs = [page(1,{groupId:10}),page(2,{groupId:10}),page(3,{groupId:20}),page(4,{groupId:20}),page(5),page(6)];
+  const placed = Object.fromEntries(tabs.slice(0,4).map(t=>[t.id,generatedPlacement(t,t.groupId===10?groups[0].title:groups[1].title,source)]));
+  const h = await fixture(tabs,groups,()=>[verdict(5,source),verdict(6,source)],{session:{projectSortUsage:{placed}}});
+  assert.equal((await h.sort()).sorted,0);
+  assert.deepEqual([...h.liveGroups.keys()],[10,20]);
+  assert.equal(h.liveTabs.get(5).groupId,-1);
+  assert.equal(h.liveTabs.get(6).groupId,-1);
+});
+
+test('manual edits and archived names take precedence over a replayed heading', async () => {
+  const original = 'We plan to do Mount Hood';
+  const model = {matchesGeneratedReferenceTitle:()=>true,texts:()=>[],plan:()=>[]};
+  const tabs = [page(1,{groupId:10,title:original}),page(2,{groupId:10,title:'Mount Hood'}),
+    page(3,{groupId:11,title:original}),page(4,{groupId:11,title:'Mount Hood'})];
+  const savedName = 'Mount Hood climbing research notes';
+  const archived = {id:'saved-trip',title:savedName,tabs:[]};
+  const h = await fixture(tabs,[{id:10,title:original,color:'grey'},{id:11,title:savedName,color:'grey'}],null,
+    {model, storage:{savedTabGroups:[archived]}, session:{projectSortUsage:{placed:{1:generatedPlacement(tabs[0],'Former title')}}}});
+  assert.equal((await h.sort()).renamed,undefined);
+  assert.equal(h.liveGroups.get(10).title,original);
+  assert.equal(h.liveGroups.get(11).title,savedName);
+});
+
+test('a verified Gmail destination survives its group name being repaired on the same click', async () => {
+  const old = 'Research';
+  const tabs = [page(1,{groupId:10,title:'Weekly notes',url:'https://mail.google.com/mail/u/0/#inbox/abcdef1234567890'}),
+    page(2,{groupId:10,title:'Book club'}),page(3,{groupId:20,title:'Clinical dosimetry workbook'}),
+    page(4,{groupId:20,title:'Clinical dosimetry measurements'})];
+  const placed = Object.fromEntries(tabs.map(t=>[t.id,generatedPlacement(t,t.groupId===10?'Reading':old)]));
+  const model = {texts:()=>[],plan:()=>[],planAsync:async input=>{
+    assert.deepEqual(input.reassessmentMailIds,[1]);
+    return [{...verdict(1,old),subject:true,verifiedThreadMove:true}];
+  }};
+  const pageContent = {messageStatus:tab=>tab.id===1?true:undefined,
+    read:async tab=>tab.id===1?'Please check the absorbed dose measurement.':'',remove(){},invalidate(){}};
+  const h = await fixture(tabs,[{id:10,title:'Reading',color:'grey'},{id:20,title:old,color:'grey'}],null,
+    {session:{projectSortUsage:{placed}},model,pageContent});
+  const result = await h.sort();
+  assert.equal(result.renamed,1);
+  assert.equal(result.sorted,1);
+  assert.equal(h.liveGroups.get(20).title,'Clinical dosimetry');
+  assert.equal(h.liveTabs.get(1).groupId,20);
+  assert.equal(h.liveTabs.get(2).groupId,10);
+});
+
 async function earlierThreadPlacement(interrupt, verified = true) {
   const thread = 'https://mail.google.com/mail/u/0/#inbox/abcdef1234567890';
   let body = false, calls = 0, harness;

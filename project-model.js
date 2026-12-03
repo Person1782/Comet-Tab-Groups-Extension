@@ -1257,6 +1257,17 @@
     return name && name.charAt(0).toUpperCase() + name.slice(1);
   }
 
+  function matchesGeneratedReferenceTitle({group, tabs}) {
+    if (!group?.title || tabs.length < 2) return false;
+    const rows = tabs.map(tab => ({id:tab.id, entry:{tab}, doc:webDocument(tab)}));
+    const topic = words(group.title).map(stem).filter(key => !namingNoise.has(key) && !discourse.has(key) && !genericTitle.test(key));
+    if (rows.some(({doc}) => !doc || doc.utility || !topic.some(key => doc.keys.has(key) || doc.body?.keys.has(key)))) return false;
+    const distinct = [...new Map(rows.map(row => [row.doc.url, row])).values()];
+    // Without embeddings, the original reference-name scorer only accepts a
+    // heading when another member supplies independent topical evidence.
+    return distinct.length > 1 && referenceName(distinct, new Map(), new Set()) === group.title;
+  }
+
   function nameOpenProjects(choices, learned, context, partition, profiles, vectors) {
     if (!partition || !learned.size) return choices;
     const {rows} = context;
@@ -1710,7 +1721,7 @@
     });
   }
 
-  const api = { texts, plan, planAsync, matchesGeneratedTitle, focusText };
+  const api = { texts, plan, planAsync, matchesGeneratedTitle, matchesGeneratedReferenceTitle, focusText };
   if (typeof module === 'object' && module.exports) {
     module.exports = {...api, trainingPairs(input, omittedLabels) {
       const {candidates, profiles} = dataFor(input);
