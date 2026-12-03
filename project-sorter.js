@@ -10,6 +10,7 @@
   const MAX_VISITS = 600;
   const MAX_GAP = 20 * 60 * 1000;
   const HOUR = 3600000;
+  const titles = typeof module === 'object' && module.exports ? require('./group-titles') : globalThis.GroupTitles;
   const CONTENT_BATCH_SIZE = 4;
   const normalized = (name) => String(name || '').trim().normalize('NFKC').toLowerCase();
   const canRead = (tab) => Number.isInteger(tab?.id) && !tab.incognito && !tab.pinned && /^https?:\/\//i.test(tab.url || '');
@@ -123,14 +124,37 @@
     const eligible = (tab) => stablePage(tab) && !manualCorrections?.has(tab.id) && !tab.autoSortExcluded;
     const current = (pass) => pass.scoredAt === pass.changed.size;
     const logFailure = (error) => console.warn('Local project sorting:', error?.message || error);
+    const displayedThread = (tab) => tab?.active && stablePage(tab) && pageContent?.rememberViewed &&
+      typeof pageContent.messageStatus(tab) === 'boolean';
+
+    async function noteThread(record, tab) {
+      if (displayedThread(tab)) record.threadKey = await pageKey(tab.url);
+    }
+
+    async function rememberPrevious(previous, windowId) {
+      const old = await api.tabs.get(previous.id).catch(() => null);
+      if (working || !old || old.active || !stablePage(old) || old.windowId !== windowId ||
+          typeof pageContent.messageStatus(old) !== 'boolean' || await pageKey(old.url) !== previous.threadKey) return;
+      if (old.groupId >= 0) {
+        const [group, archive] = await Promise.all([api.tabGroups.get(old.groupId), local.get('activeCollectionGroups')]);
+        if (group.shared || Object.hasOwn(archive.activeCollectionGroups || {}, old.groupId)) return;
+      }
+      await pageContent.rememberViewed(old);
+    }
 
     async function recordActivation({tabId, windowId}, at) {
       const [tab, win] = await Promise.all([api.tabs.get(tabId).catch(() => null), api.windows.get(windowId).catch(() => null)]);
+      const previous = history.active[windowId];
+      if (pageContent?.rememberViewed && isWindow(win) && win.focused !== false && tab?.active && !tab.incognito &&
+          previous?.threadKey && previous.id !== tabId && at - previous.at >= 1200) {
+        // Reading a small excerpt must not block storage writes or postpone the
+        // next switch. The reader binds it to the exact URL the user viewed.
+        rememberPrevious(previous, windowId).catch(() => {});
+      }
       if (!isWindow(win) || win.focused === false || tab?.windowId !== windowId || !canRead(tab)) {
         if (history.active[windowId]) { delete history.active[windowId]; await saveHistory(); }
         return;
       }
-      const previous = history.active[windowId];
       if (previous?.id === tabId) return;
       bump(history.visits, history.lastViewed, String(tabId), MAX_VISITS, at, history.since);
       const elapsed = at - (previous?.at || 0);
@@ -142,16 +166,18 @@
         bump(history.edges, history.lastSwitch, ids.join(':'), MAX_EDGES, at, history.since, elapsed >= 1200 ? 1 : 0.65);
       }
       history.active[windowId] = {id: tabId, at, from: connected ? previous.id : null};
+      await noteThread(history.active[windowId], tab);
       await saveHistory();
     }
 
-    async function inputFor(windowId) {
+    async function inputFor(windowId, includeLoading = false) {
       const [win, tabs, groups, archive] = await Promise.all([
         api.windows.get(windowId), api.tabs.query({windowId}), api.tabGroups.query({windowId}),
         local.get(['savedTabGroups', 'savedTabCollections', 'activeCollectionGroups'])
       ]);
       if (!isWindow(win)) return null;
-      const pages = tabs.filter(eligible);
+      const pages = tabs.filter(tab => eligible(tab) || includeLoading && tab.status === 'loading' &&
+        !tab.pendingUrl && canRead(tab) && !tab.autoSortExcluded && !manualCorrections?.has(tab.id));
       const ownedTabIds = [];
       await Promise.all(pages.map(async (tab) => {
         const placed = ownedGroup(tab) ? history.placed[tab.id] : null;
@@ -165,6 +191,7 @@
       const visibleIds = new Set(usable.map((tab) => tab.id));
       const owned = new Set(ownedTabIds);
       const subjectGroupIds = [];
+      const generatedTitles = new Map();
       const nativeMembers = new Map();
       for (const tab of tabs) {
         if (tab.groupId < 0) continue;
@@ -177,6 +204,7 @@
         if (!members.length || members.some((t) => !visibleIds.has(t.id) || t.autoSortExcluded || history.userGrouped[t.id])) continue;
         // Accept generated labels from current placements or an older release.
         const namedBySorter = members.every((t) => owned.has(t.id) && history.placed[t.id].generatedTitle === group.title);
+        if (namedBySorter) generatedTitles.set(group.id, history.placed[members[0].id].sourceTitle || group.title);
         if (namedBySorter || model.matchesGeneratedTitle?.({group, tabs: members})) subjectGroupIds.push(group.id);
       }
       const usage = {visits: {}, edges: {}, recent: {}};
@@ -194,23 +222,25 @@
         if (weight >= 0.1) usage.edges[key] = +weight.toFixed(2);
       }
       return {tabs: usable, groups: liveGroups, collections: archive.savedTabCollections || [],
-        savedGroups: archive.savedTabGroups || [], usage, reassessGrouped: true, subjectGroupIds,
+        savedGroups: archive.savedTabGroups || [], usage, reassessGrouped: true, subjectGroupIds, generatedTitles,
+        allGroupTitles: groups.map((group) => group.title),
         ownedTabIds: ownedTabIds.filter((id) => visibleIds.has(id)).sort((a, b) => a - b)};
     }
 
-    function invalidateContent(id, removed = false) {
+    function invalidateContent(id, removed = false, frozen = false) {
       if (readingPages && (!readingPages.ids || readingPages.ids.has(id))) readingPages.changed.add(id);
       if (removed) pageContent?.remove(id);
-      else pageContent?.invalidate(id);
+      else pageContent?.invalidate(id, {frozen});
     }
 
     async function readPages(input, pass, snippets) {
-      const readable = input.tabs.filter((t) => !snippets.has(t.id) && !t.discarded && !t.frozen && !t.autoSortExcluded);
+      const readable = input.tabs.filter((t) => !snippets.has(t.id) && !t.discarded && !t.autoSortExcluded);
       for (let i = 0; i < readable.length && current(pass); i += CONTENT_BATCH_SIZE) {
         await Promise.all(readable.slice(i, i + CONTENT_BATCH_SIZE).map(async (tab) => {
           try {
-            const text = await pageContent.read(tab, {refresh: true});
+            const text = await pageContent.read(tab, {refresh: !pass.prepared.has(tab.id)});
             snippets.set(tab.id, typeof text === 'string' ? text.slice(0, 4096) : '');
+            if (text && pass.unreadMail.get(tab.id) === tab.url && pageContent.messageStatus(tab) === true) pass.unreadMail.delete(tab.id);
           } catch { snippets.set(tab.id, ''); }
         }));
       }
@@ -284,10 +314,24 @@
           members.every((t) => subjectMembers.has(t.id) && live.get(t.id)?.groupId === id && samePage(t, live.get(t.id)) &&
             !history.excluded[t.id] && !manualCorrections?.has(t.id) && !history.userGrouped[t.id]);
       }) : []);
+      function unchangedMembership(groupId) {
+        const members = input.tabs.filter(tab => tab.groupId === groupId);
+        return members.length > 0 && members.length === liveTabs.filter(tab => tab.groupId === groupId).length &&
+          members.every(tab => live.get(tab.id)?.groupId === groupId && samePage(tab, live.get(tab.id)) && !manualCorrections?.has(tab.id));
+      }
       const verified = choices.filter((choice) => {
         const tab = live.get(choice.tabId);
         const original = originals.get(choice.tabId);
         if (!tab || tab.groupId !== original.groupId || !samePage(original, tab) || manualCorrections?.has(tab.id)) return false;
+        if (choice.verifiedThreadMove) {
+          const source = destinations.find(group => group.id === tab.groupId);
+          const placement = input.mailSources?.get(tab.id);
+          return !!placement && placement === history.placed[tab.id] && ownedGroup(tab) && !history.userGrouped[tab.id] &&
+            !history.excluded[tab.id] && eligible(tab) && pageContent?.messageStatus?.(tab) === true &&
+            source?.title === placement.generatedTitle && source?.color === 'grey' && !source.shared &&
+            !Object.hasOwn(origins, source.id) && target && target.id !== source.id && target.title === choice.project &&
+            unchangedMembership(source.id) && unchangedMembership(target.id);
+        }
         if (choice.subject === true && tab.groupId >= 0) return complete.has(tab.groupId);
         if (!eligible(tab)) return false;
         if (tab.groupId === -1) return true;
@@ -299,7 +343,7 @@
       const keptSources = new Set(liveTabs.filter((tab) => !moving.has(tab.id)).map((tab) => tab.groupId));
       const safe = verified.filter((choice) => {
         const source = originals.get(choice.tabId).groupId;
-        return source < 0 || keptSources.has(source) || complete.has(source);
+        return source < 0 || keptSources.has(source) || complete.has(source) || choice.verifiedThreadMove === true;
       });
       // An inferred pair can disappear mid-pass. Only explicitly named or
       // previously observed projects may start with one remaining page.
@@ -350,7 +394,9 @@
             const watch = events.get(id);
             if (!watch.interrupted && (watch.seenGroup === null || watch.seenGroup === groupId) &&
                 liveTab?.groupId === groupId && samePage(original, liveTab)) {
-              history.placed[id] = {windowId, groupId, pageKey: key, ...(generated ? {generatedTitle: project} : {})};
+              const originalTitle = safe[0].sourceTitle || input.generatedTitles.get(groupId);
+              history.placed[id] = {windowId, groupId, pageKey: key, ...(generated ? {generatedTitle: project} : {}),
+                ...(generated && originalTitle && originalTitle !== project ? {sourceTitle: originalTitle} : {})};
               if (history.excluded[id] || excludedPages.has(key)) result.reconsidered++;
               delete history.excluded[id];
               if (excludedPages.has(key)) restoredKeys.add(key);
@@ -376,8 +422,20 @@
       const snippets = new Map();
       readingPages = {ids: null, changed};
       try {
-        let input = await inputFor(windowId);
+        let input = await inputFor(windowId, Boolean(pageContent?.prepare));
         if (!input) return;
+        const unreadMail = new Map(input.tabs.filter(tab => typeof pageContent?.messageStatus?.(tab) === 'boolean')
+          .map(tab => [tab.id, tab.url]));
+        let prepared = new Set();
+        const preparation = pageContent?.prepare?.(input.tabs);
+        if (preparation) {
+          prepared = await preparation;
+          // A restored tab can change its title as Gmail renders the thread.
+          // Read the actual window again before scoring any such changes.
+          changed.clear();
+          input = await inputFor(windowId);
+          if (!input) return;
+        } else input.tabs = input.tabs.filter(eligible);
         result.windowsChecked++;
         const ids = new Set(input.tabs.map((tab) => tab.id));
         readingPages.ids = ids;
@@ -387,7 +445,7 @@
           // Even a changed example that was never a candidate must not
           // influence another page. Re-rank the remaining pages; a chat
           // updating its title repeatedly can invalidate only one tab.
-          const pass = {changed, scoredAt: changed.size};
+          const pass = {changed, scoredAt: changed.size, prepared, unreadMail};
           const tabs = input.tabs.filter((tab) => ids.has(tab.id) && !changed.has(tab.id));
           const usage = changed.size ? {...input.usage, edges: Object.fromEntries(
             Object.entries(input.usage.edges).filter(([edge]) => !edge.split(':').some((id) => changed.has(Number(id))))
@@ -395,7 +453,13 @@
           const before = moved.size;
           await scoreWindow(windowId, pass, result, {...input, tabs, usage}, moved, snippets, first);
           first = false;
-          if (current(pass)) return;
+          if (current(pass)) {
+            if (unreadMail.size) {
+              const live = await api.tabs.query({windowId});
+              result.unreadGmail += live.filter(tab => !tab.incognito && !tab.pinned && !tab.pendingUrl && unreadMail.get(tab.id) === tab.url).length;
+            }
+            return;
+          }
           // If native state already changed, rank against the actual new
           // memberships. Each retry drops at least one original tab.
           if (moved.size > before) {
@@ -404,6 +468,74 @@
           }
         }
       } finally { readingPages = undefined; }
+    }
+
+    async function shortTitles(windowId, input, choices, pass, result) {
+      const aliases = new Map();
+      const reserved = new Set();
+      const saved = new Set(input.savedGroups.concat(input.collections,
+        input.collections.flatMap((collection) => collection.groups || [])).map((entry) => normalized(entry.title)));
+      const native = new Set(input.allGroupTitles.map(normalized));
+      const byName = new Map();
+      const tabs = new Map(input.tabs.map((tab) => [tab.id, tab]));
+      for (const {tabId, project} of choices) {
+        if (typeof project !== 'string' || !project.trim() || !tabs.has(tabId)) continue;
+        const name = project.trim();
+        if (!byName.has(name)) byName.set(name, []);
+        byName.get(name).push(tabs.get(tabId));
+      }
+      for (const key of [...saved, ...native, ...[...byName.keys()].map(normalized)]) reserved.add(key);
+      const usedSources = new Set();
+      for (const [id, source] of input.generatedTitles) {
+        const group = input.groups.find((entry) => entry.id === id);
+        const sourceKey = normalized(source);
+        // Existing private, shared and collection groups never enter this map.
+        // A user-chosen title always owns its exact name in this window.
+        if (source !== group.title && !native.has(sourceKey) && !saved.has(sourceKey)) {
+          if (usedSources.has(sourceKey)) aliases.delete(sourceKey);
+          else aliases.set(sourceKey, group.title);
+          usedSources.add(sourceKey);
+          continue;
+        }
+        if (!titles.needsTopicLabel(group.title) || saved.has(sourceKey) || !current(pass) ||
+            input.allGroupTitles.filter((title) => normalized(title) === normalized(group.title)).length !== 1) continue;
+        const members = input.tabs.filter((tab) => tab.groupId === id);
+        const shorter = titles.shorten(group.title, members, reserved);
+        if (shorter === group.title) continue;
+        const renamed = await applySafely(async () => {
+          const [live, actual, stored] = await Promise.all([
+            api.tabGroups.query({windowId}), api.tabs.query({groupId:id}), local.get('activeCollectionGroups')
+          ]);
+          const target = live.find((entry) => entry.id === id);
+          if (!current(pass) || !target || target.shared || target.color !== 'grey' || target.title !== group.title ||
+              Object.hasOwn(stored.activeCollectionGroups || {}, id) || live.some((g) => normalized(g.title) === normalized(shorter)) ||
+              actual.length !== members.length || actual.some((tab) => manualCorrections?.has(tab.id) || !ownedGroup(tab) ||
+                !members.some((old) => old.id === tab.id && samePage(old, tab)))) return false;
+          const updated = await api.tabGroups.update(id, {title: shorter});
+          if (updated.title !== shorter) return false;
+          await write(async () => {
+            for (const tab of actual) if (ownedGroup(tab) && history.placed[tab.id].generatedTitle === group.title) {
+              history.placed[tab.id].generatedTitle = shorter;
+              history.placed[tab.id].sourceTitle = source;
+            }
+            await saveHistory();
+          });
+          return true;
+        });
+        if (!renamed) continue;
+        input.groups = input.groups.map((entry) => entry.id === id ? {...entry, title:shorter} : entry);
+        aliases.set(sourceKey, shorter);
+        reserved.add(normalized(shorter));
+        result.renamed = (result.renamed || 0) + 1;
+      }
+      for (const [name, members] of byName) {
+        const key = normalized(name);
+        if (!titles.needsTopicLabel(name) || aliases.has(key) || native.has(key) || saved.has(key)) continue;
+        const shorter = titles.shorten(name, members, reserved);
+        aliases.set(key, shorter);
+        reserved.add(normalized(shorter));
+      }
+      return aliases;
     }
 
     async function scoreWindow(windowId, pass, result, input, moved, snippets, first) {
@@ -415,21 +547,43 @@
       if (first) result.considered += eligibleCount;
       if (pageContent) await readPages(input, pass, snippets);
       if (!current(pass)) return;
-      // Keep the browser's original URLs and titles for the final navigation check.
-      const modelInput = language ? {...input, tabs: await language.prepare(input.tabs)} : input;
+      // A generated placement is provisional when the exact conversation now has
+      // a readable body. Keep the real membership for live checks before moving.
+      const mailSources = new Map();
+      for (const id of input.ownedTabIds) {
+        const tab = candidates.get(id);
+        const placed = history.placed[id];
+        const source = tab && input.groups.find(group => group.id === tab.groupId);
+        if (source?.color === 'grey' && placed?.generatedTitle === source.title && ownedGroup(tab) &&
+            !history.userGrouped[id] && !history.excluded[id] && snippets.get(id) && pageContent?.messageStatus?.(tab) === true) {
+          mailSources.set(id, placed);
+        }
+      }
+      input.mailSources = mailSources;
+      const modelTabs = mailSources.size ? input.tabs.map(tab => mailSources.has(tab.id) ? {...tab, groupId:-1} : tab) : input.tabs;
+      const modelInput = {...input, reassessmentMailIds:[...mailSources.keys()], tabs:language ? await language.prepare(modelTabs) : modelTabs};
       if (!current(pass)) return;
       const texts = model.texts(modelInput);
       const vectors = texts.length ? await semantic.embed(texts) : new Map();
       if (!current(pass)) return;
+      const evidence = {...modelInput, vectors};
+      const review = {};
+      const choices = model.planAsync ? await model.planAsync(evidence, review) : model.plan(evidence);
+      if (!current(pass)) return;
+      if (review.fallback) result.usedBaseline = true;
+      const aliases = await shortTitles(windowId, input, choices, pass, result);
       const accepted = new Map();
       const names = new Map(input.groups.map((group) => [group.id, normalized(group.title)]));
-      for (const choice of model.plan({...modelInput, vectors})) {
+      for (const choice of choices) {
         const tab = candidates.get(choice.tabId);
         if (!tab || accepted.has(tab.id) || typeof choice.project !== 'string' || !choice.project.trim()) continue;
-        if (tab.groupId >= 0 && (choice.subject === true ? !reviewable.has(tab.groupId) : !eligible(tab))) continue;
-        const project = choice.project.trim().slice(0, 100);
+        if (mailSources.has(tab.id)) {
+          if (!choice.verifiedThreadMove || !input.groups.some(group => group.title === choice.project)) continue;
+        } else if (tab.groupId >= 0 && (choice.subject === true ? !reviewable.has(tab.groupId) : !eligible(tab))) continue;
+        const sourceTitle = choice.project.trim().slice(0, 100);
+        const project = aliases.get(normalized(sourceTitle)) || sourceTitle;
         if (tab.groupId >= 0 && names.get(tab.groupId) === normalized(project)) continue;
-        accepted.set(tab.id, {...choice, project});
+        accepted.set(tab.id, {...choice, project, ...(sourceTitle !== project ? {sourceTitle} : {})});
       }
       // A project can have several outgoing recommendations. Keep an established
       // group intact when every one of its known members would otherwise leave.
@@ -437,7 +591,7 @@
       const byProject = new Map();
       for (const [id, choice] of accepted) {
         const source = candidates.get(id).groupId;
-        if (source >= 0 && !keptSources.has(source) && !(choice.subject === true && reviewable.has(source))) continue;
+        if (source >= 0 && !keptSources.has(source) && !choice.verifiedThreadMove && !(choice.subject === true && reviewable.has(source))) continue;
         if (!byProject.has(choice.project)) byProject.set(choice.project, []);
         byProject.get(choice.project).push(choice);
       }
@@ -450,7 +604,7 @@
 
     async function run() {
       await writes;
-      const result = {...emptyReport(), windowsChecked: 0, considered: 0, reconsidered: 0};
+      const result = {...emptyReport(), windowsChecked: 0, considered: 0, reconsidered: 0, unreadGmail: 0};
       let failure;
       try {
         await setWorking(true);
@@ -467,10 +621,13 @@
         const reviewed = `Reviewed ${result.considered} tab${result.considered === 1 ? '' : 's'}${scope}.`;
         result.summary = result.sorted ? `Sorted ${result.sorted} tab${result.sorted === 1 ? '' : 's'} by project${scope}.` :
           result.considered ? `${reviewed} No new matches.` : `No eligible tabs to sort${scope}.`;
+        if (result.renamed) result.summary += ` Shortened ${result.renamed} group name${result.renamed === 1 ? '' : 's'}.`;
         if (result.reconsidered) {
           result.summary += ` Included ${result.reconsidered} previously ungrouped tab${result.reconsidered === 1 ? '' : 's'}.`;
         }
         if (failure) result.summary = `Sorting could not finish in one or more windows. Sorted ${result.sorted} before stopping. ${failure.message || failure}`;
+        if (result.unreadGmail) result.summary += ` Couldn’t read the message body in ${result.unreadGmail} Gmail conversation${result.unreadGmail === 1 ? '' : 's'}.`;
+        if (result.usedBaseline) result.summary += ' Used the smaller local model where the deeper comparison couldn’t finish.';
         result.lastRun = now();
         if (!result.assignments.length) result.assignments = report.assignments;
         report = result;
@@ -513,7 +670,8 @@
       if (tab.incognito) return;
       const navigated = Object.hasOwn(changes, 'url') || Object.hasOwn(changes, 'pendingUrl');
       if (navigated || changes.status === 'loading' || 'title' in changes || 'pinned' in changes ||
-          'discarded' in changes || 'frozen' in changes || ('groupId' in changes && !placing.has(id))) invalidateContent(id);
+          'discarded' in changes || ('groupId' in changes && !placing.has(id))) invalidateContent(id);
+      else if ('frozen' in changes) invalidateContent(id, false, changes.frozen);
       const ungrouped = changes.groupId === -1 && !rollbacks.delete(id);
       const regrouped = changes.groupId >= 0;
       const watch = placing.get(id);
@@ -558,6 +716,17 @@
         await local.set({[EXCLUSIONS]: [...next]});
         excludedPages = next;
       }).catch(logFailure);
+      // Opening a thread from the inbox keeps the same tab ID. Associate the
+      // confirmed displayed URL with the focused tab, without reading its DOM.
+      if ((navigated || changes.status === 'complete') && displayedThread(tab)) write(async () => {
+        const [live, win] = await Promise.all([api.tabs.get(id).catch(() => null), api.windows.get(tab.windowId).catch(() => null)]);
+        if (!displayedThread(live) || live.url !== tab.url || live.windowId !== tab.windowId || !isWindow(win) || win.focused === false) return;
+        const record = history.active[tab.windowId];
+        const active = record?.id === id ? record : {id, at:now()};
+        await noteThread(active, live);
+        history.active[tab.windowId] = active;
+        await saveHistory();
+      }).catch(logFailure);
     });
     api.windows.onFocusChanged?.addListener((id) => {
       const at = now();
@@ -573,6 +742,7 @@
           if (isWindow(win) && win.focused !== false && canRead(activeTab) && history.active[id]?.id !== activeTab.id) {
             bump(history.visits, history.lastViewed, String(activeTab.id), MAX_VISITS, at, history.since);
             history.active[id] = {id: activeTab.id, at};
+            await noteThread(history.active[id], activeTab);
           }
         }
         await saveHistory();

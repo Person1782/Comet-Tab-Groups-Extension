@@ -1,0 +1,36 @@
+{
+  "cases_sha256": "243e6c38abdf4fad5495d20148efb5bf9b946d516a0130eefca71c3858906c6a",
+  "windows": 48,
+  "sibling_pairs": 12,
+  "tab_appearances": 447,
+  "size_range": [
+    6,
+    13
+  ],
+  "family_counts": {
+    "web": 12,
+    "matched": 12,
+    "unmatched": 12,
+    "mixed": 12
+  },
+  "usage_counts": {
+    "none": 16,
+    "observed": 16,
+    "interrupted": 16
+  },
+  "language_counts": {
+    "en": 24,
+    "mixed": 24
+  },
+  "role_counts": {
+    "reference": 313,
+    "singleton": 75,
+    "matched": 35,
+    "unmatched": 24
+  },
+  "sources": {
+    "passages.txt": "38e85d53c21d504387b4621b72667fca3a0438e72c2039b03d10dd018540621b",
+    "controls.txt": "33c207a7bbacb6966ed4a3efdffb28eb9b983a34d13686155ce86e55fcec41fd",
+    "generate.py": "0a5e21868c0d6cae901a31f0af3747bf908944c49b876894687cb62b7e5880fc"
+  }
+}

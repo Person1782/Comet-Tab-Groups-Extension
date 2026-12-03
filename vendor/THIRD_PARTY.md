@@ -25,3 +25,5 @@ The upstream quantized ONNX weights have SHA-256 `afdb6f1a0e45b715d0bb9b11772f03
 Version 3.4.3 compares unfamiliar projects with an additional local multilingual encoder and can translate Spanish or French excerpts for the main grouping model. The model bytes, tokenizer, language files and runtimes ship inside the extension. [Multilingual encoder and tokenizer notices](e5/NOTICE.md) · [Translation engine and model notices](bergamot/NOTICE.md).
 
 Version 3.4.4 also includes a locally trained scorer for separating closely related webpage projects. [Training examples, fitted parameters and reproduction](../tools/training/web-boundaries/method.md).
+
+The optional Qwen3 reranker compares two pages using the local GPU. Its packaged weights, tokenizer, runtime versions, licenses and reproducible graph modifications are documented in the [Qwen model notice](qwen/NOTICE.md).

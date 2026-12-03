@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Comet Tab Archive",
-  "version": "3.4.4",
+  "version": "3.4.5",
   "minimum_chrome_version": "114",
   "description": "Group tabs by project with one click and on-device AI. Save and restore groups from the side panel.",
   "content_security_policy": {
@@ -17,6 +17,7 @@
     "tabs",
     "tabGroups",
     "scripting",
+    "offscreen",
     "sidePanel",
     "storage",
     "alarms"

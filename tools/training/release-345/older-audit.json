@@ -1,0 +1,35 @@
+{
+  "windows": 770,
+  "combinedInputSHA256": "4e9d0f7b284554ec084eab8ad956fb624af2c2ef4a09842fc528464241b07c80",
+  "fullNativeVectorCacheIdentity": "105c5dfdb0a20947213aa8b85a6b8104e778b61b1b0aaa18d99584d9e855e26c",
+  "precisionOfSavedVectors": "lossless little-endian float32",
+  "scoringArchitecture": "Chromium 159.0.8154.6 used the packaged local page preparation and ONNX WASM MiniLM, E5 and Bergamot. Ordered text scores were calculated with the same 4-bit Qwen checkpoint in MLX on Apple Silicon. Final assignments were replayed with the packaged JavaScript.",
+  "reusedPairKey": "SHA-256(UTF-8 cleaned query) + colon + SHA-256(UTF-8 cleaned reference)",
+  "comparisonCount": 23730,
+  "comparisonScores": 23730,
+  "reviewedWindows": 723,
+  "uniqueComparisons": 19193,
+  "runtime": {
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+    "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+    "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+    "vendor/minilm/purpose-concrete.js": "5cd229921b2f5b1be7f36924b50414119b807b7b86f5d2a792ed2cb87c5055c8",
+    "vendor/minilm/purpose-mail-groups.js": "075144bfe4bc50485014838fc29f447415c9e119cde87ae02429a45cf5d9ceec",
+    "vendor/minilm/purpose-contrast.js": "05ec10562bad0a735a35c6cc7eff40bf63b328e7c7b807b5ad7eb89708a5bb7d",
+    "concrete-projects.js": "b120478ce6c00b3c17729154e8e44f804360f6fd20de49cd76db349a65ab63b6",
+    "project-model.js": "e176b738a52ed3528fa4c75455205aa52358bdee41a1014111e07f3c4b2d1733"
+  },
+  "sha256": {
+    "older-360.json": "fb9f3e862ae759732cd310fc8b6ef9bd68b6a847d1811fc046dc83ebc4de0778",
+    "older-360.json.placements.json.gz": "2f132c34788e6226b8936013a891f2487212010accc162891ce736ce0b986999",
+    "older-410.json": "230566a406b647c8db3e9c74adbffaa213c706ade8c1b56f34552ef6cba8430c",
+    "older-410.json.placements.json.gz": "fc565c05bf173132a10a1cc4c466845065b621301182ab49c916024ba8713457",
+    "older-qwen-parity.json": "41982fbfecd88116fbaa1985b07e7fc3d966d2447030fb504f725bed3656eac3",
+    "older-qwen-requests.json.gz": "467abc13c66337780b6293ed51fed32bb61ddb5c0c1aaf764dc20f4bab8413b9",
+    "older-qwen-scores.json.gz": "af997a1653f45aa20d6aa123dd3918860e850c05502a8a691dab184e107cb42c"
+  }
+}

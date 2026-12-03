@@ -1,0 +1,1526 @@
+{
+  "windows": 240,
+  "selected": {
+    "size_penalty": 2,
+    "cutoff": -3.0,
+    "correct": 1882,
+    "wrong": 99,
+    "missed": 95,
+    "precision": 0.95002523977789,
+    "recall": 0.9519473950429944
+  },
+  "grid": [
+    {
+      "size_penalty": 0,
+      "cutoff": -5.0,
+      "correct": 1965,
+      "wrong": 818,
+      "missed": 12,
+      "precision": 0.7060725835429392,
+      "recall": 0.9939301972685888
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -4.75,
+      "correct": 1964,
+      "wrong": 675,
+      "missed": 13,
+      "precision": 0.7442212959454338,
+      "recall": 0.9934243803743045
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -4.5,
+      "correct": 1964,
+      "wrong": 555,
+      "missed": 13,
+      "precision": 0.7796744739976181,
+      "recall": 0.9934243803743045
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -4.25,
+      "correct": 1948,
+      "wrong": 473,
+      "missed": 29,
+      "precision": 0.8046261875258158,
+      "recall": 0.9853313100657562
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -4.0,
+      "correct": 1944,
+      "wrong": 428,
+      "missed": 33,
+      "precision": 0.8195615514333895,
+      "recall": 0.9833080424886191
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -3.75,
+      "correct": 1912,
+      "wrong": 372,
+      "missed": 65,
+      "precision": 0.8371278458844134,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -3.5,
+      "correct": 1912,
+      "wrong": 319,
+      "missed": 65,
+      "precision": 0.8570147915732855,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -3.25,
+      "correct": 1894,
+      "wrong": 290,
+      "missed": 83,
+      "precision": 0.8672161172161172,
+      "recall": 0.9580171977744056
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -3.0,
+      "correct": 1887,
+      "wrong": 273,
+      "missed": 90,
+      "precision": 0.8736111111111111,
+      "recall": 0.9544764795144158
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -2.75,
+      "correct": 1856,
+      "wrong": 261,
+      "missed": 121,
+      "precision": 0.8767123287671232,
+      "recall": 0.9387961557916035
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -2.5,
+      "correct": 1847,
+      "wrong": 226,
+      "missed": 130,
+      "precision": 0.8909792571152918,
+      "recall": 0.934243803743045
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -2.25,
+      "correct": 1831,
+      "wrong": 199,
+      "missed": 146,
+      "precision": 0.9019704433497537,
+      "recall": 0.9261507334344967
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -2.0,
+      "correct": 1808,
+      "wrong": 153,
+      "missed": 169,
+      "precision": 0.9219785823559409,
+      "recall": 0.9145169448659585
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -1.75,
+      "correct": 1776,
+      "wrong": 121,
+      "missed": 201,
+      "precision": 0.9362150764364786,
+      "recall": 0.8983308042488619
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -1.5,
+      "correct": 1754,
+      "wrong": 77,
+      "missed": 223,
+      "precision": 0.9579464773347898,
+      "recall": 0.887202832574608
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -1.25,
+      "correct": 1708,
+      "wrong": 61,
+      "missed": 269,
+      "precision": 0.9655172413793104,
+      "recall": 0.8639352554375316
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -1.0,
+      "correct": 1697,
+      "wrong": 45,
+      "missed": 280,
+      "precision": 0.9741676234213548,
+      "recall": 0.8583712696004047
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -0.75,
+      "correct": 1663,
+      "wrong": 35,
+      "missed": 314,
+      "precision": 0.9793875147232037,
+      "recall": 0.8411734951947395
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -0.5,
+      "correct": 1651,
+      "wrong": 20,
+      "missed": 326,
+      "precision": 0.988031119090365,
+      "recall": 0.8351036924633283
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": -0.25,
+      "correct": 1635,
+      "wrong": 20,
+      "missed": 342,
+      "precision": 0.9879154078549849,
+      "recall": 0.8270106221547799
+    },
+    {
+      "size_penalty": 0,
+      "cutoff": 0.0,
+      "correct": 1568,
+      "wrong": 18,
+      "missed": 409,
+      "precision": 0.9886506935687264,
+      "recall": 0.7931208902377339
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -5.0,
+      "correct": 1965,
+      "wrong": 579,
+      "missed": 12,
+      "precision": 0.7724056603773585,
+      "recall": 0.9939301972685888
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -4.75,
+      "correct": 1962,
+      "wrong": 525,
+      "missed": 15,
+      "precision": 0.7889022919179735,
+      "recall": 0.992412746585736
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -4.5,
+      "correct": 1962,
+      "wrong": 443,
+      "missed": 15,
+      "precision": 0.8158004158004158,
+      "recall": 0.992412746585736
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -4.25,
+      "correct": 1916,
+      "wrong": 376,
+      "missed": 61,
+      "precision": 0.8359511343804538,
+      "recall": 0.9691451694486596
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -4.0,
+      "correct": 1912,
+      "wrong": 327,
+      "missed": 65,
+      "precision": 0.8539526574363555,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -3.75,
+      "correct": 1912,
+      "wrong": 303,
+      "missed": 65,
+      "precision": 0.8632054176072235,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -3.5,
+      "correct": 1912,
+      "wrong": 290,
+      "missed": 65,
+      "precision": 0.8683015440508629,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -3.25,
+      "correct": 1894,
+      "wrong": 276,
+      "missed": 83,
+      "precision": 0.8728110599078341,
+      "recall": 0.9580171977744056
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -3.0,
+      "correct": 1884,
+      "wrong": 213,
+      "missed": 93,
+      "precision": 0.8984263233190272,
+      "recall": 0.952959028831563
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -2.75,
+      "correct": 1853,
+      "wrong": 151,
+      "missed": 124,
+      "precision": 0.9246506986027944,
+      "recall": 0.9372787051087507
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -2.5,
+      "correct": 1847,
+      "wrong": 124,
+      "missed": 130,
+      "precision": 0.9370877727042111,
+      "recall": 0.934243803743045
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -2.25,
+      "correct": 1829,
+      "wrong": 104,
+      "missed": 148,
+      "precision": 0.9461976202793585,
+      "recall": 0.9251390996459282
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -2.0,
+      "correct": 1806,
+      "wrong": 80,
+      "missed": 171,
+      "precision": 0.9575821845174973,
+      "recall": 0.91350531107739
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -1.75,
+      "correct": 1776,
+      "wrong": 80,
+      "missed": 201,
+      "precision": 0.9568965517241379,
+      "recall": 0.8983308042488619
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -1.5,
+      "correct": 1754,
+      "wrong": 54,
+      "missed": 223,
+      "precision": 0.9701327433628318,
+      "recall": 0.887202832574608
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -1.25,
+      "correct": 1692,
+      "wrong": 41,
+      "missed": 285,
+      "precision": 0.9763416041546451,
+      "recall": 0.8558421851289834
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -1.0,
+      "correct": 1681,
+      "wrong": 27,
+      "missed": 296,
+      "precision": 0.984192037470726,
+      "recall": 0.8502781992918563
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -0.75,
+      "correct": 1663,
+      "wrong": 23,
+      "missed": 314,
+      "precision": 0.9863582443653618,
+      "recall": 0.8411734951947395
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -0.5,
+      "correct": 1651,
+      "wrong": 20,
+      "missed": 326,
+      "precision": 0.988031119090365,
+      "recall": 0.8351036924633283
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": -0.25,
+      "correct": 1607,
+      "wrong": 20,
+      "missed": 370,
+      "precision": 0.9877074370006146,
+      "recall": 0.8128477491148204
+    },
+    {
+      "size_penalty": 0.5,
+      "cutoff": 0.0,
+      "correct": 1540,
+      "wrong": 18,
+      "missed": 437,
+      "precision": 0.9884467265725289,
+      "recall": 0.7789580171977744
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -5.0,
+      "correct": 1959,
+      "wrong": 471,
+      "missed": 18,
+      "precision": 0.8061728395061728,
+      "recall": 0.9908952959028832
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -4.75,
+      "correct": 1930,
+      "wrong": 424,
+      "missed": 47,
+      "precision": 0.8198810535259133,
+      "recall": 0.9762266059686393
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -4.5,
+      "correct": 1930,
+      "wrong": 363,
+      "missed": 47,
+      "precision": 0.8416921064108155,
+      "recall": 0.9762266059686393
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -4.25,
+      "correct": 1916,
+      "wrong": 343,
+      "missed": 61,
+      "precision": 0.8481629039397963,
+      "recall": 0.9691451694486596
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -4.0,
+      "correct": 1912,
+      "wrong": 313,
+      "missed": 65,
+      "precision": 0.8593258426966293,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -3.75,
+      "correct": 1912,
+      "wrong": 262,
+      "missed": 65,
+      "precision": 0.8794848206071757,
+      "recall": 0.9671219018715225
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -3.5,
+      "correct": 1909,
+      "wrong": 208,
+      "missed": 68,
+      "precision": 0.9017477562588568,
+      "recall": 0.9656044511886697
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -3.25,
+      "correct": 1891,
+      "wrong": 155,
+      "missed": 86,
+      "precision": 0.9242424242424242,
+      "recall": 0.9564997470915528
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -3.0,
+      "correct": 1884,
+      "wrong": 135,
+      "missed": 93,
+      "precision": 0.9331352154531947,
+      "recall": 0.952959028831563
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -2.75,
+      "correct": 1851,
+      "wrong": 119,
+      "missed": 126,
+      "precision": 0.9395939086294416,
+      "recall": 0.936267071320182
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -2.5,
+      "correct": 1845,
+      "wrong": 93,
+      "missed": 132,
+      "precision": 0.9520123839009288,
+      "recall": 0.9332321699544764
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -2.25,
+      "correct": 1829,
+      "wrong": 84,
+      "missed": 148,
+      "precision": 0.9560899111343439,
+      "recall": 0.9251390996459282
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -2.0,
+      "correct": 1806,
+      "wrong": 66,
+      "missed": 171,
+      "precision": 0.9647435897435898,
+      "recall": 0.91350531107739
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -1.75,
+      "correct": 1760,
+      "wrong": 60,
+      "missed": 217,
+      "precision": 0.967032967032967,
+      "recall": 0.8902377339403136
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -1.5,
+      "correct": 1738,
+      "wrong": 36,
+      "missed": 239,
+      "precision": 0.979706877113867,
+      "recall": 0.8791097622660596
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -1.25,
+      "correct": 1692,
+      "wrong": 29,
+      "missed": 285,
+      "precision": 0.9831493317838466,
+      "recall": 0.8558421851289834
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -1.0,
+      "correct": 1681,
+      "wrong": 27,
+      "missed": 296,
+      "precision": 0.984192037470726,
+      "recall": 0.8502781992918563
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -0.75,
+      "correct": 1635,
+      "wrong": 23,
+      "missed": 342,
+      "precision": 0.9861278648974668,
+      "recall": 0.8270106221547799
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -0.5,
+      "correct": 1623,
+      "wrong": 20,
+      "missed": 354,
+      "precision": 0.9878271454656117,
+      "recall": 0.8209408194233687
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": -0.25,
+      "correct": 1607,
+      "wrong": 20,
+      "missed": 370,
+      "precision": 0.9877074370006146,
+      "recall": 0.8128477491148204
+    },
+    {
+      "size_penalty": 1,
+      "cutoff": 0.0,
+      "correct": 1520,
+      "wrong": 18,
+      "missed": 457,
+      "precision": 0.988296488946684,
+      "recall": 0.768841679312089
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -5.0,
+      "correct": 1931,
+      "wrong": 437,
+      "missed": 46,
+      "precision": 0.815456081081081,
+      "recall": 0.9767324228629236
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -4.75,
+      "correct": 1930,
+      "wrong": 398,
+      "missed": 47,
+      "precision": 0.8290378006872853,
+      "recall": 0.9762266059686393
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -4.5,
+      "correct": 1930,
+      "wrong": 318,
+      "missed": 47,
+      "precision": 0.858540925266904,
+      "recall": 0.9762266059686393
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -4.25,
+      "correct": 1916,
+      "wrong": 263,
+      "missed": 61,
+      "precision": 0.8793024323083983,
+      "recall": 0.9691451694486596
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -4.0,
+      "correct": 1909,
+      "wrong": 210,
+      "missed": 68,
+      "precision": 0.900896649362907,
+      "recall": 0.9656044511886697
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -3.75,
+      "correct": 1909,
+      "wrong": 165,
+      "missed": 68,
+      "precision": 0.920443587270974,
+      "recall": 0.9656044511886697
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -3.5,
+      "correct": 1909,
+      "wrong": 160,
+      "missed": 68,
+      "precision": 0.9226679555340744,
+      "recall": 0.9656044511886697
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -3.25,
+      "correct": 1889,
+      "wrong": 144,
+      "missed": 88,
+      "precision": 0.9291687161829808,
+      "recall": 0.9554881133029843
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -3.0,
+      "correct": 1882,
+      "wrong": 113,
+      "missed": 95,
+      "precision": 0.943358395989975,
+      "recall": 0.9519473950429944
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -2.75,
+      "correct": 1851,
+      "wrong": 99,
+      "missed": 126,
+      "precision": 0.9492307692307692,
+      "recall": 0.936267071320182
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -2.5,
+      "correct": 1845,
+      "wrong": 79,
+      "missed": 132,
+      "precision": 0.9589397089397089,
+      "recall": 0.9332321699544764
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -2.25,
+      "correct": 1813,
+      "wrong": 64,
+      "missed": 164,
+      "precision": 0.9659030367607885,
+      "recall": 0.9170460293373799
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -2.0,
+      "correct": 1790,
+      "wrong": 48,
+      "missed": 187,
+      "precision": 0.9738846572361263,
+      "recall": 0.9054122407688416
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -1.75,
+      "correct": 1760,
+      "wrong": 48,
+      "missed": 217,
+      "precision": 0.9734513274336283,
+      "recall": 0.8902377339403136
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -1.5,
+      "correct": 1738,
+      "wrong": 36,
+      "missed": 239,
+      "precision": 0.979706877113867,
+      "recall": 0.8791097622660596
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -1.25,
+      "correct": 1664,
+      "wrong": 29,
+      "missed": 313,
+      "precision": 0.9828706438275251,
+      "recall": 0.8416793120890238
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -1.0,
+      "correct": 1653,
+      "wrong": 27,
+      "missed": 324,
+      "precision": 0.9839285714285714,
+      "recall": 0.8361153262518968
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -0.75,
+      "correct": 1635,
+      "wrong": 23,
+      "missed": 342,
+      "precision": 0.9861278648974668,
+      "recall": 0.8270106221547799
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -0.5,
+      "correct": 1603,
+      "wrong": 20,
+      "missed": 374,
+      "precision": 0.9876771410967344,
+      "recall": 0.8108244815376834
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": -0.25,
+      "correct": 1587,
+      "wrong": 20,
+      "missed": 390,
+      "precision": 0.9875544492843809,
+      "recall": 0.802731411229135
+    },
+    {
+      "size_penalty": 1.5,
+      "cutoff": 0.0,
+      "correct": 1488,
+      "wrong": 18,
+      "missed": 489,
+      "precision": 0.9880478087649402,
+      "recall": 0.7526555386949925
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -5.0,
+      "correct": 1931,
+      "wrong": 349,
+      "missed": 46,
+      "precision": 0.8469298245614035,
+      "recall": 0.9767324228629236
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -4.75,
+      "correct": 1930,
+      "wrong": 304,
+      "missed": 47,
+      "precision": 0.8639212175470009,
+      "recall": 0.9762266059686393
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -4.5,
+      "correct": 1927,
+      "wrong": 239,
+      "missed": 50,
+      "precision": 0.8896583564173592,
+      "recall": 0.9747091552857865
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -4.25,
+      "correct": 1913,
+      "wrong": 205,
+      "missed": 64,
+      "precision": 0.9032105760151086,
+      "recall": 0.9676277187658068
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -4.0,
+      "correct": 1909,
+      "wrong": 183,
+      "missed": 68,
+      "precision": 0.9125239005736138,
+      "recall": 0.9656044511886697
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -3.75,
+      "correct": 1907,
+      "wrong": 163,
+      "missed": 70,
+      "precision": 0.921256038647343,
+      "recall": 0.9645928174001012
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -3.5,
+      "correct": 1907,
+      "wrong": 138,
+      "missed": 70,
+      "precision": 0.9325183374083129,
+      "recall": 0.9645928174001012
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -3.25,
+      "correct": 1889,
+      "wrong": 124,
+      "missed": 88,
+      "precision": 0.9384003974167908,
+      "recall": 0.9554881133029843
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -3.0,
+      "correct": 1882,
+      "wrong": 99,
+      "missed": 95,
+      "precision": 0.95002523977789,
+      "recall": 0.9519473950429944
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -2.75,
+      "correct": 1835,
+      "wrong": 79,
+      "missed": 142,
+      "precision": 0.9587251828631139,
+      "recall": 0.9281740010116338
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -2.5,
+      "correct": 1829,
+      "wrong": 61,
+      "missed": 148,
+      "precision": 0.9677248677248678,
+      "recall": 0.9251390996459282
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -2.25,
+      "correct": 1813,
+      "wrong": 52,
+      "missed": 164,
+      "precision": 0.972117962466488,
+      "recall": 0.9170460293373799
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -2.0,
+      "correct": 1790,
+      "wrong": 48,
+      "missed": 187,
+      "precision": 0.9738846572361263,
+      "recall": 0.9054122407688416
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -1.75,
+      "correct": 1732,
+      "wrong": 48,
+      "missed": 245,
+      "precision": 0.9730337078651685,
+      "recall": 0.876074860900354
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -1.5,
+      "correct": 1710,
+      "wrong": 36,
+      "missed": 267,
+      "precision": 0.979381443298969,
+      "recall": 0.8649468892261002
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -1.25,
+      "correct": 1664,
+      "wrong": 29,
+      "missed": 313,
+      "precision": 0.9828706438275251,
+      "recall": 0.8416793120890238
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -1.0,
+      "correct": 1633,
+      "wrong": 27,
+      "missed": 344,
+      "precision": 0.9837349397590361,
+      "recall": 0.8259989883662114
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -0.75,
+      "correct": 1615,
+      "wrong": 23,
+      "missed": 362,
+      "precision": 0.985958485958486,
+      "recall": 0.8168942842690946
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -0.5,
+      "correct": 1571,
+      "wrong": 20,
+      "missed": 406,
+      "precision": 0.9874292897548711,
+      "recall": 0.7946383409205867
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": -0.25,
+      "correct": 1555,
+      "wrong": 20,
+      "missed": 422,
+      "precision": 0.9873015873015873,
+      "recall": 0.7865452706120385
+    },
+    {
+      "size_penalty": 2,
+      "cutoff": 0.0,
+      "correct": 1488,
+      "wrong": 18,
+      "missed": 489,
+      "precision": 0.9880478087649402,
+      "recall": 0.7526555386949925
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -5.0,
+      "correct": 1928,
+      "wrong": 318,
+      "missed": 49,
+      "precision": 0.8584149599287623,
+      "recall": 0.9752149721800708
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -4.75,
+      "correct": 1927,
+      "wrong": 267,
+      "missed": 50,
+      "precision": 0.8783044667274384,
+      "recall": 0.9747091552857865
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -4.5,
+      "correct": 1927,
+      "wrong": 221,
+      "missed": 50,
+      "precision": 0.8971135940409684,
+      "recall": 0.9747091552857865
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -4.25,
+      "correct": 1911,
+      "wrong": 203,
+      "missed": 66,
+      "precision": 0.9039735099337748,
+      "recall": 0.9666160849772383
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -4.0,
+      "correct": 1907,
+      "wrong": 161,
+      "missed": 70,
+      "precision": 0.9221470019342359,
+      "recall": 0.9645928174001012
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -3.75,
+      "correct": 1907,
+      "wrong": 143,
+      "missed": 70,
+      "precision": 0.9302439024390244,
+      "recall": 0.9645928174001012
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -3.5,
+      "correct": 1907,
+      "wrong": 124,
+      "missed": 70,
+      "precision": 0.9389463318562284,
+      "recall": 0.9645928174001012
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -3.25,
+      "correct": 1873,
+      "wrong": 104,
+      "missed": 104,
+      "precision": 0.947395042994436,
+      "recall": 0.947395042994436
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -3.0,
+      "correct": 1866,
+      "wrong": 81,
+      "missed": 111,
+      "precision": 0.9583975346687211,
+      "recall": 0.9438543247344461
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -2.75,
+      "correct": 1835,
+      "wrong": 67,
+      "missed": 142,
+      "precision": 0.9647739221871714,
+      "recall": 0.9281740010116338
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -2.5,
+      "correct": 1829,
+      "wrong": 61,
+      "missed": 148,
+      "precision": 0.9677248677248678,
+      "recall": 0.9251390996459282
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -2.25,
+      "correct": 1785,
+      "wrong": 52,
+      "missed": 192,
+      "precision": 0.9716929776810016,
+      "recall": 0.9028831562974203
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -2.0,
+      "correct": 1762,
+      "wrong": 48,
+      "missed": 215,
+      "precision": 0.9734806629834254,
+      "recall": 0.8912493677288822
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -1.75,
+      "correct": 1732,
+      "wrong": 48,
+      "missed": 245,
+      "precision": 0.9730337078651685,
+      "recall": 0.876074860900354
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -1.5,
+      "correct": 1690,
+      "wrong": 36,
+      "missed": 287,
+      "precision": 0.9791425260718424,
+      "recall": 0.8548305513404147
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -1.25,
+      "correct": 1644,
+      "wrong": 29,
+      "missed": 333,
+      "precision": 0.9826658696951583,
+      "recall": 0.8315629742033384
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -1.0,
+      "correct": 1601,
+      "wrong": 27,
+      "missed": 376,
+      "precision": 0.9834152334152334,
+      "recall": 0.8098128477491148
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -0.75,
+      "correct": 1583,
+      "wrong": 23,
+      "missed": 394,
+      "precision": 0.9856787048567871,
+      "recall": 0.8007081436519979
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -0.5,
+      "correct": 1571,
+      "wrong": 20,
+      "missed": 406,
+      "precision": 0.9874292897548711,
+      "recall": 0.7946383409205867
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": -0.25,
+      "correct": 1555,
+      "wrong": 20,
+      "missed": 422,
+      "precision": 0.9873015873015873,
+      "recall": 0.7865452706120385
+    },
+    {
+      "size_penalty": 2.5,
+      "cutoff": 0.0,
+      "correct": 1488,
+      "wrong": 18,
+      "missed": 489,
+      "precision": 0.9880478087649402,
+      "recall": 0.7526555386949925
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -5.0,
+      "correct": 1926,
+      "wrong": 296,
+      "missed": 51,
+      "precision": 0.8667866786678667,
+      "recall": 0.9742033383915023
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -4.75,
+      "correct": 1925,
+      "wrong": 263,
+      "missed": 52,
+      "precision": 0.879798903107861,
+      "recall": 0.973697521497218
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -4.5,
+      "correct": 1925,
+      "wrong": 199,
+      "missed": 52,
+      "precision": 0.9063088512241054,
+      "recall": 0.973697521497218
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -4.25,
+      "correct": 1911,
+      "wrong": 183,
+      "missed": 66,
+      "precision": 0.9126074498567335,
+      "recall": 0.9666160849772383
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -4.0,
+      "correct": 1903,
+      "wrong": 145,
+      "missed": 74,
+      "precision": 0.92919921875,
+      "recall": 0.962569549822964
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -3.75,
+      "correct": 1887,
+      "wrong": 121,
+      "missed": 90,
+      "precision": 0.9397410358565738,
+      "recall": 0.9544764795144158
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -3.5,
+      "correct": 1887,
+      "wrong": 104,
+      "missed": 90,
+      "precision": 0.9477649422400803,
+      "recall": 0.9544764795144158
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -3.25,
+      "correct": 1869,
+      "wrong": 94,
+      "missed": 108,
+      "precision": 0.9521141110545084,
+      "recall": 0.9453717754172989
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -3.0,
+      "correct": 1862,
+      "wrong": 83,
+      "missed": 115,
+      "precision": 0.9573264781491002,
+      "recall": 0.9418310571573091
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -2.75,
+      "correct": 1803,
+      "wrong": 69,
+      "missed": 174,
+      "precision": 0.9631410256410257,
+      "recall": 0.9119878603945372
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -2.5,
+      "correct": 1797,
+      "wrong": 63,
+      "missed": 180,
+      "precision": 0.9661290322580646,
+      "recall": 0.9089529590288316
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -2.25,
+      "correct": 1781,
+      "wrong": 54,
+      "missed": 196,
+      "precision": 0.9705722070844687,
+      "recall": 0.9008598887202832
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -2.0,
+      "correct": 1742,
+      "wrong": 50,
+      "missed": 235,
+      "precision": 0.9720982142857143,
+      "recall": 0.8811330298431967
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -1.75,
+      "correct": 1712,
+      "wrong": 48,
+      "missed": 265,
+      "precision": 0.9727272727272728,
+      "recall": 0.8659585230146687
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -1.5,
+      "correct": 1658,
+      "wrong": 36,
+      "missed": 319,
+      "precision": 0.9787485242030697,
+      "recall": 0.8386444107233182
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -1.25,
+      "correct": 1612,
+      "wrong": 29,
+      "missed": 365,
+      "precision": 0.9823278488726387,
+      "recall": 0.8153768335862418
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -1.0,
+      "correct": 1601,
+      "wrong": 27,
+      "missed": 376,
+      "precision": 0.9834152334152334,
+      "recall": 0.8098128477491148
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -0.75,
+      "correct": 1583,
+      "wrong": 23,
+      "missed": 394,
+      "precision": 0.9856787048567871,
+      "recall": 0.8007081436519979
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -0.5,
+      "correct": 1571,
+      "wrong": 20,
+      "missed": 406,
+      "precision": 0.9874292897548711,
+      "recall": 0.7946383409205867
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": -0.25,
+      "correct": 1555,
+      "wrong": 20,
+      "missed": 422,
+      "precision": 0.9873015873015873,
+      "recall": 0.7865452706120385
+    },
+    {
+      "size_penalty": 3,
+      "cutoff": 0.0,
+      "correct": 1488,
+      "wrong": 18,
+      "missed": 489,
+      "precision": 0.9880478087649402,
+      "recall": 0.7526555386949925
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -5.0,
+      "correct": 1914,
+      "wrong": 259,
+      "missed": 63,
+      "precision": 0.8808099401748735,
+      "recall": 0.9681335356600911
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -4.75,
+      "correct": 1901,
+      "wrong": 218,
+      "missed": 76,
+      "precision": 0.8971212836243511,
+      "recall": 0.9615579160343956
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -4.5,
+      "correct": 1901,
+      "wrong": 160,
+      "missed": 76,
+      "precision": 0.9223677826297914,
+      "recall": 0.9615579160343956
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -4.25,
+      "correct": 1887,
+      "wrong": 144,
+      "missed": 90,
+      "precision": 0.9290989660265879,
+      "recall": 0.9544764795144158
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -4.0,
+      "correct": 1883,
+      "wrong": 127,
+      "missed": 94,
+      "precision": 0.93681592039801,
+      "recall": 0.9524532119372787
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -3.75,
+      "correct": 1855,
+      "wrong": 109,
+      "missed": 122,
+      "precision": 0.9445010183299389,
+      "recall": 0.9382903388973192
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -3.5,
+      "correct": 1855,
+      "wrong": 104,
+      "missed": 122,
+      "precision": 0.9469116896375702,
+      "recall": 0.9382903388973192
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -3.25,
+      "correct": 1837,
+      "wrong": 94,
+      "missed": 140,
+      "precision": 0.9513205592957017,
+      "recall": 0.9291856348002023
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -3.0,
+      "correct": 1810,
+      "wrong": 81,
+      "missed": 167,
+      "precision": 0.9571655208884188,
+      "recall": 0.9155285786545271
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -2.75,
+      "correct": 1779,
+      "wrong": 71,
+      "missed": 198,
+      "precision": 0.9616216216216216,
+      "recall": 0.8998482549317147
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -2.5,
+      "correct": 1741,
+      "wrong": 65,
+      "missed": 236,
+      "precision": 0.9640088593576965,
+      "recall": 0.8806272129489124
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -2.25,
+      "correct": 1725,
+      "wrong": 56,
+      "missed": 252,
+      "precision": 0.9685569904548007,
+      "recall": 0.8725341426403642
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -2.0,
+      "correct": 1702,
+      "wrong": 56,
+      "missed": 275,
+      "precision": 0.9681456200227532,
+      "recall": 0.860900354071826
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -1.75,
+      "correct": 1672,
+      "wrong": 54,
+      "missed": 305,
+      "precision": 0.9687137891077636,
+      "recall": 0.8457258472432979
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -1.5,
+      "correct": 1650,
+      "wrong": 42,
+      "missed": 327,
+      "precision": 0.975177304964539,
+      "recall": 0.834597875569044
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -1.25,
+      "correct": 1604,
+      "wrong": 35,
+      "missed": 373,
+      "precision": 0.9786455155582673,
+      "recall": 0.8113302984319676
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -1.0,
+      "correct": 1593,
+      "wrong": 33,
+      "missed": 384,
+      "precision": 0.9797047970479705,
+      "recall": 0.8057663125948407
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -0.75,
+      "correct": 1575,
+      "wrong": 27,
+      "missed": 402,
+      "precision": 0.9831460674157303,
+      "recall": 0.7966616084977238
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -0.5,
+      "correct": 1555,
+      "wrong": 24,
+      "missed": 422,
+      "precision": 0.9848005066497784,
+      "recall": 0.7865452706120385
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": -0.25,
+      "correct": 1539,
+      "wrong": 22,
+      "missed": 438,
+      "precision": 0.985906470211403,
+      "recall": 0.7784522003034902
+    },
+    {
+      "size_penalty": 4,
+      "cutoff": 0.0,
+      "correct": 1472,
+      "wrong": 18,
+      "missed": 505,
+      "precision": 0.9879194630872483,
+      "recall": 0.7445624683864441
+    }
+  ]
+}

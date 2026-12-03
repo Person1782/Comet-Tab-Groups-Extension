@@ -1,0 +1,119 @@
+Bookmobile stops
+W|Library van route draft|The weekly loop needs a turning space for the mobile lending van at each neighborhood stop. We promise thirty minutes for borrowers before driving on.
+W|Saturday circulation on wheels|Count the checkouts and returns by parked location. Two busy visits could use extra time when we next print the route.
+M|About the stop by the pool|Can drivers actually turn around there? If we drop the quiet corner by the school that leaves fifteen minutes more for families to borrow books.
+W|Lending van timetable|The outward route has six public stops. Borrowers can return books from an earlier visit when the van comes back on Thursday.
+
+Library air control
+W|Stacks humidity check|The archive's humidity logger shows a long afternoon peak when the loading entrance is open. The rare books have started developing a musty smell.
+W|Storage-room moisture readings|Compare the dehumidifier's condensate volume with the paper collection datalogger. Recheck the north stack after the door seals are replaced.
+M|Afternoon spike again|Could the delivery entrance be leaking moist air? Our older bindings picked up a smell even with the drying unit set to forty percent.
+W|Mold prevention for bound volumes|Stabilize relative humidity around shelves of rare volumes. Isolate damp holdings until the storage room recovers.
+
+Bead annealing
+W|Cooling kiln for lampworked beads|Let the glass beads soak at annealing temperature before the slow cooldown. Faster cooling creates residual stresses along the mandrel hole.
+W|A bead split the morning after|The crack passed straight through a narrow hole after the torch session. Our little kiln may have crossed the strain point too quickly overnight.
+M|Two blue ones broke again|The holes split right down the center after I removed the rods. Can we give the next kiln batch a longer hold before we cool it?
+W|Strain through a polarizer|Rotate a handmade glass bead between crossed filters. Bright stress bands after annealing indicate that the cooling schedule needs correction.
+
+Necklace restringing
+W|Finishing a strand of antique beads|Choose flexible coated wire and two crimp tubes for attaching the reused clasp. Leave enough slack for the necklace to drape.
+W|Protecting wire at the fastener|Thread each end back through a crimp after the wire guardian. Check that no sharp edge reaches the wearer's neck.
+M|The old fastening slipped|Can we put a new crimp at each end and keep the little oval clasp? The last stringing was too tight to hang around a collar.
+W|Clasp load test|Pull the completed necklace gently at both wire loops. A sliding crimp or kink means the strand needs to be finished again.
+
+Cider gravity
+W|Following the cider fermentation|Read the hydrometer at the meniscus after the bubbles settle. Subtract the final specific gravity from the original reading to estimate the alcohol yield.
+W|Is the apple batch dry yet?|Two gravity samples on consecutive days are equal. The airlock stopped ticking, but stable density is a better sign that fermentation has finished.
+M|Reading stayed at one point zero|The bubbles stopped on Monday. Could you check the original juice reading so I can work out how far this carboy fermented?
+W|Correction for a warm hydrometer sample|Adjust density readings to the hydrometer calibration temperature before comparing starting and finishing apple must.
+
+Orchard press
+W|Repairing the press basket|Space the wood slats evenly so crushed apple juice can escape. One split stave bows outward when the screw loads the basket.
+W|Food-safe rebuild of a fruit press|Replace a cracked wooden basket stave and clean the bearing on the central hand screw. Keep the drainage tray below the pulp.
+M|One strip bowed at the bottom|We should replace that oak piece before loading the next sack of apples. Did you save the spacing between the other strips?
+W|Drawing the hand-screw assembly|The central screw transmits load to the platen. Check the basket bands and stave clearances before pressing the next batch.
+
+Turtle road watch
+W|Wetland road crossing volunteers|Map spring turtle crossings near the marsh. Record travel direction and time from the safe roadside observation point.
+W|Crossing counts during rain|The largest number of nesting turtles appeared after dusk near the east culvert. Compare rainy evenings with dry roadside shifts.
+M|Friday by the culvert|Can anyone take the early roadside shift after the rain? Please record which way each turtle was moving so the crossing map stays useful.
+W|Seasonal crossing map|Turtle observations are aggregated into short road segments. Use the map to plan the next volunteer survey.
+
+Fish passage
+W|Reconnecting minnows upstream|A perched culvert outlet creates a drop that small fish cannot ascend. Survey the pool elevation and the water depth inside the pipe.
+W|Baffles in a smooth pipe|Lower swimming speed requirements by adding resting pockets and reducing the velocity through the road culvert.
+M|That drop at the lower end|The minnows are holding in the pool below the road again. Can you check whether a ramp will reach the outlet at summer water level?
+W|Summer flow passage check|Measure the shallowest route available to a fish through the crossing and compare the current with its burst swimming ability.
+
+Bakery shift roster
+W|Morning oven crew schedule|Two staff need to arrive before the first proofing cycle. Arrange cover for Saturday and check the opening baker's weekly hours.
+W|Weekend coverage requests|The on-call list has a gap from four to six on Sunday morning. A swap must still leave an experienced opener with the trainee.
+M|Sunday before sunrise|I can cover the early bakery shift if somebody trades my Friday closing hours. Who is opening with the new person?
+W|Weekly labor allocation|Compare paid shift hours with expected bread orders when assigning the opening crew.
+
+Oven temperature mapping
+W|Thermocouple grid in the deck oven|Log nine positions after preheat. The rear corners overshoot the set temperature while the middle stays several degrees cooler.
+W|Uneven browning by location|Lay identical dough portions across the stone. Compare surface color with the temperature probe readings at each position.
+M|Back row scorched|Could we repeat yesterday's nine-position run with the probes swapped? Something in the rear corners is much hotter than the display says.
+W|Calibration at baking temperature|Use a reference sensor alongside the built-in control probe. Record the temperature difference after the oven settles.
+
+Diving entry judging
+W|Scoring a springboard entry|A vertical line through the wrists and feet matters as the diver enters the water. Penalize an over-rotation even if the splash is small.
+W|Slow motion from the side rail|Freeze at first water contact to measure the angle of the torso. Compare the entry to the panel's award for that dive.
+M|Was the second one over?|At first contact her feet were a little past vertical. Can we check the side recording before settling on the entry score?
+W|Officials' practice cards|Judge approach, flight and entry from the prescribed viewpoint. The example set separates splash from entry alignment.
+
+Pool filter maintenance
+W|Pressure across the sand filter|The return jets weakened after the differential gauge rose. Backwash and rinse before returning to filtration.
+W|Cloudy water after cleanup|Check flow at the skimmers and the head loss across the filter. Sand channeling can let suspended debris through.
+M|Jets are weak this morning|The upstream pointer is nearly a bar above the other. Can somebody reverse the flow through the sand and log the reading afterward?
+W|The pump room wash sequence|Stop the circulation pump before changing the multiport valve. Rinse the sand bed before opening the returns.
+
+Choir pitch drift
+W|Where the unaccompanied chorus goes flat|Compare the final sustained chord to the pitch pipe. Trace which descending intervals in the alto line consistently land low.
+W|Intonation across a rehearsal take|Mark tonic frequency at the first and last cadence. The recording loses a quarter tone even when each local chord sounds settled.
+M|Ending sits below the starting note|Could we listen just to the inner voices through the descending passage? The final chord is flat even though nobody notices it during the take.
+W|Cadence check for the alto section|Keep a drone on the starting tonic, sing the passage and compare the resolution against that reference.
+
+Microphone hum
+W|Finding the sixty-cycle buzz|The tone disappears when the wall-powered interface is disconnected. Isolate each balanced audio lead and check the ground path.
+W|Interference on the vocal channel|The spectrum shows mains frequency and harmonics even with the singer silent. Swap the cable and power both units from one outlet.
+M|Still buzzing with everyone quiet|It disappears when I pull power from the interface. Could you bring the spare balanced cable so we can trace the ground loop?
+W|Input noise isolation|Record the idle channel with each piece of connected equipment removed in turn. Compare the amplitude at the mains frequency.
+
+Braille proofing
+W|Tactile line break proof|Read the embossed first page by touch. Confirm the contraction for the heading and check that no short-form word crosses the braille line break.
+W|Embosser test sheet|Inspect dot height by hand and compare the grade-two translation against the approved source passage before printing the booklet.
+M|Missing dot after the title|Can you feel the last cell on the second embossed line? My finger reads a different contraction from the approved proof.
+W|Transcribing contractions for embossing|Verify word boundaries and shortened forms in the tactile output against the print transcript.
+
+Large print layout
+W|Reading copy in twenty-point type|Increase the line spacing and shorten the text measure. Check the enlarged booklet against the low-vision layout specification.
+W|Page breaks after enlarging|Headings now wrap with the longer large-print lines. Reflow the text at the approved type size while preserving the section order.
+M|The printed paragraphs are crowded|Could we leave a little more space between those enlarged lines? The second heading splits across pages in my reading copy.
+W|Large-type legibility review|Set a modest line length for the enlarged edition. Use consistent spacing around headings on the print page.
+
+Flood gauge calibration
+W|Staff gauge against a surveyed mark|Measure the offset from the bridge datum to the river gauge zero. Correct the logged stage after the mounting post slipped.
+W|A constant error in stream height|The sensor and painted staff track changes together but disagree by twelve centimeters. Resurvey the gauge reference before editing the record.
+M|Both traces follow the storm|There is still a handspan between the staff reading and our logger. Can we check the bridge benchmark before correcting the stage?
+W|Elevation reference for river monitoring|Document the vertical datum, surveyed zero and post position during each gauge inspection.
+
+Rain drum repair
+W|Tipping bucket calibration|Deliver a measured volume slowly into the rain collector. Count tips and adjust the stop screws until each bucket holds the correct amount.
+W|The gauge misses light showers|Clean the funnel and check the tipping mechanism for friction. A measured drip test should trigger both buckets at the same volume.
+M|Left side hesitates|Can we clean the little pivot and run an exact liter through the funnel again? The last few tips never registered on that side.
+W|Pulse logging for a tipping rain gauge|Compare counted switch closures with a controlled water volume and the collector opening area.
+
+Garden irrigation invoices
+W|Auditing summer irrigation charges|Match each landscape contractor invoice to the approved service visit and the billed labor rate. Mark duplicate charges before payment.
+W|Watering contract payment review|The monthly bill includes two identical service dates. Check the purchase order and authorize only the completed visits.
+M|Tuesday appears on both bills|Could you confirm which watering visit we actually received? I need the duplicate line removed before accounts can pay the landscaper.
+W|Contractor service ledger|Reconcile invoice dates, approved visits and labor hours for the irrigation contract.
+
+Drip emitter layout
+W|Balancing the long drip row|Measure emitter discharge at the first and last tomato plant. The far end loses pressure along the narrow lateral tube.
+W|Choosing compensated emitters|A long sloped bed needs stable flow despite pressure variation. Compare output volumes collected over ten minutes at each outlet.
+M|Last plants stayed dry|Can we time a cup under the first and last drippers again? The lower bed should receive the same flow all along the row.
+W|Lateral line sizing|Size irrigation tubing to limit friction losses and maintain a uniform rate across drip emitters.

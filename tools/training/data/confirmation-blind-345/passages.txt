@@ -1,0 +1,167 @@
+Bowling league handicaps
+House rules|Subtract the bowler's average from the league base, take ninety percent of the difference and drop the fractional pin.
+Standing sheet|The scratch tally and the handicap pins have separate columns. The adjusted series decides this week's standings.
+ES|Hoja de la liga|Para calcular la ventaja de cada jugador se usa su promedio anterior, no los puntos del partido de esta noche.
+Could you check the team standings? I added the allowance to each game but the secretary applied it to the three-game scratch total instead.
+FR|Tu peux vérifier mon calcul pour la ligue ? Je n'arrive pas au même total après avoir ajouté les quilles de handicap à notre série.
+
+Bowling lane oil
+Reading the arrows|A dry outside board makes the ball turn earlier. The lane sheet marks where the conditioner stops.
+Practice shots|Record the breakpoint on the oily lane before shifting the starting board. Watch the hook on the last third.
+PT|Trajeto da bola|A faixa de óleo na pista muda o ponto em que a bola começa a curvar. Marque a tábua onde ela sai do óleo.
+Our ball hooked too soon after the lanes were dressed. Can you compare where it left the oil with the arrows on the practice sheet?
+ES|¿En qué tabla empezó el giro durante el entrenamiento? Quiero ajustar mi línea de tiro al nuevo patrón de aceite de la pista.
+
+Ballet shoe fitting
+Fitting appointment|When the dancer stands on pointe, the toes should share the load inside the box. Check for sinking and pinching.
+Width comparison|Compare the tapered toe box with the square one under load. The fitter will check the shank against the arch.
+FR|Essayage|Vérifier la largeur du boîtier de la pointe et le soutien de la semelle quand la danseuse monte sur les orteils.
+The new pair pinches my little toe on pointe. Which box shape did the fitter suggest before we order the next size?
+PT|A sapatilha de ponta aperta meus dedos quando subo. Podemos comparar a largura da caixa e o apoio do arco na prova?
+
+Dance studio flooring
+Installation plan|Let the rolled vinyl relax before laying the dance floor. Butt the edges together and tape the seam.
+Seam inspection|A raised strip between two rolls catches a dancer's foot. Clean the joint before replacing the floor tape.
+ES|Suelo de ensayo|Las dos tiras de vinilo de la sala deben quedar al mismo nivel. Volver a pegar la junta que se levanta.
+There is a lip where the black vinyl rolls meet in studio B. Can you bring the seam tape before rehearsal starts?
+FR|Le ruban se décolle entre deux lés de vinyle dans la salle de danse. Quelle bande convient pour remettre le joint à plat ?
+
+Pamphlet binding
+Three holes|Fold the signature inside the cover. Take the thread in and out through the three stations along the crease.
+Binding bench|An awl makes the sewing holes through all nested sheets. Tie the two ends around the long stitch inside the fold.
+PT|Costura do livreto|Fure o papel na dobra e passe a linha pelos três furos. O nó fica no centro do caderno.
+The little book opens nicely but the center stitch is loose. Can you check my thread path through the three holes before I tie it?
+ES|Se me aflojó el cuadernillo en el pliegue. ¿Puedes revisar cómo paso el hilo por los tres agujeros de la cubierta?
+
+Library shelf relabeling
+Shelf order|Read the class number first, then the letters and decimal on the spine. File the updated copy between its neighbors.
+Label queue|The catalog export identifies books with obsolete call numbers. Print replacement spine labels before reshelving.
+FR|Cotes à corriger|Imprimer la nouvelle étiquette de cote pour le dos de chaque livre, puis vérifier sa position sur le rayonnage.
+The catalog numbers changed for the travel shelves. Which books need fresh spine stickers before we put them back in order?
+PT|Mudaram as cotas dos livros de viagem. Preciso da lista para trocar as etiquetas nas lombadas e colocá-los na prateleira certa.
+
+Scarf dye lightfastness
+Window exposure|Cover half of each dyed scarf swatch and leave the other half in daylight. Compare the two halves after a week.
+Color record|The blue wool scale assigns a fading grade. Keep an unexposed strip beside the sunlit fabric for the photograph.
+ES|Ensayo de luz|Tapar media muestra del pañuelo teñido. Comparar el color de la parte expuesta al sol con la parte protegida.
+One end of the dyed scarf looks pale after sitting in the window. Did we save a covered swatch so I can grade the fading?
+FR|Le foulard teint pâlit près de la fenêtre. As-tu encore le morceau resté dans le noir pour noter sa tenue à la lumière ?
+
+Woven placemat sizing
+Loom worksheet|Measure the warp length on the loom and again after wet finishing. Leave room for take-up and shrinkage on the placemats.
+Finished dimensions|The cotton sample narrowed after washing. Use the washed width to work out the warp ends for the dinner mats.
+PT|Medidas da trama|Meça o jogo americano depois de lavar a amostra de algodão. A largura no tear não é a largura final.
+The first placemat is too small for the plate after washing. How much extra warp should I allow for the rest of the set?
+ES|El mantel individual de algodón encogió al lavarlo. ¿Cuánto margen de urdimbre añadimos en el telar para el siguiente?
+
+Model railway turnout
+Polarity diagram|The metal frog at the turnout must switch polarity with the point blades. Check which rail feeds it in each position.
+Dead section|A short wheelbase locomotive stalls on the turnout frog. Measure continuity from the frog wire to the selected stock rail.
+FR|Aiguillage|La polarité du cœur métallique doit s'inverser quand l'aiguille change de position. Contrôler le fil au multimètre.
+Our little engine stops on the crossing point only when the switch is thrown left. Can you check the polarity on that metal frog?
+PT|A locomotiva para no coração metálico do desvio quando mudamos a agulha. Qual fio deve inverter a polaridade?
+
+Model railway scenery
+Track bed sample|Brush fine stone between the sleepers, clear the railheads and wet the ballast before adding diluted glue.
+Scenery workshop|A dropper spreads adhesive without moving the loose gravel. The dry sample should look like crushed rock between the ties.
+ES|Grava de la maqueta|Repartir el balasto entre las traviesas y fijarlo con cola diluida, sin cubrir la cara superior del carril.
+The gravel on our display track washes away when I add glue. What did you wet the ballast with before fixing it between the ties?
+FR|Le gravier bouge entre les traverses de la maquette. Comment humidifier le ballast avant de déposer la colle diluée ?
+
+Bass clarinet reeds
+Reed cabinet|Compare the bass clarinet reed strengths on the same mouthpiece. Start softly on a low note and listen for response.
+Practice log|A reed that is too hard makes the low register slow to speak. Mark the responsive reeds so they can rotate through the case.
+PT|Palhetas em teste|No clarinete baixo, experimente a mesma nota grave com palhetas de durezas diferentes para comparar a resposta.
+The lowest note takes too much air on my new bass clarinet reed. Which strength responded quickly on this mouthpiece last rehearsal?
+ES|La nota grave del clarinete bajo tarda en salir. ¿Qué dureza de caña respondió mejor con esta boquilla?
+
+Marching band drill
+Dot chart|Each set gives steps from the yard line and the front hash. Mark the performer's assigned dot on the field diagram.
+Between sets|Count the steps between the two field positions. Rehearse the diagonal path over eight counts before adding the music.
+FR|Placement sur le terrain|Reporter le repère du musicien par rapport à la ligne du terrain. Huit temps séparent les deux positions de la formation.
+My spot for set nine seems one step inside the yard line. Could you check the dot sheet before we practice the eight-count transition?
+PT|No desenho da formação, meu lugar fica a quantos passos da linha do campo? Preciso marcar o percurso até a posição seguinte.
+
+Espresso grind adjustment
+Dialing in|Keep the coffee dose constant and record the shot time. Move the burrs slightly finer if the water runs through too quickly.
+Shot log|Weigh the liquid in the cup and note the grinder setting. Compare two extractions using the same basket and beans.
+ES|Ajuste del molino|Mantén la dosis de café y pesa la bebida obtenida. Si el espresso sale demasiado rápido, prueba una molienda más fina.
+Today's espresso reached the target weight ten seconds early. Which way should I move the grinder dial for the next test shot?
+FR|Avec la même dose de café, notre espresso coule trop vite. Peux-tu retrouver le réglage des meules dans le carnet d'extraction ?
+
+Milk pouring practice
+Pitcher exercise|Start the tulip with the spout close to the crema. Push successive white circles together and pull through the center.
+Texture check|Fine, glossy microfoam moves with the milk when the jug is swirled. Large bubbles prevent a clean pattern during the pour.
+PT|Desenho na xícara|Aproxime o bico da leiteira da superfície. Deposite círculos de microespuma e atravesse o desenho para formar a tulipa.
+My practice tulip disappears under the brown surface instead of floating. Can you watch how high I hold the milk pitcher when I pour?
+ES|La figura de leche se hunde en vez de quedar sobre el café. ¿A qué altura pongo la jarra para dibujar con la microespuma?
+
+Mural salt removal
+Surface survey|The white crystals on the fresco return as moisture evaporates. Map the salt bloom before testing a damp compress.
+Poultice trial|A cellulose pad draws soluble salts from the painted wall. Compare conductivity of successive extraction pads.
+FR|Sels en surface|Mesurer la conductivité des compresses successives pour suivre l'extraction des sels du mur peint.
+The white bloom is back on the courtyard fresco. Can we compare the salt readings from the last two poultices before repeating the treatment?
+PT|Voltaram os cristais brancos à pintura mural. Você guardou as leituras de condutividade das compressas usadas para retirar os sais?
+
+Mural plaster attachment
+Sounding map|Light tapping reveals hollow areas where the painted plaster has separated from the masonry. Mark the detached pockets for repair.
+Repair record|Inject compatible lime grout behind loose plaster through an existing gap. Support the surface until the bedding sets.
+ES|Reparación del soporte|Marcar las zonas de enlucido que suenan huecas y rellenar el espacio detrás del yeso suelto con una lechada compatible.
+A patch above the doorway sounds hollow and moves slightly. Which points on the sounding map need grout behind the plaster?
+FR|La couche d'enduit bouge et sonne creux au-dessus de la porte. Où faut-il injecter le coulis derrière la partie décollée ?
+
+Indoor bulb forcing
+Chilling calendar|Count back from the desired bloom date. The spring bulbs need a cold rooting period before the pots move into a warm room.
+Potting dates|Label each hyacinth pot with its first day in cold storage. Check root development before bringing the bulbs into light.
+PT|Floração programada|As anotações indicam quando cada vaso de jacintos entrou no frio. Só leve os bulbos ao calor depois do enraizamento.
+We want the hyacinths in flower for the February display. When should this batch leave the refrigerator if the roots are showing?
+ES|Queremos los jacintos en flor para febrero. ¿Cuándo sacamos las macetas del frío después de que los bulbos hayan echado raíces?
+
+Indoor fungus gnats
+Pot inspection|Small dark flies rise from damp houseplant soil. Yellow sticky cards count the adults while a potato slice reveals larvae.
+Watering changes|Let the surface of the potting mix dry between waterings. Track the number of fungus gnats caught on each card.
+FR|Moucherons du terreau|Placer des plaquettes jaunes près des pots pour compter les adultes et observer les larves dans la terre humide.
+We keep seeing little flies every time we water the office plants. Did the yellow traps catch fewer after the soil surface dried?
+PT|As mosquinhas levantam voo quando regamos as plantas. Quantos adultos ficaram presos nos cartões amarelos depois de secar o substrato?
+
+Tactile crossing paving
+Crossing detail|The raised warning domes mark the transition from sidewalk to roadway. Check the detectable strip across the curb ramp.
+Site walk|Trace the approach to the pedestrian crossing with a cane. Verify the tactile warning surface is at the edge of the street.
+ES|Cruce peatonal|La franja de botones en relieve advierte del borde de la calzada. Revisar su posición a lo ancho de la rampa de la acera.
+The sidewalk rebuild has reached the crossing. Can you mark where the detectable warning tiles belong before the curb ramp is poured?
+FR|Sur le trottoir neuf, où placer les dalles à plots pour avertir les piétons de la limite de la chaussée ?
+
+Braille exhibit labels
+Embossing proof|Inspect the spacing and height of the raised dots on the museum caption. A flattened dot can change the braille character.
+Label plates|Place a braille sample beside the display case and have a reader check the embossed caption before ordering the full set.
+PT|Legenda em braile|Verificar o relevo e a distância entre os pontos na plaquinha do museu antes de aprovar a gravação das outras legendas.
+The proof for the exhibit caption has a shallow dot in the last cell. Could a braille reader check the plate before we emboss the rest?
+ES|En la etiqueta de la vitrina hay un punto de braille casi plano. ¿Puede alguien leer la placa de prueba antes de encargar las demás?
+
+Bicycle wheel truing
+Truing stand|The rim moves toward the indicator once per revolution. Adjust opposing spoke tensions in small increments to remove the lateral wobble.
+Wheel notes|Mark the high spot and compare spoke tension on either side. Recheck the clearance as the wheel turns in the stand.
+FR|Dévoilage|Repérer le décalage latéral de la jante et équilibrer la tension des rayons. Vérifier le passage devant le témoin du pied de centrage.
+The rim brushes the left indicator at the chalk mark. Which spokes did we tighten on the stand to straighten that section?
+PT|A roda toca o indicador de um lado da bancada. Quais raios ajustamos perto da marca para tirar o desvio lateral do aro?
+
+Bicycle saddle fit
+Fitting sheet|Record saddle height from the crank center and the fore-aft position on the rails. Compare knee extension at the bottom of the stroke.
+Rider follow-up|Slide the seat slightly forward and note the change in reach. Photograph the pedaling position before tightening the clamp.
+ES|Posición del sillín|Anotar la altura del sillín y su retroceso en los raíles. Comparar el ángulo de la rodilla cuando el pedal baja.
+After the fit session I'm reaching too far at the bottom of each pedal stroke. What seat height and setback did we record for me?
+FR|J'ai la jambe trop tendue en bas du pédalage. Peux-tu retrouver la hauteur et le recul de selle notés pendant mon réglage ?
+
+Poetry end-word pattern
+Sestina worksheet|List the six end words from the first stanza. The next stanza repeats them in a prescribed rearranged order.
+Revision margin|Compare the final words in each six-line stanza against the rotation chart. Work all six into the closing three lines.
+PT|Ordem das palavras|Na sextina, as seis palavras finais reaparecem noutra ordem em cada estrofe. Confira também os três versos de fecho.
+I think I repeated the last two end words in the wrong places in stanza four. Could you check my sestina against the rotation?
+ES|En la cuarta estrofa de mi sextina creo que invertí dos palabras finales. ¿Coinciden con el orden de repetición previsto?
+
+Poetry meter reading
+Scansion key|Mark unstressed and stressed syllables before drawing the foot divisions. Read the opening line aloud to test an initial reversal.
+Reading rehearsal|The sonnet usually moves in five iambs. Circle the places where a trochee breaks the beat and changes the emphasis.
+FR|Lecture du vers|Marquer les syllabes faibles et fortes du sonnet puis séparer les pieds. Repérer où l'accent renverse le rythme attendu.
+My oral reading loses the beat in the first line of the sonnet. Can we mark the stresses and see whether the first foot is reversed?
+PT|No primeiro verso do soneto não consigo ouvir os cinco pés. Podemos assinalar as sílabas fortes para ensaiar a leitura em voz alta?

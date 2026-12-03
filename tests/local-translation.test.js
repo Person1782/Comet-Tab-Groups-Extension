@@ -39,14 +39,22 @@ test('an unavailable translation resource preserves the original excerpts and ba
   assert.equal(attempts,1);
 });
 
-test('a confidently detected Portuguese page retains its wording for the multilingual encoder', async () => {
-  const vm=require('node:vm'), fs=require('node:fs');
-  const context=vm.createContext({chrome:{i18n:{detectLanguage:async()=>({isReliable:true,languages:[{language:'pt',percentage:100}]})}}});
-  vm.runInContext(fs.readFileSync(require.resolve('../local-translation.js'),'utf8'),context);
-  let calls=0;
-  const language=context.LocalTabLanguage.create({convert: async () => { ++calls; return ['wrong language']; }});
-  const tab={url:'https://colegio.example.test',title:'Pesquisa',pageContent:'O que podemos fazer para comparar os dados para a pesquisa?'};
-  const result=await language.prepare([tab]);
-  assert.equal(calls,0);
-  assert.equal(result[0],tab);
+test('Portuguese excerpts are translated locally and a different detected language is preserved', async () => {
+  const vm = require('node:vm'), fs = require('node:fs');
+  let code = 'pt-BR';
+  const detectLanguage = async () => ({isReliable:true, languages:[{language:code, percentage:100}]});
+  const context = vm.createContext({chrome:{i18n:{detectLanguage}}});
+  vm.runInContext(fs.readFileSync(require.resolve('../local-translation.js'), 'utf8'), context);
+  const languages = [];
+  const prepare = () => context.LocalTabLanguage.create({convert: async (lang, rows) => {
+    languages.push(lang);
+    return rows.map(() => 'Comparing the measured dose.');
+  }});
+  const tab = {url:'https://reading.test/notes', title:'Pesquisa', pageContent:'Como comparar os dados da pesquisa?'};
+  const result = await prepare().prepare([tab]);
+  assert.equal(result[0].pageContent, 'Comparing the measured dose.');
+  assert.equal(result[0].title, tab.title);
+  code = 'it';
+  assert.equal((await prepare().prepare([tab]))[0], tab);
+  assert.deepEqual(languages, ['pt']);
 });

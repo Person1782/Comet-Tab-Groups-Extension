@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { mkdtemp, rm } = require('node:fs/promises');
+const { mkdtemp, readFile, rm } = require('node:fs/promises');
+const { execFileSync } = require('node:child_process');
+const https = require('node:https');
 const os = require('node:os');
 const path = require('node:path');
 const { setTimeout: wait } = require('node:timers/promises');
@@ -8,7 +10,7 @@ const { chromium, expect } = require('playwright/test');
 
 // Real MV3 worker, model, tab activation events, and native tab groups. The
 // local fixture router serves all page content while the browser is offline.
-async function withOfflineBrowser(run) {
+async function withOfflineBrowser(run, localPort) {
   const profile = await mkdtemp(path.join(os.tmpdir(), 'comet-offline-sort-'));
   const extension = path.resolve(__dirname, '..');
   let context;
@@ -18,7 +20,9 @@ async function withOfflineBrowser(run) {
         ? { executablePath: process.env.TAB_ARCHIVE_BROWSER_EXECUTABLE }
         : { channel: 'chromium' }),
       headless: true,
-      args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`]
+      args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`,
+        '--no-proxy-server', '--host-resolver-rules=MAP mail.google.com 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1',
+        ...(localPort ? ['--ignore-certificate-errors'] : [])]
     });
     let worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
     const panelUrl = new URL('sidebar.html', worker.url()).href;
@@ -29,10 +33,11 @@ async function withOfflineBrowser(run) {
     };
     const documents = new Map();
     await context.route(/^https:\/\//, (route) => {
+      if (localPort && new URL(route.request().url()).port === String(localPort)) return route.continue();
       const html = documents.get(route.request().url());
       return html ? route.fulfill({contentType: 'text/html; charset=utf-8', body: html}) : route.abort();
     });
-    await context.setOffline(true);
+    await context.setOffline(!localPort);
 
     const addTab = async (windowId, host, title, fixtureUrl, body = '') => {
       const url = fixtureUrl || `https://${host}.example.test/${documents.size + 1}`;
@@ -347,6 +352,75 @@ test('groups an open Gmail research thread with medical physics and keeps the ma
   });
 });
 
+test('one click reads a discarded background Gmail thread and reference without switching away from the sidebar', {timeout: 100000}, async t => {
+  // Chromium replaces the renderer when discarding a tab. Serve its restored
+  // document on loopback before DevTools has attached to the new renderer.
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'comet-discard-fixture-'));
+  t.after(() => rm(directory, {recursive:true, force:true}));
+  const key = path.join(directory, 'key.pem');
+  const cert = path.join(directory, 'cert.pem');
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost',
+    '-keyout', key, '-out', cert], {stdio:'ignore'});
+  const fixtures = new Map();
+  const server = https.createServer({key:await readFile(key), cert:await readFile(cert)}, (req, res) => {
+    const body = fixtures.get(req.url);
+    res.writeHead(body ? 200 : 404, {'Content-Type':'text/html; charset=utf-8'});
+    res.end(body || '');
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const port = server.address().port;
+  await withOfflineBrowser(async ({worker, openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const sort = panel.getByRole('button', {name: 'Sort all tabs'});
+    await expect(sort).toBeEnabled();
+    const base = `https://mail.google.com:${port}/mail/u/0/`;
+    const title = 'Following up – student@example.invalid – Gmail';
+    const body = '<main><h2 class="hP">Following up</h2><div class="a3s"></div></main>' +
+      '<script>setTimeout(() => { document.querySelector(".a3s").textContent = ' +
+      '"Can we compare the absorbed dose in liver and tumor tissue? The Y-90 microsphere study needs the MIRD dosimetry estimates and the Monte Carlo phantom simulation."; }, 600)</script>';
+    fixtures.set('/mail/u/0/', '<title>' + title + '</title>' + body);
+    const email = await addTab(windowId, 'mail', title, base + '#inbox/FictionalThread', body);
+    const reference = await addTab(windowId, 'library', 'Simulation notes', undefined,
+      '<main>Medical physics research. Calculate absorbed dose in a liver phantom for a Y-90 radioembolization Monte Carlo simulation.</main>');
+    const guideBody = '<main>Yttrium-90 microsphere dosimetry. Validate MIRD absorbed dose in tumor and liver tissue for radiation treatment.</main>';
+    fixtures.set('/manual', '<title>Technical guide</title>' + guideBody);
+    const guide = await addTab(windowId, 'lab', 'Technical guide', `https://127.0.0.1:${port}/manual`, guideBody);
+    const unrelated = await addTab(windowId, 'portal', 'Appointment confirmation', undefined,
+      '<main>The eye clinic moved your appointment. Please bring your insurance card to the front desk.</main>');
+    const [medical, sleeping, sleepingGuide, focused] = await worker.evaluate(async ({windowId, email, reference, guide}) => {
+      const medical = await chrome.tabs.group({tabIds:[reference]});
+      await chrome.tabGroups.update(medical, {title:'Medical Physics', color:'blue'});
+      const [active] = await chrome.tabs.query({windowId,active:true});
+      return [medical, await chrome.tabs.discard(email), await chrome.tabs.discard(guide), active.id];
+    }, {windowId, email, reference, guide});
+    assert.ok(sleeping.discarded && sleepingGuide.discarded);
+    await worker.evaluate(() => {
+      const method = ProjectModel.planAsync ? 'planAsync' : 'plan';
+      const plan = ProjectModel[method];
+      ProjectModel[method] = input => {
+        globalThis.testExcerpts = new Map(input.tabs.map(tab => [tab.id, tab.pageContent]));
+        return plan.call(ProjectModel, input);
+      };
+    });
+    await sort.click();
+    await expect(sort).toBeEnabled({timeout: 45000});
+    const [thread, document, clinic] = await memberships([sleeping.id, sleepingGuide.id, unrelated]);
+    const [mailText, guideText] = await worker.evaluate(ids => ids.map(id => testExcerpts.get(id)), [sleeping.id, sleepingGuide.id]);
+    assert.match(mailText, /MIRD dosimetry estimates/);
+    assert.match(guideText, /Validate MIRD absorbed dose/);
+    assert.equal(thread.id, medical, 'the previously discarded thread joins its existing medical group');
+    assert.equal(document.id, medical, 'the generic-title reference contributes its restored body');
+    assert.notEqual(clinic.id, medical);
+    const [focusAfter, mailAfter] = await worker.evaluate(async ({windowId, thread}) =>
+      [(await chrome.tabs.query({windowId,active:true}))[0].id, await chrome.tabs.get(thread)], {windowId,thread:sleeping.id});
+    assert.equal(focusAfter, focused);
+    assert.equal(mailAfter.discarded, false);
+    assert.equal(mailAfter.active, false);
+  }, port);
+});
+
 test('a Spanish research conversation joins its English simulation reference on one offline click', {timeout: 100000}, async () => {
   await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
     const panel = await openPanel();
@@ -399,5 +473,66 @@ test('art market inventory and a school yearbook get separate native groups on t
     assert.notEqual(inventory.id,portraits.id);
     assert.notEqual(inventory.name.toLowerCase(),portraits.name.toLowerCase());
     assert.equal(mailbox.id,-1);
+  });
+});
+
+test('the sidebar refresh icon completes a visible turn and respects reduced motion', async () => {
+  await withOfflineBrowser(async ({openPanel}) => {
+    const panel = await openPanel();
+    await panel.setViewportSize({width:350,height:700});
+    const refresh = panel.getByRole('button', {name:'Refresh saved groups'});
+    await expect(refresh).toBeEnabled();
+    await panel.emulateMedia({reducedMotion:'no-preference'});
+    const completed = await refresh.evaluate(async (button) => {
+      button.click();
+      const [spin] = button.querySelector('svg').getAnimations();
+      if (!spin) return false;
+      await spin.finished;
+      return spin.effect.getComputedTiming().iterations >= 1 && !button.disabled;
+    });
+    assert.equal(completed, true);
+    await panel.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await refresh.evaluate((button) => {
+      button.click();
+      return button.querySelector('svg').getAnimations().length;
+    }), 0);
+    const footer = panel.getByRole('contentinfo');
+    await expect(footer).toContainText('Made by Rishab Manas');
+    await expect(footer.getByRole('link')).toHaveAttribute('href','https://github.com/Person1782');
+    const rect = await footer.boundingBox();
+    assert.equal(Math.round(rect.y + rect.height), 700);
+  });
+});
+
+test('a second click corrects a generated Gmail placement when the body becomes available', {timeout:120000}, async () => {
+  await withOfflineBrowser(async ({worker,context,openPanel,addTab,memberships}) => {
+    const panel = await openPanel();
+    const window = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const sort = panel.getByRole('button',{name:'Sort all tabs'});
+    const url = 'https://mail.google.com/mail/u/0/#inbox/abcdef1234567890';
+    const mail = await addTab(window,'mail','Follow up – Gmail',url,'<main role="main"><h2 class="hP">Follow up</h2></main>');
+    const shopping = await addTab(window,'store','Canvas bag order',undefined,'<article>Cotton tote bags for the club fundraiser. View the shipping estimate and checkout.</article>');
+    const handbook = await addTab(window,'library','Y-90 dosimetry handbook',undefined,'<article>Compare tumor and healthy liver absorbed dose for Y-90 radioembolization using the MIRD model.</article>');
+    const simulation = await addTab(window,'lab','Monte Carlo dose simulation',undefined,'<article>Compute absorbed dose in a liver phantom with yttrium-90 microspheres. Validate the simulation against the MIRD equation.</article>');
+    const target = await worker.evaluate(async ({mail,shopping,handbook,simulation})=>{
+      const target=await chrome.tabs.group({tabIds:[handbook,simulation]});
+      await chrome.tabGroups.update(target,{title:'Medical Physics',color:'blue'});
+      // Reproduce an older incorrect placement using the normal ownership writes.
+      const actual=ProjectModel.planAsync;
+      ProjectModel.planAsync=async()=>{ProjectModel.planAsync=actual;return [mail,shopping].map(tabId=>({tabId,project:'Shopping',subject:true}));};
+      return target;
+    },{mail,shopping,handbook,simulation});
+    await sort.click(); await expect(sort).toBeEnabled({timeout:45000});
+    const [old,sibling]=await memberships([mail,shopping]);
+    assert.equal(old.name,'Shopping');assert.equal(old.id,sibling.id);
+    await context.pages().find(tab=>tab.url()===url).evaluate(()=>{
+      const message=document.createElement('div');message.className='adn';message.setAttribute('data-message-id','msg-f:42');
+      message.innerHTML='<div class="a3s aiL">For our Y-90 medical physics simulation, compare the absorbed dose in the tumor and healthy liver. Please send the MIRD dosimetry table for our Monte Carlo phantom study.</div>';
+      document.querySelector('main').append(message);
+    });
+    await sort.click(); await expect(sort).toBeEnabled({timeout:65000});
+    const [fixed,still]=await memberships([mail,shopping]);
+    assert.equal(fixed.id,target,'the native local verifier can change the previous individual assignment');
+    assert.equal(still.id,old.id);
   });
 });

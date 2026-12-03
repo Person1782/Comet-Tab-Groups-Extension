@@ -1,0 +1,797 @@
+{
+  "method": "first-click native input and score replay of the packaged project planner",
+  "mode": "Original window order, translated tabs and native encoder Float32 values captured in a cold, offline headless Chromium worker. Exact ordered native verifier values reused only when both current peer requests and cached key ancestry match; changed original peer batches scored by the packaged native verifier.",
+  "banks": {},
+  "input_sha256": "a9a6fb9669efe8af7d55b981d236d2a0f13f6b5daf4293f32076952ebcc62224",
+  "window_ids_sha256": "000b41ed3c81265ca59530cc350f3de0458324c13be38819042ab70846e2641b",
+  "assetSignature": "3c787a61f850c5c915eeb6d5743ab462aeeed3e3b6155e5ae331acf49118da08",
+  "runtime_sha256": {
+    "background.js": "d0a54de99b8f0c9a1cb021f7f9d752b556106e5227712538870347c9b77fe5cb",
+    "concrete-projects.js": "b120478ce6c00b3c17729154e8e44f804360f6fd20de49cd76db349a65ab63b6",
+    "group-titles.js": "b91392ef6b64e71eb838f6a79c568e46bdcdee2d894c9d4fad4c3757d68e07a2",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "local-translation.js": "b5f0a8b524864c688bfee723c77e23be6171539e4057b77e320151aadc168e32",
+    "manifest.json": "07b640f82e0a6a5d57fda4cf52b5cfd0f0eeb3435c95518c1d5f58dac0eea8e6",
+    "page-content.js": "271bd3b421859ef1d947b53df745034a778675728f9c4158e6beddae6afd50d5",
+    "project-model.js": "e176b738a52ed3528fa4c75455205aa52358bdee41a1014111e07f3c4b2d1733",
+    "project-sorter.js": "eba2d9dad7bbf11d14c57392a6faaa3bac441b6762c9a6857456cbb92e3bc6d6",
+    "qwen-adapter.js": "97b58c097e3ad6ed74aa493dc8d61de4cf7477abdb413f436193c0ae09d588ec",
+    "qwen-client.js": "305c1edcd5ed2d2fc589acf172c0006444c8e3498574427e9efbba1b113e8d7c",
+    "qwen-engine.mjs": "abbaa5a88fcd572f704a83cb90ca98cd93e8733fe1bf87c6f0db6fc7c820a18e",
+    "qwen-offscreen.html": "f4c598993291a4fd20bf04d1bb57aa0156046337728da0731dcd93763785a07d",
+    "qwen-offscreen.js": "862d2c1f559a0a67bcbbd23a20f7b7dfe71e50ef620286d45f4edabfd1dd5c7e",
+    "vendor/bergamot/engine.wasm": "95a2b58dd6773bf1b3f345d71f9149928b9f75f4ec9c9064c0b3e42c298671b2",
+    "vendor/bergamot/lex.50.50.esen.s2t.bin": "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969",
+    "vendor/bergamot/lex.50.50.fren.s2t.bin": "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea",
+    "vendor/bergamot/lex.50.50.pten.s2t.bin": "702d9b09fbc020168998bb81afc927e74262f5a1455e9b443608a5d8efa4b52d",
+    "vendor/bergamot/model.esen.intgemm.alphas.bin": "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0",
+    "vendor/bergamot/model.fren.intgemm.alphas.bin": "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09",
+    "vendor/bergamot/model.pten.intgemm.alphas.bin": "b4a1fd101f59ca258bfb051a3a4e5762497b9f91d7e74f28b7a2d68dc075f8fa",
+    "vendor/bergamot/runtime.js": "95a537e4518db149fe31eda25fb80ab5a7a1a4717a2044782cf237188f5bc22a",
+    "vendor/bergamot/vocab.esen.spm": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845",
+    "vendor/bergamot/vocab.fren.spm": "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a",
+    "vendor/bergamot/vocab.pten.spm": "2326a27577b5ffa0b822c55fe850986961728097521de35fcc186f7d6dce72d4",
+    "vendor/e5/model-part1.bin": "737dbc67ce5d8d10076d4375d5ce46812fbe5a8bbe743e5b44a7d021966aa9e3",
+    "vendor/e5/model-part2.bin": "d45508c56cfc26b39f8adf8b94538525b13c6fffa6162dd5caebf1a9f3bec53c",
+    "vendor/e5/secondary.js": "f051565cf2be84ede479fb317b0b21dc19711bdd613434fc747feff0e81f4fa1",
+    "vendor/e5/tokenizer.js": "625d00b7830ab0345c076457ea593b80e63babd2aa7a0a7c53637e14af5b9c78",
+    "vendor/e5/tokenizer.json": "24845927c35eb41a075cf0a3fb8a7a0f81e7a8518c9e01dafdf7c90deac679c3",
+    "vendor/minilm/model_quantized.onnx": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+    "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-concrete.js": "5cd229921b2f5b1be7f36924b50414119b807b7b86f5d2a792ed2cb87c5055c8",
+    "vendor/minilm/purpose-contrast.js": "05ec10562bad0a735a35c6cc7eff40bf63b328e7c7b807b5ad7eb89708a5bb7d",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-mail-groups.js": "075144bfe4bc50485014838fc29f447415c9e119cde87ae02429a45cf5d9ceec",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+    "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "vendor/qwen/ort-wasm-simd-threaded.asyncify.wasm": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+    "vendor/qwen/ort.webgpu.bundle.min.mjs": "c90275ffcd0e74e8929f527840ce9339399bfd45f11a74887e4b81a893907b70",
+    "vendor/qwen/rank-01.bin": "5791c05c1f911fa5fcef205da279d1b7d30c8bd75eea030aa62f786d0268ccae",
+    "vendor/qwen/rank-02.bin": "f6ec1b49d5a467ad18424f058a11af90d0e1f7c2263ab970cafe0f6ee504fd0b",
+    "vendor/qwen/rank-03.bin": "68b98187fd87616ed71177276dcedfb87ae322702d277f120e18c6021a117297",
+    "vendor/qwen/rank-04.bin": "39992693af35dbd6a8638449ee712086116aa2cdf2cb7b832a3c45e99caa0375",
+    "vendor/qwen/rank-05.bin": "ee0e3f519553690ee567830a59d538c337eacd6a1786860f69514bb8948fcda4",
+    "vendor/qwen/rank-06.bin": "7761d60839ec6554c8ce006a4b8c006a8fc7791fecd367f96db60a7da147b32f",
+    "vendor/qwen/rank-07.bin": "6789eaf997002d101df16abe0dfcce138c79e0ec03140960381bbe6e12e673fb",
+    "vendor/qwen/rank-08.bin": "41f2289d9f51572fea6aae4df3dc1850bb486d759a664945c18e60d2cf366a3c",
+    "vendor/qwen/rank-09.bin": "0d07f6e8eb7268e296a199af80535bea363583ec17993020df0dcb0e295662bb",
+    "vendor/qwen/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "worker.js": "507d929ba601967baa762a955a1f6f56a5a1f0aa2f1fa92e686e219545065980"
+  },
+  "browserVersion": "159.0.8154.6",
+  "families": {
+    "web": {
+      "windows": 12,
+      "allPairs": {
+        "tp": 36,
+        "fp": 4,
+        "fn": 0,
+        "tn": 296,
+        "tabs": 96,
+        "duplicate_proposals": 0,
+        "exact": 11,
+        "micro_precision": 0.9,
+        "micro_recall": 1,
+        "micro_f1": 0.947368
+      },
+      "emailToReferencePairs": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tabs": 96,
+        "duplicate_proposals": 0,
+        "exact": 12,
+        "micro_precision": 0,
+        "micro_recall": 0,
+        "micro_f1": 0
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 96,
+          "relatedTabs": 72,
+          "withCorrectCompanion": 72,
+          "groupedTabs": 72,
+          "withUnrelatedCompanion": 4,
+          "withOnlyCorrectCompanions": 68,
+          "withEveryCorrectCompanionOnly": 68
+        },
+        "gmailThreads": {
+          "tabAppearances": 0,
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 0,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 96,
+          "relatedTabs": 72,
+          "withCorrectCompanion": 72,
+          "groupedTabs": 72,
+          "withUnrelatedCompanion": 4,
+          "withOnlyCorrectCompanions": 68,
+          "withEveryCorrectCompanionOnly": 68
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 0,
+          "withUnrelatedCompanion": 0,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        }
+      }
+    },
+    "matched": {
+      "windows": 12,
+      "allPairs": {
+        "tp": 72,
+        "fp": 8,
+        "fn": 0,
+        "tn": 406,
+        "tabs": 114,
+        "duplicate_proposals": 0,
+        "exact": 10,
+        "micro_precision": 0.9,
+        "micro_recall": 1,
+        "micro_f1": 0.947368
+      },
+      "emailToReferencePairs": {
+        "tp": 36,
+        "fp": 3,
+        "fn": 0,
+        "tn": 164,
+        "tabs": 114,
+        "duplicate_proposals": 0,
+        "exact": 10,
+        "micro_precision": 0.923077,
+        "micro_recall": 1,
+        "micro_f1": 0.96
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 114,
+          "relatedTabs": 90,
+          "withCorrectCompanion": 90,
+          "groupedTabs": 93,
+          "withUnrelatedCompanion": 10,
+          "withOnlyCorrectCompanions": 83,
+          "withEveryCorrectCompanionOnly": 83
+        },
+        "gmailThreads": {
+          "tabAppearances": 29,
+          "relatedTabs": 18,
+          "withCorrectCompanion": 18,
+          "groupedTabs": 20,
+          "withUnrelatedCompanion": 3,
+          "withOnlyCorrectCompanions": 17,
+          "withEveryCorrectCompanionOnly": 17
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 85,
+          "relatedTabs": 72,
+          "withCorrectCompanion": 72,
+          "groupedTabs": 73,
+          "withUnrelatedCompanion": 7,
+          "withOnlyCorrectCompanions": 66,
+          "withEveryCorrectCompanionOnly": 66
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 18,
+          "withCorrectCompanion": 18,
+          "groupedTabs": 20,
+          "withUnrelatedCompanion": 2,
+          "withOnlyCorrectCompanions": 18,
+          "withEveryCorrectCompanionOnly": 18
+        }
+      }
+    },
+    "unmatched": {
+      "windows": 12,
+      "allPairs": {
+        "tp": 36,
+        "fp": 6,
+        "fn": 0,
+        "tn": 390,
+        "tabs": 108,
+        "duplicate_proposals": 0,
+        "exact": 10,
+        "micro_precision": 0.857143,
+        "micro_recall": 1,
+        "micro_f1": 0.923077
+      },
+      "emailToReferencePairs": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 136,
+        "tabs": 108,
+        "duplicate_proposals": 0,
+        "exact": 11,
+        "micro_precision": 0,
+        "micro_recall": 0,
+        "micro_f1": 0
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 108,
+          "relatedTabs": 72,
+          "withCorrectCompanion": 72,
+          "groupedTabs": 73,
+          "withUnrelatedCompanion": 7,
+          "withOnlyCorrectCompanions": 66,
+          "withEveryCorrectCompanionOnly": 66
+        },
+        "gmailThreads": {
+          "tabAppearances": 19,
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 1,
+          "withUnrelatedCompanion": 1,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 89,
+          "relatedTabs": 72,
+          "withCorrectCompanion": 72,
+          "groupedTabs": 72,
+          "withUnrelatedCompanion": 6,
+          "withOnlyCorrectCompanions": 66,
+          "withEveryCorrectCompanionOnly": 66
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 0,
+          "withCorrectCompanion": 0,
+          "groupedTabs": 1,
+          "withUnrelatedCompanion": 1,
+          "withOnlyCorrectCompanions": 0,
+          "withEveryCorrectCompanionOnly": 0
+        }
+      }
+    },
+    "mixed": {
+      "windows": 12,
+      "allPairs": {
+        "tp": 71,
+        "fp": 3,
+        "fn": 1,
+        "tn": 525,
+        "tabs": 126,
+        "duplicate_proposals": 0,
+        "exact": 10,
+        "micro_precision": 0.959459,
+        "micro_recall": 0.986111,
+        "micro_f1": 0.972603
+      },
+      "emailToReferencePairs": {
+        "tp": 36,
+        "fp": 1,
+        "fn": 0,
+        "tn": 220,
+        "tabs": 126,
+        "duplicate_proposals": 0,
+        "exact": 11,
+        "micro_precision": 0.972973,
+        "micro_recall": 1,
+        "micro_f1": 0.986301
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 126,
+          "relatedTabs": 90,
+          "withCorrectCompanion": 88,
+          "groupedTabs": 91,
+          "withUnrelatedCompanion": 5,
+          "withOnlyCorrectCompanions": 86,
+          "withEveryCorrectCompanionOnly": 86
+        },
+        "gmailThreads": {
+          "tabAppearances": 34,
+          "relatedTabs": 18,
+          "withCorrectCompanion": 18,
+          "groupedTabs": 19,
+          "withUnrelatedCompanion": 1,
+          "withOnlyCorrectCompanions": 18,
+          "withEveryCorrectCompanionOnly": 18
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 92,
+          "relatedTabs": 72,
+          "withCorrectCompanion": 70,
+          "groupedTabs": 72,
+          "withUnrelatedCompanion": 4,
+          "withOnlyCorrectCompanions": 68,
+          "withEveryCorrectCompanionOnly": 68
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 18,
+          "withCorrectCompanion": 18,
+          "groupedTabs": 19,
+          "withUnrelatedCompanion": 1,
+          "withOnlyCorrectCompanions": 18,
+          "withEveryCorrectCompanionOnly": 18
+        }
+      }
+    }
+  },
+  "perWindow": [
+    {
+      "id": "fifth-01",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-02",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fifth-03",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-04",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fifth-05",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-06",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fifth-07",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-08",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fifth-09",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "fifth-10",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "fifth-11",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fifth-12",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-13",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "fifth-14",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-15",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fifth-16",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 21
+    },
+    {
+      "id": "fifth-17",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-18",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "tn": 47
+    },
+    {
+      "id": "fifth-19",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-20",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fifth-21",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-22",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fifth-23",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-24",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fifth-25",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fifth-26",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-27",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 7,
+      "fn": 0,
+      "tn": 24
+    },
+    {
+      "id": "fifth-28",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-29",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fifth-30",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-31",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "fifth-32",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "tn": 29
+    },
+    {
+      "id": "fifth-33",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-34",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fifth-35",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-36",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fifth-37",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-38",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 38
+    },
+    {
+      "id": "fifth-39",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-40",
+      "tabs": 11,
+      "duplicate_proposals": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 48
+    },
+    {
+      "id": "fifth-41",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "tn": 30
+    },
+    {
+      "id": "fifth-42",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-43",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 4,
+      "fp": 2,
+      "fn": 1,
+      "tn": 38
+    },
+    {
+      "id": "fifth-44",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    },
+    {
+      "id": "fifth-45",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 31
+    },
+    {
+      "id": "fifth-46",
+      "tabs": 9,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    {
+      "id": "fifth-47",
+      "tabs": 10,
+      "duplicate_proposals": 0,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 40
+    },
+    {
+      "id": "fifth-48",
+      "tabs": 8,
+      "duplicate_proposals": 0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25
+    }
+  ],
+  "overall": {
+    "tp": 215,
+    "fp": 21,
+    "fn": 1,
+    "tn": 1617,
+    "tabs": 444,
+    "duplicate_proposals": 0,
+    "exact": 41,
+    "micro_precision": 0.911017,
+    "micro_recall": 0.99537,
+    "micro_f1": 0.951327
+  },
+  "strictMail": {
+    "tp": 72,
+    "fp": 6,
+    "fn": 0,
+    "tn": 520,
+    "tabs": 444,
+    "duplicate_proposals": 0,
+    "exact": 44,
+    "micro_precision": 0.923077,
+    "micro_recall": 1,
+    "micro_f1": 0.96
+  },
+  "exactWindows": 41,
+  "unmatchedEmails": {
+    "grouped": 4,
+    "total": 46
+  },
+  "repeatedClickRegression": "The focused headless browser test in tests/project-browser.cjs verifies that a confirmed sorter-owned Gmail thread moves by itself to Medical Physics when its body becomes readable. These first-pass cases are distinct from that browser interaction.",
+  "verifier": {
+    "requested": 1802,
+    "scored": 1802,
+    "distinct": 1030,
+    "changedCalls": 11,
+    "unscored": 0
+  }
+}

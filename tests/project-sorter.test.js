@@ -27,6 +27,18 @@ async function fixture(tabs, groups, plan, options = {}) {
   return {...h, worker, clearedAlarms, send, sort: () => send('sortNow')};
 }
 
+test('the sort receipt explains when a deeper local comparison falls back', async () => {
+  const model = {texts: () => [], plan: () => [], async planAsync(input, review) {
+    review.fallback = 'incomplete';
+    return input.tabs.map(tab => verdict(tab.id, 'Physics'));
+  }};
+  const h = await fixture([page(1), page(2)], [], model.plan, {model});
+  const result = await h.sort();
+  assert.equal(result.sorted, 2);
+  assert.equal(result.usedBaseline, true);
+  assert.match(result.summary, /smaller local model/);
+});
+
 test('obsolete periodic alarms and browsing events observe usage without reading or grouping pages', async () => {
   let plans = 0;
   let reads = 0;
@@ -573,6 +585,68 @@ test('a same-address reload during content extraction discards earlier evidence'
   assert.equal((await h.sort()).sorted, 2);
 });
 
+test('the sidebar reports unread Gmail bodies and excludes mailbox views, drafts, and a thread that navigated away', async () => {
+  const {create} = require('../page-content');
+  const mail = (id, route) => page(id, {url:'https://mail.google.com/mail/u/0/#' + route});
+  const tabs = [mail(1,'inbox/one'), mail(2,'inbox/two'), mail(3,'inbox'), mail(4,'inbox/four?compose=edit'), mail(5,'inbox/five')];
+  let h;
+  const readIds = new Set();
+  const reader = create({timeoutMs:50, api:{scripting:{async executeScript({target:{tabId:id}, args:[url]}) {
+    readIds.add(id);
+    if (id === 5) {
+      await h.chrome.tabs.update(id, {url:url+'?compose=edit'});
+      return [{result:{url:url+'?compose=edit', text:''}}];
+    }
+    return [{result:{url, text:id === 1 ? 'Subject and readable dosimetry message' : 'Generic subject', waitingForMessage:id === 2}}];
+  }}}});
+  h = await fixture(tabs, [], () => [], {pageContent:reader});
+  const report = await h.sort();
+  assert.equal(report.unreadGmail, 1);
+  assert.match(report.summary, /Couldn’t read the message body in 1 Gmail conversation\./);
+  assert.deepEqual([...readIds].sort(), [1,2,5]);
+  assert.equal(JSON.stringify([h.session, h.local]).includes('readable dosimetry message'), false);
+});
+
+test('leaving a viewed thread captures its still-open body for a later frozen sort without automatic grouping', async () => {
+  const url = 'https://mail.google.com/mail/u/0/#inbox/thread42';
+  const mail = page(1, {url:'https://mail.google.com/mail/u/0/#inbox', active:true, status:'complete'});
+  const text = 'Absorbed dose in the liver phantom';
+  let at = 10000;
+  let captures = 0;
+  let planned;
+  const done = deferred();
+  const reader = require('../page-content').create({api:{
+    permissions:{contains:async () => true},
+    scripting:{async executeScript({target:{tabId}, args:[expected]}) {
+      if (tabId !== 1) return [{result:{url:expected, text:'Simulation notes'}}];
+      captures++;
+      return [{result:{url:expected, text, waitingForMessage:false}}];
+    }}
+  }});
+  const remember = reader.rememberViewed;
+  reader.rememberViewed = async t => {await remember(t); done.resolve();};
+  const h = await fixture([mail, page(2)], [], input => {planned = input; return [];}, {pageContent:reader, now:() => at});
+  h.chrome.tabs.onActivated.emit({tabId:1, windowId:1});
+  await h.send('status');
+  await h.chrome.tabs.update(1,{url});
+  await h.send('status');
+  assert.equal(captures, 0);
+  assert.equal(h.session.projectSortUsage.active[1].threadKey.length, 64);
+  at += 3500;
+  h.liveTabs.get(1).active = false;
+  h.liveTabs.get(2).active = true;
+  h.chrome.tabs.onActivated.emit({tabId:2, windowId:1});
+  await done.promise;
+  assert.equal(captures, 1);
+  assert.equal(planned, undefined);
+  await h.chrome.tabs.update(1, {frozen:true});
+  const report = await h.sort();
+  assert.equal(captures, 1);
+  assert.equal(planned.tabs.find(t => t.id === 1).pageContent, text);
+  assert.equal(report.unreadGmail, 0);
+  assert.equal(JSON.stringify([h.local, h.session]).includes(text), false);
+});
+
 test('a continuously changing chat title cannot starve a large window or supply stale project evidence', async () => {
   const pages = Array.from({length: 80}, (_, index) => page(index + 1));
   const readIds = [];
@@ -664,4 +738,116 @@ test('a later click sees changed page bodies at the same title and URL', async (
   content = 'History notes';
   await h.sort();
   assert.deepEqual(seen, ['Biology notes','History notes']);
+});
+
+test('short topic names keep same-word projects distinct and remain stable on a second click', async () => {
+  const common = 'Introduction to the Alpine terrain ';
+  const projects = [common + 'survey and maps', common + 'survey and soil types'];
+  const manual = 'Alpine terrain';
+  const h = await fixture([
+    page(1,{title:'Alpine terrain maps'}), page(2,{title:'Alpine terrain survey'}),
+    page(3,{title:'Alpine terrain soil'}), page(4,{title:'Alpine terrain survey'}),
+    page(5,{title:manual,groupId:10})], [{id:10, title:manual}],
+    ({tabs}) => tabs.filter((tab) => tab.id !== 5).map((tab) => verdict(tab.id,projects[tab.id <= 2 ? 0 : 1])));
+  assert.equal((await h.sort()).sorted, 4);
+  const a = h.liveTabs.get(1).groupId;
+  const b = h.liveTabs.get(3).groupId;
+  const before = [a,b].map((id) => h.liveGroups.get(id).title);
+  assert.notEqual(a, b);
+  assert.notEqual(before[0], before[1]);
+  assert.ok(before.every((name) => name.length <= 24 && name.split(' ').length <= 3 && name !== manual));
+  assert.equal(h.liveGroups.get(10).title, manual);
+  assert.equal((await h.sort()).sorted, 0);
+  assert.deepEqual([a,b].map((id) => h.liveGroups.get(id).title), before);
+});
+
+test('explicit sort shortens a proven legacy generated name and keeps a manually named group intact', async () => {
+  const {createHash} = require('node:crypto');
+  const raw = 'A comprehensive introduction to coral reef restoration';
+  const manual = 'My own detailed label for this particular reef';
+  const tabs = [page(1,{groupId:10,title:'Coral reef restoration'}),page(2,{groupId:10,title:'Coral reef'}),
+    page(3,{groupId:11}),page(4,{groupId:11})];
+  const placed = Object.fromEntries(tabs.map((t) => [t.id,{groupId:t.groupId,windowId:1,generatedTitle:raw,
+    pageKey:createHash('sha256').update(t.url).digest('hex')}]));
+  const h = await fixture(tabs,[{id:10,title:raw,color:'grey'},{id:11,title:manual,color:'grey'}],()=>[],
+    {session:{projectSortUsage:{placed}}});
+  const report = await h.sort();
+  assert.equal(report.renamed, 1);
+  assert.equal(h.liveGroups.get(10).title, 'Coral reef');
+  assert.equal(h.liveGroups.get(11).title, manual);
+  assert.equal(h.session.projectSortUsage.placed[1].sourceTitle, raw);
+});
+
+test('a generic generated label uses a topic shared by multiple member headings', async () => {
+  const h = await fixture([page(1,{title:'Clinical dosimetry workbook'}), page(2,{title:'Clinical dosimetry measurements'})],
+    [], ({tabs}) => tabs.map((tab) => verdict(tab.id,'Research')));
+  await h.sort();
+  const grp = h.liveTabs.get(1).groupId;
+  assert.equal(h.liveGroups.get(grp).title, 'Clinical dosimetry');
+  assert.equal(h.liveTabs.get(2).groupId, grp);
+  assert.equal((await h.sort()).sorted, 0);
+});
+
+async function earlierThreadPlacement(interrupt, verified = true) {
+  const thread = 'https://mail.google.com/mail/u/0/#inbox/abcdef1234567890';
+  let body = false, calls = 0, harness;
+  const pageContent = {
+    messageStatus:tab => tab.id === 1 ? body : undefined,
+    read:async tab => tab.id === 1 ? body ? 'Please compare absorbed dose in our medical physics simulation.' : 'Weekly notes' : '',
+    remove() {}, invalidate() {}
+  };
+  const model = {texts:() => [], plan:() => [], async planAsync(input) {
+    calls++;
+    if (calls === 1) return [verdict(1,'Planning'), verdict(2,'Planning')];
+    if (!input.reassessmentMailIds.includes(1)) return [];
+    assert.equal(input.tabs.find(t => t.id === 1).groupId, -1);
+    assert.match(input.tabs.find(t => t.id === 1).pageContent, /absorbed dose/);
+    if (interrupt) await interrupt(harness);
+    return [{...verdict(1,'Medical Physics'), subject:true, verifiedThreadMove:verified}];
+  }};
+  harness = await fixture([page(1,{url:thread,title:'Weekly notes'}),page(2),page(3,{groupId:10}),page(4,{groupId:10}),page(5)],
+    [{id:10,title:'Medical Physics'}], model.plan, {model,pageContent});
+  assert.equal((await harness.sort()).sorted, 2);
+  const oldGroup = harness.liveTabs.get(1).groupId;
+  assert.equal(harness.liveGroups.get(oldGroup).title, 'Planning');
+  return {h:harness, oldGroup, ready(){body=true;}};
+}
+
+test('available thread body can correct one previous generated placement without moving siblings',async()=>{
+  const {h,oldGroup,ready}=await earlierThreadPlacement();
+  ready();
+  assert.equal((await h.sort()).sorted,1);
+  assert.equal(h.liveTabs.get(1).groupId,10);
+  assert.equal(h.liveTabs.get(2).groupId,oldGroup);
+  assert.equal(h.liveTabs.get(4).groupId,10);
+});
+
+test('an owned Gmail thread requires readable content and a verified destination',async()=>{
+  const {h,oldGroup,ready}=await earlierThreadPlacement(undefined,false);
+  assert.equal((await h.sort()).sorted,0);
+  ready();
+  assert.equal((await h.sort()).sorted,0);
+  assert.equal(h.liveTabs.get(1).groupId,oldGroup);
+});
+
+for (const [name, mutate] of Object.entries({
+  'source title': async h => h.chrome.tabGroups.update(h.liveTabs.get(1).groupId,{title:'My project'}),
+  'member joined source': async h => h.chrome.tabs.group({groupId:h.liveTabs.get(1).groupId,tabIds:[5]}),
+  'member joined destination': async h => h.chrome.tabs.group({groupId:10,tabIds:[5]}),
+  'new source sharing': async h => {h.liveGroups.get(h.liveTabs.get(1).groupId).shared=true;},
+  'destination archived': async h => {h.local.activeCollectionGroups={10:{collection:'Saved'}};}
+})) {
+  test('Gmail correction rechecks '+name+' during inference',async()=>{
+    let mutated=false;
+    const {h,oldGroup,ready}=await earlierThreadPlacement(async h=>{if(!mutated){mutated=true;await mutate(h);}});
+    ready();await h.sort();
+    assert.equal(h.liveTabs.get(1).groupId,oldGroup);
+  });
+}
+
+test('manually renaming the original generated group ends individual Gmail reassessment',async()=>{
+  const {h,oldGroup,ready}=await earlierThreadPlacement();
+  await h.chrome.tabGroups.update(oldGroup,{title:'My reading list'});ready();
+  assert.equal((await h.sort()).sorted,0);
+  assert.equal(h.liveTabs.get(1).groupId,oldGroup);
 });

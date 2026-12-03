@@ -1,0 +1,105 @@
+{
+  "training_candidates": 181123,
+  "development": {
+    "dev-authors": [
+      {
+        "cutoff": 0,
+        "correct": 1248,
+        "wrong": 41,
+        "missed": 194,
+        "precision": 0.9681923972071373,
+        "recall": 0.8654646324549237
+      },
+      {
+        "cutoff": 1,
+        "correct": 1178,
+        "wrong": 19,
+        "missed": 264,
+        "precision": 0.9841269841269841,
+        "recall": 0.8169209431345353
+      },
+      {
+        "cutoff": 2,
+        "correct": 1099,
+        "wrong": 8,
+        "missed": 343,
+        "precision": 0.992773261065944,
+        "recall": 0.7621359223300971
+      },
+      {
+        "cutoff": 3,
+        "correct": 994,
+        "wrong": 5,
+        "missed": 448,
+        "precision": 0.994994994994995,
+        "recall": 0.6893203883495146
+      },
+      {
+        "cutoff": 4,
+        "correct": 864,
+        "wrong": 2,
+        "missed": 578,
+        "precision": 0.9976905311778291,
+        "recall": 0.5991678224687933
+      },
+      {
+        "cutoff": 5,
+        "correct": 744,
+        "wrong": 0,
+        "missed": 698,
+        "precision": 1.0,
+        "recall": 0.5159500693481276
+      }
+    ],
+    "dev-tasks": [
+      {
+        "cutoff": 0,
+        "correct": 947,
+        "wrong": 295,
+        "missed": 847,
+        "precision": 0.7624798711755234,
+        "recall": 0.5278706800445931
+      },
+      {
+        "cutoff": 1,
+        "correct": 712,
+        "wrong": 116,
+        "missed": 1082,
+        "precision": 0.8599033816425121,
+        "recall": 0.39687848383500557
+      },
+      {
+        "cutoff": 2,
+        "correct": 530,
+        "wrong": 41,
+        "missed": 1264,
+        "precision": 0.9281961471103327,
+        "recall": 0.2954292084726867
+      },
+      {
+        "cutoff": 3,
+        "correct": 391,
+        "wrong": 13,
+        "missed": 1403,
+        "precision": 0.9678217821782178,
+        "recall": 0.21794871794871795
+      },
+      {
+        "cutoff": 4,
+        "correct": 286,
+        "wrong": 5,
+        "missed": 1508,
+        "precision": 0.9828178694158075,
+        "recall": 0.15942028985507245
+      },
+      {
+        "cutoff": 5,
+        "correct": 188,
+        "wrong": 1,
+        "missed": 1606,
+        "precision": 0.9947089947089947,
+        "recall": 0.10479375696767002
+      }
+    ]
+  }
+}

@@ -97,3 +97,109 @@ test('the next click reads new replies even when the Gmail conversation URL stay
   assert.deepEqual(await Promise.all([a,b]), [text,text]);
   assert.equal(reads, 2);
 });
+
+test('a background Gmail thread waits for its message when only the subject has rendered', async () => {
+  const url = 'https://mail.google.com/mail/u/0/#inbox/thread123';
+  let calls = 0;
+  const reader = create({api:{scripting:{async executeScript() {
+    return [{result: {url, text: ++calls === 1 ? 'Meeting' : 'Meeting Absorbed dose in a Y-90 liver phantom',
+      waitingForMessage: calls === 1}}];
+  }}}});
+  assert.match(await reader.read({...tab, url, active:false}, {refresh:true}), /Y-90/);
+  assert.equal(calls, 2);
+  assert.equal(reader.messageStatus({...tab, url}), true);
+  reader.invalidate(tab.id, {frozen:true});
+  assert.match(await reader.read({...tab, url, frozen:true}), /Y-90/);
+  reader.invalidate(tab.id);
+  assert.equal(await reader.read({...tab, url, frozen:true}), '');
+  assert.equal(reader.messageStatus({...tab, url}), false);
+});
+
+test('an explicit sort wakes permitted discarded pages in place and skips mail lists, draft routes and redirects', async () => {
+  const urls = ['https://mail.google.com/mail/u/0/#inbox/thread123', 'https://example.test/medical-physics',
+    'https://mail.google.com/mail/u/0/#inbox', 'https://mail.google.com/mail/u/0/#inbox/thread123?compose=edit',
+    'https://withheld.example/guide', 'https://example.test/redirect', 'https://example.test/pinned'];
+  const tabs = urls.map((url, id) => ({id, url, windowId:2, groupId:-1, status:'unloaded', discarded:true, active:false, pinned:id === 6}));
+  const restored = new Map();
+  const reads = [];
+  const api = {
+    permissions:{contains: async ({origins}) => !origins[0].includes('withheld')},
+    tabs:{get: async id => restored.get(id) || tabs[id], async reload(id) {
+      restored.set(id, {...tabs[id], url: id === 5 ? 'https://other.example/' : urls[id], discarded:false, status:'complete'});
+    }},
+    scripting:{executeScript: async ({target:{tabId}}) => {
+      reads.push(tabId);
+      return result('Absorbed dose', urls[tabId]);
+    }}
+  };
+  const reader = create({api});
+  const prepared = await reader.prepare(tabs);
+  assert.deepEqual([...prepared].sort(), [0,1]);
+  assert.deepEqual([...restored.keys()].sort(), [0,1,5]);
+  assert.deepEqual(reads.sort(), [0,1]);
+  assert.equal(await reader.read(restored.get(0)), 'Absorbed dose');
+  assert.equal(reads.length, 2);
+});
+
+test('a frozen renderer that thaws after the deadline skips the page contents', async () => {
+  const vm = require('node:vm');
+  let capture;
+  const reader = create({timeoutMs:15, api:{scripting:{executeScript(opts) {
+    capture = opts;
+    return new Promise(() => {});
+  }}}});
+  assert.equal(await reader.read({...tab, frozen:true, active:false}, {refresh:true}), '');
+  const context = {location:{href:tab.url}, args:capture.args};
+  // There is no document object in this context. Reading the DOM would throw.
+  const late = vm.runInNewContext('(' + capture.func.toString() + ')(...args)', context);
+  assert.equal(late.text, '');
+  assert.equal(late.url, tab.url);
+});
+
+test('only the viewed thread body is retained in memory, until navigation, permission loss, closure or expiry', async () => {
+  const url = 'https://mail.google.com/mail/u/0/#inbox/thread123';
+  const inactive = {...tab, url, active:false};
+  const text = 'Absorbed dose comparison';
+  let revoke, finish;
+  let calls = 0;
+  const api = {permissions:{contains:async () => true, onRemoved:{addListener(f) { revoke = f; }}},
+    scripting:{async executeScript({args:[expected]}) {
+      calls++;
+      if (finish === null) await new Promise(resolve => {finish = resolve;});
+      return [{result:{url:expected, text, waitingForMessage:false}}];
+    }}};
+  const reader = create({api, viewedTtlMs:45});
+  for (const changes of [{active:true}, {discarded:true}, {frozen:true}, {pinned:true}, {incognito:true},
+    {url:'https://mail.google.com/mail/u/0/#inbox'}, {url:url+'?compose=draft'}, {url:'https://example.test/page'}]) {
+    await reader.rememberViewed({...inactive, ...changes});
+  }
+  assert.equal(calls, 0);
+  api.tabs = {get:async () => ({...inactive, url:url.replace('/0/','/1/')})};
+  await reader.rememberViewed(inactive);
+  assert.equal(calls, 0);
+  api.tabs.get = async () => inactive;
+  api.permissions.contains = async () => false;
+  await reader.rememberViewed(inactive);
+  assert.equal(calls, 0);
+  api.permissions.contains = async () => true;
+  await reader.rememberViewed(inactive);
+  reader.invalidate(1, {frozen:true});
+  assert.equal(await reader.read({...inactive, frozen:true}), text);
+  assert.equal(await reader.read({...inactive, frozen:true, url:url.replace('/0/','/1/')}), '');
+  revoke();
+  assert.equal(reader.messageStatus(inactive), false);
+  await reader.rememberViewed(inactive);
+  reader.remove(1);
+  assert.equal(reader.messageStatus(inactive), false);
+  finish = null;
+  const pending = reader.rememberViewed(inactive);
+  while (!finish) await new Promise(resolve => setImmediate(resolve));
+  reader.invalidate(1);
+  finish();
+  await pending;
+  assert.equal(reader.messageStatus(inactive), false);
+  await reader.rememberViewed(inactive);
+  assert.equal(reader.messageStatus(inactive), true);
+  await new Promise(resolve => setTimeout(resolve, 65));
+  assert.equal(reader.messageStatus(inactive), false);
+});

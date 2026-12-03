@@ -1,0 +1,70 @@
+{
+  "auditedWindows": 1302,
+  "report_sha256": "f99d038abc4dfce53e520f9452440cb286baed26e6fe053847aed701e0ddfe5f",
+  "placements_sha256": "90609954ea965ab4655260f9c77c780f128f7f2d502837ba0f16c3a8253d4666",
+  "placements_gzip_sha256": "44a517037f3d9fa9c9455ac327b4ca86d09cd6fa04d68784f864ea9ecf1c3894",
+  "native_scalar_archive_sha256": "055050ded53d5a6f5e124c6144b8d156290180cda0c8279cd0ac3b55c7a4ccea",
+  "assetSignature": "3c787a61f850c5c915eeb6d5743ab462aeeed3e3b6155e5ae331acf49118da08",
+  "emailToReferenceIndependentRecount": {
+    "tp": 1821,
+    "fp": 62,
+    "fn": 202,
+    "tn": 10282
+  },
+  "mailboxFolders": {
+    "total": 200,
+    "grouped": 0
+  },
+  "counts": {
+    "general": {
+      "windows": 1000,
+      "tp": 16162,
+      "fp": 499,
+      "fn": 846,
+      "tn": 118302,
+      "exact": 618,
+      "precision": 0.97005,
+      "recall": 0.950259
+    },
+    "emailWindows": {
+      "windows": 200,
+      "tp": 2593,
+      "fp": 130,
+      "fn": 273,
+      "tn": 24192,
+      "exact": 102,
+      "precision": 0.952259,
+      "recall": 0.904745
+    },
+    "emailToReference": {
+      "windows": 200,
+      "tp": 1821,
+      "fp": 62,
+      "fn": 202,
+      "tn": 10282,
+      "exact": 103,
+      "precision": 0.967074,
+      "recall": 0.900148
+    },
+    "previouslyReported96": {
+      "windows": 96,
+      "tp": 2124,
+      "fp": 73,
+      "fn": 234,
+      "tn": 15347,
+      "exact": 38,
+      "precision": 0.966773,
+      "recall": 0.900763
+    },
+    "examples": {
+      "windows": 6,
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "tn": 119,
+      "exact": 6,
+      "precision": 1,
+      "recall": 1
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "method": "independent-offline-first-click-v1",
+  "mode": "large",
+  "banks": {
+    "large": "e499b93fcb20eac40a21065e60f78d28d5f6d0fa877797856620aab717eb0845"
+  },
+  "browserVersion": "159.0.8154.6",
+  "runtime_sha256": {
+    "background.js": "d0a54de99b8f0c9a1cb021f7f9d752b556106e5227712538870347c9b77fe5cb",
+    "concrete-projects.js": "b120478ce6c00b3c17729154e8e44f804360f6fd20de49cd76db349a65ab63b6",
+    "group-titles.js": "b91392ef6b64e71eb838f6a79c568e46bdcdee2d894c9d4fad4c3757d68e07a2",
+    "local-semantic.js": "1b61590d2586d3594ac10c537cbd82fddaa5524d123b2750da5e25449af6636c",
+    "local-translation.js": "b5f0a8b524864c688bfee723c77e23be6171539e4057b77e320151aadc168e32",
+    "manifest.json": "07b640f82e0a6a5d57fda4cf52b5cfd0f0eeb3435c95518c1d5f58dac0eea8e6",
+    "page-content.js": "271bd3b421859ef1d947b53df745034a778675728f9c4158e6beddae6afd50d5",
+    "project-model.js": "e176b738a52ed3528fa4c75455205aa52358bdee41a1014111e07f3c4b2d1733",
+    "project-sorter.js": "eba2d9dad7bbf11d14c57392a6faaa3bac441b6762c9a6857456cbb92e3bc6d6",
+    "qwen-adapter.js": "97b58c097e3ad6ed74aa493dc8d61de4cf7477abdb413f436193c0ae09d588ec",
+    "qwen-client.js": "305c1edcd5ed2d2fc589acf172c0006444c8e3498574427e9efbba1b113e8d7c",
+    "qwen-engine.mjs": "abbaa5a88fcd572f704a83cb90ca98cd93e8733fe1bf87c6f0db6fc7c820a18e",
+    "qwen-offscreen.html": "f4c598993291a4fd20bf04d1bb57aa0156046337728da0731dcd93763785a07d",
+    "qwen-offscreen.js": "862d2c1f559a0a67bcbbd23a20f7b7dfe71e50ef620286d45f4edabfd1dd5c7e",
+    "vendor/bergamot/engine.wasm": "95a2b58dd6773bf1b3f345d71f9149928b9f75f4ec9c9064c0b3e42c298671b2",
+    "vendor/bergamot/lex.50.50.esen.s2t.bin": "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969",
+    "vendor/bergamot/lex.50.50.fren.s2t.bin": "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea",
+    "vendor/bergamot/lex.50.50.pten.s2t.bin": "702d9b09fbc020168998bb81afc927e74262f5a1455e9b443608a5d8efa4b52d",
+    "vendor/bergamot/model.esen.intgemm.alphas.bin": "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0",
+    "vendor/bergamot/model.fren.intgemm.alphas.bin": "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09",
+    "vendor/bergamot/model.pten.intgemm.alphas.bin": "b4a1fd101f59ca258bfb051a3a4e5762497b9f91d7e74f28b7a2d68dc075f8fa",
+    "vendor/bergamot/runtime.js": "95a537e4518db149fe31eda25fb80ab5a7a1a4717a2044782cf237188f5bc22a",
+    "vendor/bergamot/vocab.esen.spm": "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845",
+    "vendor/bergamot/vocab.fren.spm": "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a",
+    "vendor/bergamot/vocab.pten.spm": "2326a27577b5ffa0b822c55fe850986961728097521de35fcc186f7d6dce72d4",
+    "vendor/e5/model-part1.bin": "737dbc67ce5d8d10076d4375d5ce46812fbe5a8bbe743e5b44a7d021966aa9e3",
+    "vendor/e5/model-part2.bin": "d45508c56cfc26b39f8adf8b94538525b13c6fffa6162dd5caebf1a9f3bec53c",
+    "vendor/e5/secondary.js": "f051565cf2be84ede479fb317b0b21dc19711bdd613434fc747feff0e81f4fa1",
+    "vendor/e5/tokenizer.js": "625d00b7830ab0345c076457ea593b80e63babd2aa7a0a7c53637e14af5b9c78",
+    "vendor/e5/tokenizer.json": "24845927c35eb41a075cf0a3fb8a7a0f81e7a8518c9e01dafdf7c90deac679c3",
+    "vendor/minilm/model_quantized.onnx": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+    "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+    "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+    "vendor/minilm/purpose-concrete.js": "5cd229921b2f5b1be7f36924b50414119b807b7b86f5d2a792ed2cb87c5055c8",
+    "vendor/minilm/purpose-contrast.js": "05ec10562bad0a735a35c6cc7eff40bf63b328e7c7b807b5ad7eb89708a5bb7d",
+    "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+    "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+    "vendor/minilm/purpose-mail-groups.js": "075144bfe4bc50485014838fc29f447415c9e119cde87ae02429a45cf5d9ceec",
+    "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+    "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+    "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+    "vendor/minilm/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "vendor/ort/ort-wasm-simd.wasm": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071",
+    "vendor/ort/ort.wasm.min.js": "654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23",
+    "vendor/qwen/ort-wasm-simd-threaded.asyncify.wasm": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+    "vendor/qwen/ort.webgpu.bundle.min.mjs": "c90275ffcd0e74e8929f527840ce9339399bfd45f11a74887e4b81a893907b70",
+    "vendor/qwen/rank-01.bin": "5791c05c1f911fa5fcef205da279d1b7d30c8bd75eea030aa62f786d0268ccae",
+    "vendor/qwen/rank-02.bin": "f6ec1b49d5a467ad18424f058a11af90d0e1f7c2263ab970cafe0f6ee504fd0b",
+    "vendor/qwen/rank-03.bin": "68b98187fd87616ed71177276dcedfb87ae322702d277f120e18c6021a117297",
+    "vendor/qwen/rank-04.bin": "39992693af35dbd6a8638449ee712086116aa2cdf2cb7b832a3c45e99caa0375",
+    "vendor/qwen/rank-05.bin": "ee0e3f519553690ee567830a59d538c337eacd6a1786860f69514bb8948fcda4",
+    "vendor/qwen/rank-06.bin": "7761d60839ec6554c8ce006a4b8c006a8fc7791fecd367f96db60a7da147b32f",
+    "vendor/qwen/rank-07.bin": "6789eaf997002d101df16abe0dfcce138c79e0ec03140960381bbe6e12e673fb",
+    "vendor/qwen/rank-08.bin": "41f2289d9f51572fea6aae4df3dc1850bb486d759a664945c18e60d2cf366a3c",
+    "vendor/qwen/rank-09.bin": "0d07f6e8eb7268e296a199af80535bea363583ec17993020df0dcb0e295662bb",
+    "vendor/qwen/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "worker.js": "507d929ba601967baa762a955a1f6f56a5a1f0aa2f1fa92e686e219545065980"
+  },
+  "assetSignature": "3c787a61f850c5c915eeb6d5743ab462aeeed3e3b6155e5ae331acf49118da08",
+  "model_sha256": "bf9687832c468b8ee7ec83f7290d5e5ac2d534d2f8008cd988c662afb4f2b0e3",
+  "strings_encoded": 2722,
+  "secondary_views": 0,
+  "translated_tabs": 4,
+  "verifier": {
+    "requested": 0,
+    "scored": 0,
+    "windowsRequested": 0,
+    "windowsScored": 0,
+    "partialWindows": 0
+  },
+  "shards": [
+    {
+      "index": 0,
+      "windows": 4,
+      "elapsedMs": 16923,
+      "assetSignature": "3c787a61f850c5c915eeb6d5743ab462aeeed3e3b6155e5ae331acf49118da08",
+      "input_sha256": "f811ec4672491a96d2bbbf36285bbec6df350ed1cf67b90f541c544ae9d9a0b0",
+      "placements_sha256": "9a776d824b2838b500f3c8bbfe598f5543e022d049cc74e8f731122ec6488ab3",
+      "stringsEncoded": 2722,
+      "secondaryViews": 0,
+      "translatedTabs": 4,
+      "review": {
+        "requested": 0,
+        "scored": 0,
+        "windowsRequested": 0,
+        "windowsScored": 0,
+        "partialWindows": 0
+      },
+      "browserVersion": "159.0.8154.6"
+    }
+  ],
+  "window_ids_sha256": "edfcdd15560f308ac1778c36c5cd5e94381cf8ea4eb7aa9d4885175989088090",
+  "input_sha256": "f811ec4672491a96d2bbbf36285bbec6df350ed1cf67b90f541c544ae9d9a0b0",
+  "families": {
+    "large": {
+      "windows": 4,
+      "allPairs": {
+        "tp": 1098,
+        "fp": 43,
+        "fn": 94,
+        "tn": 60573,
+        "tabs": 660,
+        "duplicate_proposals": 0,
+        "exact": 0,
+        "micro_precision": 0.962314,
+        "micro_recall": 0.921141,
+        "micro_f1": 0.941277
+      },
+      "emailToReferencePairs": {
+        "tp": 12,
+        "fp": 2,
+        "fn": 0,
+        "tn": 1282,
+        "tabs": 660,
+        "duplicate_proposals": 0,
+        "exact": 2,
+        "micro_precision": 0.857143,
+        "micro_recall": 1,
+        "micro_f1": 0.923077
+      },
+      "tabs": {
+        "all": {
+          "tabAppearances": 660,
+          "relatedTabs": 648,
+          "withCorrectCompanion": 635,
+          "groupedTabs": 646,
+          "withUnrelatedCompanion": 40,
+          "withOnlyCorrectCompanions": 606,
+          "withEveryCorrectCompanionOnly": 529
+        },
+        "gmailThreads": {
+          "tabAppearances": 8,
+          "relatedTabs": 4,
+          "withCorrectCompanion": 4,
+          "groupedTabs": 6,
+          "withUnrelatedCompanion": 2,
+          "withOnlyCorrectCompanions": 4,
+          "withEveryCorrectCompanionOnly": 4
+        },
+        "ordinaryWebPages": {
+          "tabAppearances": 648,
+          "relatedTabs": 644,
+          "withCorrectCompanion": 631,
+          "groupedTabs": 640,
+          "withUnrelatedCompanion": 38,
+          "withOnlyCorrectCompanions": 602,
+          "withEveryCorrectCompanionOnly": 525
+        },
+        "emailToReferenceOnly": {
+          "relatedTabs": 4,
+          "withCorrectCompanion": 4,
+          "groupedTabs": 6,
+          "withUnrelatedCompanion": 2,
+          "withOnlyCorrectCompanions": 4,
+          "withEveryCorrectCompanionOnly": 4
+        }
+      }
+    }
+  },
+  "perWindow": [
+    {
+      "id": "stress-103-forward",
+      "tabs": 103,
+      "duplicate_proposals": 0,
+      "tp": 144,
+      "fp": 13,
+      "fn": 6,
+      "tn": 5090,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "assigned": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-103-reversed",
+      "tabs": 103,
+      "duplicate_proposals": 0,
+      "tp": 144,
+      "fp": 13,
+      "fn": 6,
+      "tn": 5090,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "assigned": [
+          4,
+          86,
+          102,
+          103
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-227-forward",
+      "tabs": 227,
+      "duplicate_proposals": 0,
+      "tp": 404,
+      "fp": 11,
+      "fn": 42,
+      "tn": 25194,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "assigned": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    },
+    {
+      "id": "stress-227-reversed",
+      "tabs": 227,
+      "duplicate_proposals": 0,
+      "tp": 406,
+      "fp": 6,
+      "fn": 40,
+      "tn": 25199,
+      "research": {
+        "name": "Medical physics",
+        "expected": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "assigned": [
+          4,
+          185,
+          226,
+          227
+        ],
+        "exact": true,
+        "controlsOutside": true
+      }
+    }
+  ]
+}

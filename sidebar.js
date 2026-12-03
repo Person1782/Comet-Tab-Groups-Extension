@@ -189,6 +189,8 @@ function updateControls() {
   collectionSubmitButton.disabled = mutationPending || choicesLoading || (collectionDialog.open && dialogWindowId === null);
   refreshButton.disabled = mutationPending || archiveLoading;
   reloadCollectionButton.disabled = mutationPending || choicesLoading;
+  refreshButton.setAttribute('aria-busy', String(archiveLoading));
+  reloadCollectionButton.setAttribute('aria-busy', String(choicesLoading));
   savedGroupsElement.setAttribute('aria-busy', String(archiveLoading));
   savedCollectionsElement.setAttribute('aria-busy', String(archiveLoading));
   collectionForm.setAttribute('aria-busy', String(mutationPending || choicesLoading));
@@ -533,9 +535,26 @@ async function loadCollectionChoices() {
   }
 }
 
-refreshButton.addEventListener('click', refreshSavedGroups);
+// A fast local read can finish before the first paint. Complete the current
+// turn of the icon after the reply, while letting the controls update at once.
+async function animateRefresh(button, operation) {
+  const icon = button.querySelector('svg');
+  const duration = 560;
+  for (const previous of icon?.getAnimations?.() || []) previous.cancel();
+  const spin = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? null :
+    icon?.animate?.([{transform: 'rotate(0deg)'}, {transform: 'rotate(360deg)'}], {duration, iterations: Infinity});
+  try {
+    return await operation();
+  } finally {
+    if (spin && spin.playState !== 'idle') {
+      spin.effect.updateTiming({iterations: Math.floor((spin.currentTime || 0) / duration) + 1});
+    }
+  }
+}
+
+refreshButton.addEventListener('click', () => animateRefresh(refreshButton, refreshSavedGroups));
 saveWindowButton.addEventListener('click', () => showCollectionDialog());
-reloadCollectionButton.addEventListener('click', loadCollectionChoices);
+reloadCollectionButton.addEventListener('click', () => animateRefresh(reloadCollectionButton, loadCollectionChoices));
 
 cancelCollectionButton.addEventListener('click', () => {
   if (!mutationPending) collectionDialog.close();

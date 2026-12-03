@@ -1,0 +1,97 @@
+# Each activity has two English web pages, one page in another language and one fictional email.
+
+choir vowel rehearsal
+Shaping the final syllable|The altos keep narrowing the vowel at the end of the phrase. Try the open mouth position through the cutoff at bar thirty.
+Section warmup recording|Sing the sustained chord on a single vowel before adding the words. Listen for a single blended vowel in the alto line.
+Vocalises avant la répétition|La cheffe demande aux altos de garder la même voyelle jusqu'à la fin de la phrase pour que les voix se mélangent.
+Could we take that ending again?|In rehearsal yesterday I could hear three different vowels when the alto section held its final note. Please bring the warmup recording.
+
+pipe organ tuning
+Beating between the ranks|Listen to a held unison on the great organ. Adjust the tuning slide until the pulsation between the two metal pipes disappears.
+Workshop visit checklist|Measure the church temperature before touching a flue pipe. Mark the pipes whose pitch drifts when the blower starts.
+Afinación del órgano de tubos|El afinador escucha las pulsaciones de dos tubos al unísono y ajusta la corredera para igualar sus frecuencias.
+After the service|The organ's middle C still wavers against the second rank. Can you meet the tuner up in the loft while the blower is running?
+
+microfilm scanning
+Roll 19 intake sheet|A reel of town council records is threaded through the microfilm scanner. The frame boundaries need checking before we export searchable images.
+Desk scanner settings|Use the film carrier to flatten the roll. OCR reads the old minutes more reliably when each scanned frame is cropped separately.
+Digitalização dos rolos|O arquivo municipal está digitalizando atas em microfilme. Confira o recorte de cada fotograma antes do reconhecimento de texto.
+A question about the council minutes|Several pages on the reel scan with a strip of the next frame. Could you adjust the microfilm carrier before running OCR again?
+
+photographic darkroom printing
+First test strip|Expose the paper in five-second steps under the enlarger, then develop the strip. Pick a time that keeps detail in the shadows.
+Burning the print borders|Hold a moving card over the center while exposing the edges of the photographic paper under the darkroom enlarger.
+Tirage sur papier argentique|Dans la chambre noire, une bande d'essai sous l'agrandisseur permet de choisir le temps de pose du tirage.
+The print looks washed out|Could we try a longer exposure under the enlarger? Keep the new test strip in the developer for the same time as the first.
+
+debate rebuttal prep
+The second negative speech|Weigh the affirmative's impact claim against the counterplan. Use the flow sheet to track concessions from cross-examination.
+Tournament practice round|The rebuttal speaker gets five minutes to extend the argument and answer the opposing team's cost evidence.
+Répétition de la réfutation|Pendant ce tournoi de débat, la deuxième oratrice doit répondre au contre-projet et comparer les conséquences des deux arguments.
+Before the round|Could you send the flow from our last practice? I dropped their spending argument in my rebuttal and want to redo it before the debate tournament.
+
+mock trial witness prep
+Foundation for the exhibit|Walk the witness through identifying the photograph before counsel asks to admit it into evidence. The judge may sustain a foundation objection.
+Direct examination rehearsal|The student witness should answer from the affidavit. Practice laying a foundation and responding to objections before the mock trial.
+Preparación del testigo|En el juicio simulado la abogada ensaya el interrogatorio directo para que la testigo identifique la fotografía antes de presentarla como prueba.
+Practice before Saturday|Please play the witness from the affidavit. I want to rehearse admitting the photo without drawing the same objection from the judge.
+
+soil fertility survey
+Sampling the vegetable beds|Mix several soil cores from each plot before sending them to the lab. Record the depth beside the pH and available phosphorus results.
+Interpreting the lab sheet|Calculate the lime requirement for each vegetable bed from soil acidity. Avoid overapplying phosphorus when the soil test already reads high.
+Amostras de solo|Misture amostras de terra de cada canteiro. O laboratório vai medir a acidez e o fósforo para decidir onde aplicar calcário.
+Those results came back|The bed beside the greenhouse tested more acidic than the others. Can we mark the sampling depth before ordering lime for that plot?
+
+pond oxygen monitoring
+Dawn readings|Measure dissolved oxygen at the shallow end of the pond before sunrise. Compare with afternoon readings after the algae have been photosynthesizing.
+Probe calibration|Calibrate the oxygen probe in moist air before taking it to the pond. An overnight drop can explain fish gathering near the aerator.
+Oxygène de l'étang|Mesurez l'oxygène dissous avant le lever du soleil. Une baisse pendant la nuit peut expliquer pourquoi les poissons se rassemblent près de l'aérateur.
+Early shift tomorrow|Can you bring the calibrated meter just before sunrise? We'd like an oxygen reading by the fish and another at the far end of the pond.
+
+bike brake bleeding
+Spongy rear lever|Remove the wheel and insert the bleed block in the bicycle's caliper. Push fresh mineral oil through the hydraulic brake until no bubbles emerge.
+Hose fitting diagram|Attach the bleed syringe at the caliper and fit the funnel to the lever. Keep the brake pads away from spilled mineral oil.
+Purga del freno trasero|Acople la jeringa a la pinza de la bicicleta y elimine las burbujas del circuito hidráulico hasta que la maneta quede firme.
+Still feels soft|The rear brake lever comes back to the bar. Can you bring the syringe and bleed block when you work on my bicycle?
+
+bicycle wheel truing
+Rim runout measurement|Clamp the bicycle wheel in a truing stand and watch the gap at the pointer while turning the rim. Mark the largest lateral wobble.
+Spoke tension notes|Tighten the appropriate spokes by a quarter turn to pull the rim toward the center. Recheck wheel dish after correcting the wobble.
+Centrage de la roue|Sur le pied de dévoilage, repérez le voile latéral de la jante. Ajustez la tension des rayons et vérifiez le centrage de la roue.
+Rear wheel question|There is a side-to-side wobble where the rim passes the pointer. Which spokes should I tighten before we check the dish again?
+
+ceramic glaze trials
+The kiln test tile|Brush three glaze thicknesses on a numbered test tile. Record the cone and firing atmosphere with the finished color and surface texture.
+Crazing after cooling|Fine cracks can appear when a fired glaze contracts differently from the clay body. Compare the glaze-fit test tiles after they cool.
+Teste de esmalte cerâmico|As placas de teste recebem camadas diferentes de esmalte. Registre a temperatura do forno e procure pequenas fissuras depois da queima.
+The blue sample cracked|Which cone did our glazed test tile reach? I'd like to compare the thickness on the fired tiles before mixing the next glaze batch.
+
+pottery handle workshop
+Attaching a pulled handle|Wait until the mug wall and pulled handle have similar moisture. Score the joints and press them together with a little slip.
+Drying mugs evenly|Cover the handle with loose plastic so it dries at the same pace as the cup. Inspect both attachment points before the first firing.
+Asas de las tazas|La pared de la taza y el asa deben tener una humedad parecida. Raye las uniones y aplique barbotina antes de pegar las piezas.
+Workshop follow-up|My cup handle pulled away while drying overnight. Could we practice scoring the attachment points and wrapping the handle after class?
+
+bus stop accessibility
+Landing pad inspection|Measure the clear width of the bus boarding pad. A wheelchair ramp needs a level landing with room to turn beside the shelter.
+Shelter approach survey|Photograph the route from the sidewalk to each transit stop. Note curbs or poles that block wheelchair access to the bus ramp.
+Acesso ao ponto de ônibus|Meça o espaço livre para uma cadeira de rodas e verifique se a plataforma de embarque tem uma superfície plana junto ao abrigo.
+Stop opposite the library|The shelter bench leaves little room to deploy the wheelchair ramp. Please bring the measurements of the level boarding area.
+
+crosswalk timing study
+Pedestrian clearance intervals|Start timing when the walk signal changes to a flashing hand. Compare the clearance interval with the crossing distance at the intersection.
+Signal controller worksheet|Estimate walking speed for the longest crossing. Check whether a slower pedestrian reaches the curb before conflicting traffic starts.
+Temps de traversée|Chronométrez le feu piéton et comparez la distance du passage avec le temps de dégagement avant le démarrage des voitures.
+One more observation|The traffic light turned green while a slower walker was still crossing. Can we time the flashing hand during the next signal cycle?
+
+rowing stroke timing
+Crew video review|Freeze the footage as the blades enter the water. Compare the catch timing in seats two and three before they begin the leg drive.
+Practice on the water|Use a pause drill to synchronize the rowers at the catch. Keep the handle heights consistent as the blades square up.
+Ritmo de la tripulación|Los remeros revisan el vídeo para sincronizar la entrada de las palas en el agua y coordinar el inicio de la remada.
+Before our next outing|Seat three is dropping the blade early. Could you clip the video around the catch so we can try the pause drill on the water?
+
+kayak roll practice
+Pool session plan|Start upside down in the kayak and sweep the paddle toward the surface. Use the hip snap to right the boat before lifting your head.
+Recovery drill notes|A spotter supports the bow during roll practice. Keep the head low as the hips rotate the kayak upright in the pool.
+Esquimautage en piscine|Le kayakiste retourne son bateau avec un appui de la pagaie et un coup de hanches. La tête sort de l'eau en dernier.
+Wednesday in the pool|I'll bring a spray skirt. Could you spot the bow while I practice coming up with the hip snap instead of pulling my head up first?

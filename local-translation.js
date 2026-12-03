@@ -3,20 +3,24 @@ globalThis.LocalTabLanguage = (() => {
   const functionWords = [
     /\b(?:the|and|with|their|these|that|for|what|from|this|which|have|will|our|are|you|its|of|how)\b/gi,
     /\b(?:el|los|las|una|unos|unas|que|por|para|con|del|como|cuando|estos|esta|sus|pero|hay|entre|porque|cómo|cuáles|más|qué|sobre)\b/giu,
-    /\b(?:les|des|du|une|est|sont|avec|sur|pour|aux|cette|ces|dans|nous|vous|leur|leurs|quand|quels|comment|mais|par|au|quelle|quelles|aussi|tout)\b/giu
+    /\b(?:les|des|du|une|est|sont|avec|sur|pour|aux|cette|ces|dans|nous|vous|leur|leurs|quand|quels|comment|mais|par|au|quelle|quelles|aussi|tout)\b/giu,
+    /\b(?:os|um|uma|uns|umas|dos|das|aos|não|nosso|nossa|com|pelo|pela|pelos|pelas|essa|esse|esses|também|quando|qual|quais|porque|sobre|para)\b/giu
   ];
+  const languageCodes = ['en', 'es', 'fr', 'pt'];
   async function sourceLanguage(text) {
     if (text.length < 10) return null;
-    const reported = await chrome.i18n.detectLanguage(text);
+    let reported;
+    try { reported = await chrome.i18n.detectLanguage(text); } catch { /* Use the word counts below. */ }
     const best = reported?.languages?.[0];
     if (best?.language && !['un','und'].includes(best.language) && best.percentage >= 65 &&
         (reported.isReliable || best.percentage >= 85)) {
-      return ['es','fr'].includes(best.language) ? best.language : null;
+      const code = best.language.toLowerCase().split('-')[0];
+      return code !== 'en' && languageCodes.includes(code) ? code : null;
     }
-    const [english, spanish, french] = functionWords.map(re => (text.match(re) || []).length);
-    const count = Math.max(spanish, french);
-    if (count < 2 || count <= english || spanish === french) return null;
-    return spanish > french ? 'es' : 'fr';
+    const counts = functionWords.map(re => (text.match(re) || []).length);
+    const count = Math.max(...counts);
+    const index = counts.indexOf(count);
+    return count >= 2 && index > 0 && counts.lastIndexOf(count) === index ? languageCodes[index] : null;
   }
 
   const precisionFunctions = {

@@ -1,6 +1,6 @@
 # Comet Tab Archive
 
-Sort the tabs in each browser window by what you’re working on, then save and restore groups from Comet’s side panel. **Sort all tabs** runs on one click. The language models, page analysis and grouping run on your device and work offline.
+Sort the tabs in each browser window by what you’re working on, then save and restore groups from Comet’s side panel. **Sort all tabs** runs on one click. The language models and grouping run on your device. Already-loaded pages can be analyzed offline. Restoring a discarded tab may need a connection to its original website, just like opening it normally.
 
 A hackathon registration, judging rules and an email about the demo can belong together across three websites. Two products on the same shopping site can belong to different projects. The sorter uses the page contents and how you move between tabs to make that call. Its hardest case is an unfamiliar project whose references are missing. [First-click accuracy](#first-click-accuracy) · [Test case index](tests/README.md) · [Training data](#training-data)
 
@@ -8,40 +8,44 @@ A hackathon registration, judging rules and an email about the demo can belong t
 
 1. Clone the repository or download and extract its GitHub ZIP. Keep the whole folder, including `vendor/`, which contains the offline models.
 2. Open `comet://extensions` in Comet or `chrome://extensions` in Chrome. Enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
-3. Open the extension from the toolbar. Click **Sort all tabs** to group eligible tabs in each regular browser window. Tabs stay in their original windows. An uncertain tab can stay ungrouped and be reconsidered on the next click.
+3. Open the extension from the toolbar. Click **Sort all tabs** to group eligible tabs in each regular browser window. Tabs stay in their original windows. An uncertain tab can stay ungrouped and be reconsidered on the next click. New groups use short topic names. A later click can correct an earlier placement the sorter made when a Gmail message has since loaded and its body identifies a different open reference group.
 
 The extension requires Chrome 114 or newer, or a Chromium-based browser that implements its tab-group, storage and side-panel APIs. Loading the unpacked extension requires no build step. The side panel follows the browser’s light or dark appearance, uses consistent rounded corners and respects reduced-motion settings.
 
 ## First-click accuracy
 
-Version **3.4.4** exceeded 90% precision and recall on the main general and Gmail benchmarks. On a separate set of **108 previously unseen windows**, it recovered **89.57%** of intended pairs, and **70.85%** of the pairs it formed were correct. All evaluation windows contain fictional browsing activity.
+Version **3.4.5** recovered **95.30%** of the intended pairs at **96.72% precision** on the 108 windows that previously measured 70.85% precision and 89.57% recall. In the main general set, 14,915 of 15,281 tabs with an intended companion found one on the first click. The evaluations use fictional browsing data. [Release method, cases and complete placements](tools/training/release-345/method.md)
 
-Each row starts with empty groups and scores one call to the shipped planner. **Precision** measures how many proposed pairs belonged together. **Recall** measures how many intended pairs the sorter found. Putting an unrelated tab in a group of four creates four wrong pairs. **Exact windows** counts whole windows in which every tab had the intended companions, including tabs meant to stay alone.
+**Precision** measures how many pairs the sorter formed correctly. **Recall** measures how many intended pairs it recovered. **Exact windows** counts windows in which every tab ended up with its intended companions, including tabs that should stay alone.
 
 | Evaluation | Windows | Pair precision | Pair recall | Exact windows |
 | --- | ---: | ---: | ---: | ---: |
-| Main general browsing set | 1,000 | 96.95% | 95.21% | 622 |
-| Main Gmail-rich set | 200 | 94.88% | 93.09% | 115 |
-| ↳ Gmail thread to external page in those same windows | 200 | 96.51% | 92.98% | — |
+| General browsing | 1,000 | 97.00% | 95.03% | 618 |
+| Gmail-rich windows | 200 | 95.23% | 90.47% | 102 |
+| ↳ Gmail thread to external page | 200 | 96.71% | 90.01% | — |
 | Original regression set | 96 | 96.68% | 90.08% | 38 |
 | Illustrated examples | 6 | 100.00% | 100.00% | 6 |
-| Previously unseen project set | 108 | 70.85% | 89.57% | 30 |
-| ↳ Gmail thread to external page in those same windows | 108 | 67.30% | 93.45% | — |
+| Previously unseen projects (70.85% precision in 3.4.4) | 108 | 96.72% | 95.30% | 78 |
+| ↳ Gmail thread to external page | 108 | 93.19% | 95.63% | — |
+| Neighboring-project regression | 48 | 91.10% | 99.54% | 41 |
+| ↳ Gmail thread to external page | 48 | 92.31% | 100.00% | — |
+| Fresh independent projects | 48 | 91.81% | 97.73% | 40 |
+| ↳ Gmail thread to external page | 48 | 91.46% | 98.68% | — |
 
-On the unseen set, **107 of 108** Gmail threads with a matching reference found at least one. **54 of 108** threads that should have stayed alone also joined a group. The 108 windows recombine 182 authored inputs covering 32 new activities and distractions. They include mixed-language pages, lookalike projects and unrelated tab switches. The model was frozen before this set was scored. [Unseen cases and scoring method](tools/training/fourth-confirmation.md) · [Intended groups and observed placements](tools/training/data/confirmation-344) · [Per-window scores](tools/training/fourth-first-click-results.json)
+The final 48-window set was written separately and frozen before scoring. On the previous 108-window set, 15 of 108 threads whose references were missing still joined a group. On the fresh 48, that happened to 4 of 24. A separate 100-window stress test repeatedly used 18 closely related webpages with little distinguishing context. Its offline replay reached **58.35% precision and 49.51% recall**. [Fresh evaluation design](tools/training/data/confirmation-blind-345/README.md) · [Stress-test cases and method](tools/training/concrete-projects/method.md#difficult-neighboring-pages)
 
-The original 96-window baseline had 37.79% recall as first reported and 38.55% when replayed with corrected UTF-8 text. Two other development regression sets contain 410 and 360 windows. On the latter set’s 120 general windows, recall reached 98.99% while precision fell to 71.88%. Two large-window checks (103 and 227 tabs, both orders) grouped the radiation-therapy thread with exactly its three references in all four replays. These benchmarks feed the offline browser the extracted page text and usage signals. Separate browser tests click the real button, read fixture pages and check native tab groups. [Release comparisons](tools/training/first-click-results.md) · [Main results and placements](tools/training/release-344-canonical/method.md) · [Additional regressions and large windows](tools/training/release-344-independent/method.md)
+Two earlier regression sets cover 360 and 410 windows. The [release report](tools/training/release-345/method.md#earlier-regression-sets) includes their family scores, exact inference methods and per-window evidence. The 103- and 227-tab checks placed the dosimetry thread with all three medical-physics references in both tab orders. [Large-window results](tools/training/release-345/large.json) · [3.4.4 comparison](tools/training/release-344-canonical/method.md)
 
 ## What the extension reads and keeps
 
 | Signal | How it is used | Where it goes |
 | --- | --- | --- |
 | Open tab titles, URLs and page text | On a sort, the page reader takes up to 1,800 characters of readable text from each accessible page. When an excerpt is unavailable, the planner can still use the title, URL and other available signals. | Page excerpts and model vectors are processed on the device. The reader skips forms, editable fields and embedded frames. |
-| Open Gmail conversations | The reader uses the subject and up to three recent expanded messages. It skips mailbox listings, editable drafts, and text Gmail marks as quoted replies or signatures. | The sorter reads visible thread content through the open page. Training uses separately authored fictional messages. |
+| Open Gmail conversations | The reader uses the subject and up to three recent expanded messages. It skips mailbox listings, editable drafts, and text Gmail marks as quoted replies or signatures. | The sorter reads visible thread content through the open page. When a thread has been discarded, an explicit sort can reload it in the background and wait for the messages to render. When you switch away from a viewed conversation, the worker can retain its excerpt in memory for up to 15 minutes to use if the tab freezes. It keeps at most 16 such excerpts. Closing or navigating the tab, changing site access, or restarting the worker clears the relevant excerpts. The sort summary reports unreadable conversations. |
 | Tab activity | Recent visits, repeated switches in a focused window and which tab opened another can resolve ambiguous pages. Visit and switch counts lose half their weight in 12 hours. Last-viewed recency has a four-hour half-life. | Visit and switch records and the latest sort summary stay in browser-session storage. The extension requests no browsing-history permission. |
 | Groups and archive | Existing groups provide examples of your projects. The archive stores saved tab titles, URLs, group names and collections for restoring them. | The archive and hashed manual ungroup preferences stay in the browser profile’s local extension storage. |
 
-Pinned tabs, private windows and browser settings pages are skipped. Page access follows the browser’s site-access controls. The bundled MiniLM model compares the meaning of titles and excerpts. For windows of up to 72 eligible tabs, the sorter can also use a multilingual E5 model to distinguish nearby projects. Bundled translation models handle French and Spanish excerpts. The inference runtime loads its files from the extension itself. [Page reader](page-content.js) · [Usage and sorting](project-sorter.js) · [Permissions and network policy](manifest.json) · [Model sources and licenses](vendor/THIRD_PARTY.md)
+Pinned tabs, private windows and browser settings pages are skipped. Page access follows the browser’s site-access controls. The bundled MiniLM model compares the meaning of titles and excerpts. For windows of up to 72 eligible tabs, the sorter can also use a multilingual E5 model to distinguish nearby projects. Bundled translation models handle French, Portuguese and Spanish excerpts. For uncertain matches, a bundled Qwen reranker can compare the work described in two tabs on a compatible GPU. Its 452 MiB of model and runtime files are loaded on demand, and the GPU worker is released when idle. If the comparison cannot finish, the sorter uses the smaller local model and says so in the sidebar. The inference runtime loads its files from the extension itself. [Page reader](page-content.js) · [Usage and sorting](project-sorter.js) · [Permissions and network policy](manifest.json) · [Model sources and licenses](vendor/THIRD_PARTY.md)
 
 ## Training data
 
@@ -53,6 +57,8 @@ The datasets were built from authored page titles, excerpts and fictional emails
 | Continued MiniLM training | 10,000 distinct training windows, each contributing six related and six unrelated pairs. Another 1,000 validation and 1,000 test windows were reserved. | [Windows](tools/training/data/versions.jsonl.gz) · [Window audit](tools/training/versions-audit.json) · [Training and reproduction](tools/training/versions-training.md) |
 | General and Gmail grouping | **10,000 additional general and 2,000 additional Gmail training windows**, with 144,000 labeled pairs, 3,712 distinct training threads and 58 purposes. A validation set and a test set each contain a further 1,000 general and 200 Gmail windows. These labels train models that score purposes, pairs and groups using MiniLM’s representations. | [Documents, labels and windows](tools/training/data/transfer) · [Split and overlap audit](tools/training/data/transfer/audit.json) · [Training recipe](tools/training/transfer-training.md) |
 | Unfamiliar and neighboring projects | 4,600 further training windows for recognizing specific tasks and missing references. A later webpage scorer used 28 additional tasks with three authored pages each, reserving six tasks for calibration. | [Unfamiliar-project data and fit](tools/training/open-purpose-training.md) · [Multilingual scoring](tools/training/e5/model-and-evaluation.md) · [Webpage training and calibration](tools/training/web-boundaries/method.md) |
+
+The local verifier weighs a pair against its other possible companions. Its calibration set contains 240 windows built from 20 separately authored activities. A second model learns whether a Gmail thread belongs with an entire group of reference pages. It trained on 181,123 candidate thread–group matches, including windows from which the matching references had been removed. [Fitting, source data and calibration](tools/training/concrete-projects/method.md)
 
 Positive labels link pages serving the same activity, including related pages on different sites. Difficult negatives include unrelated products from the same store, assigned English reading beside leisure reading, a hackathon beside a social event, and a clinic bill beside a radiation-therapy research email. For ambiguous supplies, some examples change the simulated switching behavior while keeping the text fixed. The grouping target is the underlying activity. [Subject and activity catalog](tools/training/corpus_catalog.py) · [General and Gmail catalog](tools/training/transfer_catalog.py) · [Six readable example windows with expected groups](tools/training/first-click-examples.json)
 
@@ -68,7 +74,7 @@ PYTHON
 
 ## Tests and reproduction
 
-The [test case index](tests/README.md) links every executable suite and fixture. It covers sorting and archiving, including fragmented History groups, hackathons across sites, project-specific purchases, Gmail with missing or misleading references, permission failures, simultaneous tab operations and recovery after a browser restart. For 3.4.4, **9,473 Node tests and all 16 Comet browser test entries passed**. The mutation checker caught **10 of 10 deliberate faults** in temporary code copies. The browser suites use disposable profiles.
+The test suites cover sorting and archiving, including fragmented History groups, hackathons across sites, project-specific purchases, sleeping Gmail threads, missing or misleading references, permission failures and recovery after a browser restart. For 3.4.5, **9,506 Node tests and all 19 headless Chromium browser test entries passed**. The mutation checker caught **10 of 10 deliberate faults** in temporary code copies. The browser suites use separate, disposable profiles. [Test case index](tests/README.md)
 
 Run these from the repository root with Node.js 20 or newer. The last two commands download the test browser if needed and run the integration suite. To test an installed Comet instead, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its executable path and run `npm run test:browser`.
 
@@ -80,12 +86,13 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-To verify the main report without rerunning model inference, compare its counts against all 1,302 archived first-click placements. The [native benchmark instructions](tools/training/release-344-canonical/method.md) also show how to rerun inference with the bundled model. The [unseen-project instructions](tools/training/fourth-confirmation.md) include the source passages, data generator and replay command.
+To independently recount the main first-click results and the Gmail project regressions without opening a browser, run the commands below. The [release method](tools/training/release-345/method.md) also includes complete offline model replay instructions.
 
 ```sh
-node tools/training/e5/audit_native.cjs \
-  tools/training/release-344-canonical/results.json \
-  tools/training/release-344-canonical/placements.json.gz
+node tools/training/e5/audit_native.cjs tools/training/release-345/canonical.json tools/training/release-345/canonical.placements.json.gz
+node tools/training/evaluate_project_cases.cjs previous108 --audit tools/training/release-345/previous108.json
+node tools/training/evaluate_project_cases.cjs new48 --audit tools/training/release-345/new48.json
+node tools/training/evaluate_project_cases.cjs blind48 --audit tools/training/release-345/blind48.json
 ```
 
 ## Saving and restoring groups
@@ -124,4 +131,4 @@ If automatic archiving cannot initialize, valid saved entries remain readable an
 
 ## Permissions
 
-The extension uses `tabs` and `tabGroups` to inspect and place open tabs and to save and restore groups. It uses `scripting` and HTTP(S) site access to read excerpts from permitted open pages, `sidePanel` for the interface, `storage` for the archive and session records, and `alarms` for archive recovery. Grouping runs when you click **Sort all tabs**. [Extension manifest](manifest.json)
+The extension uses `tabs` and `tabGroups` to inspect and place open tabs and to save and restore groups. It uses `scripting` and HTTP(S) site access to read excerpts from permitted open pages, `sidePanel` for the interface, `storage` for the archive and session records, `alarms` for archive recovery, and `offscreen` to host the local GPU worker. Grouping runs when you click **Sort all tabs**. [Extension manifest](manifest.json)

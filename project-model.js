@@ -1626,7 +1626,91 @@
     return learnedAssignments(candidates, allProfiles, usage, vectors, result, owned, input);
   }
 
-  const api = { texts, plan, matchesGeneratedTitle, focusText };
+  async function planAsync(input, stats = {}) {
+    const prior = plan(input);
+    Object.assign(stats, {requested:0, scored:0});
+    if (!root.LocalQwen || !root.LocalConcreteProjects || !root.LocalBroadPurpose || !input.vectors?.size) return prior;
+    const broad = root.LocalBroadPurpose;
+    const nativeNames = new Map((input.groups || []).map(group => [group.id, group.title]));
+    const picks = new Map(prior.map(pick => [pick.tabId,pick.project]));
+    const rows = [];
+    for (const tab of input.tabs || []) {
+      if (tab.pinned || tab.autoSortExcluded || tab.status === 'loading' || tab.incognito) continue;
+      const doc = webDocument(tab);
+      if (!doc || doc.utility) continue;
+      const vector = input.vectors.get(doc.combined);
+      if (!vector?.foundation) continue;
+      const scores = broad.classify(vector.foundation);
+      let first = -Infinity, second = -Infinity, best = -1;
+      for (let k = 0; k < scores.length; k++) {
+        if (scores[k] > first) { second = first; first = scores[k]; best = k; }
+        else if (scores[k] > second) second = scores[k];
+      }
+      const logit = 2.35745 + 2.08021 * (first - .61766)/.28286 + 1.29515 * (first-second-.41588)/.27842;
+      // The adapted classifier learned broader browsing activities such as
+      // school subjects. Agreement with its independently trained counterpart
+      // helps distinguish a broad activity from a coincidental category name.
+      const head = knownPurposes();
+      const learned = head && purposeEvidence(vector, head);
+      let category, categoryPeak=0, categoryMargin=0, categoryCenter=0;
+      if (learned) {
+        let runner = -Infinity, first = -Infinity, index = -1;
+        for (let k=0;k<learned.scores.length;k++) {
+          const score=learned.scores[k];
+          if (score>first) {runner=first;first=score;index=k;}
+          else if (score>runner) runner=score;
+        }
+        category = head.labels[index]; categoryPeak=first;
+        categoryMargin=first-runner; categoryCenter=learned.centers[index];
+      }
+      const name = picks.get(tab.id);
+      const explicit = name && (subjects.some(sub => sub.name === name && sub.course.test(doc.subjectText)) ||
+        purposeName(name) === 'hackathons' && /hackathon|devpost/i.test(doc.combined + ' ' + doc.host)) ? name : null;
+      rows.push({tab, doc, vector, id:tab.id, entry:{tab}, native:nativeNames.get(tab.groupId),
+        explicit, category, categoryPeak, categoryMargin, categoryCenter, label:broad.labels[best], familiarity:1/(1+Math.exp(-logit)), mail:doc.host==='mail.google.com'});
+    }
+    const reserved = [...nativeNames.values(), ...(input.savedGroups || []).map(group => group.title),
+      ...(input.collections || []).flatMap(collection => [collection.title,
+        ...(collection.groups || []).map(group => group.title)])].filter(Boolean);
+    function makeName(records, names) {
+      const suggested = referenceName(records, input.vectors, names);
+      if (suggested && !names.has(keyFor(suggested))) return suggested;
+      for (const row of [...records].sort((a,b) => Number(a.mail)-Number(b.mail) || a.id-b.id)) {
+        const candidate = cleanName(row.doc.focus || row.doc.heading || '').split(/\s+/).slice(0,5).join(' ');
+        if (candidate && !names.has(keyFor(candidate))) return candidate.charAt(0).toUpperCase() + candidate.slice(1);
+      }
+      return null;
+    }
+    const reviewed = {rows, prior, usage:input.usage, makeName, reserved};
+    const reconsider = new Set(input.reassessmentMailIds || []);
+    if (!reconsider.size) return root.LocalConcreteProjects.review(reviewed, root.LocalQwen.scorePairs, stats);
+
+    // A previous group is a real placement. Require a positive direct comparison
+    // with a reference in the destination and separation from competing projects.
+    const references = new Map();
+    const scorePairs = async (docs, pairs) => {
+      const scores = await root.LocalQwen.scorePairs(docs, pairs);
+      for (const [k, [a, b]] of pairs.entries()) {
+        const thread = rows[a], reference = rows[b], score = scores?.[k];
+        if (!reconsider.has(thread.id) || !thread.mail || reference.mail || !reference.native || !Number.isFinite(score)) continue;
+        if (!references.has(thread.id)) references.set(thread.id, new Map());
+        const projects = references.get(thread.id);
+        projects.set(reference.native, Math.max(projects.get(reference.native) ?? -Infinity, score));
+      }
+      return scores;
+    };
+    const choices = await root.LocalConcreteProjects.review(reviewed, scorePairs, stats);
+    return choices.flatMap(choice => {
+      if (!reconsider.has(choice.tabId)) return [choice];
+      const projects = references.get(choice.tabId);
+      const score = projects?.get(choice.project);
+      if (stats.fallback || !(score > 0)) return [];
+      for (const [other, rival] of projects) if (other !== choice.project && score < rival + 1) return [];
+      return [{...choice, subject:true, verifiedThreadMove:true}];
+    });
+  }
+
+  const api = { texts, plan, planAsync, matchesGeneratedTitle, focusText };
   if (typeof module === 'object' && module.exports) {
     module.exports = {...api, trainingPairs(input, omittedLabels) {
       const {candidates, profiles} = dataFor(input);

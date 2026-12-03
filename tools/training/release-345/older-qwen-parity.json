@@ -1,0 +1,186 @@
+{
+  "selection": "Twelve lexicographically lowest text-pair digests per bank in the original signature-matched native vector capture. The packaged Qwen parameters and evaluation instruction are identical to the release. No truth or model scores were used for selection.",
+  "chromium": "159.0.8154.6",
+  "architecture": "ONNX Runtime WebGPU in the packaged browser extension versus local MLX 4-bit on Apple Silicon",
+  "stats": {
+    "requests": 1,
+    "cacheHits": 0,
+    "computed": 24,
+    "unavailable": 0,
+    "lastFailure": "",
+    "cached": 24
+  },
+  "rows": [
+    {
+      "bank": "360",
+      "key": "00560678d1634acd192c2a863651cf5abc223964ffd3039a4f1aec3fb409a396:30ce2cc00c9c2b8935a105e34a6813cfb7c5c13abdd22aa97f78fe8fc9e53d43",
+      "mlx": 4.108924388885498,
+      "native": 4.112432956695557,
+      "absoluteError": 0.0035085678100585938
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:3c3b9bf31c720675c4748e8114b6851bcb5a21a834217329c690053410e1f706",
+      "mlx": 2.8635830879211426,
+      "native": 2.8682773113250732,
+      "absoluteError": 0.004694223403930664
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:57095c9c41a6276e7c9b790a891f4ac173d795da87b447a8fa88c3424328fa4c",
+      "mlx": -6.900740623474121,
+      "native": -6.885074615478516,
+      "absoluteError": 0.01566600799560547
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:61a8fa1cd4a8ebd62edf15ab42900dd37aecc727c504a8d4161c0c8dca09f631",
+      "mlx": -11.812511444091797,
+      "native": -11.825324058532715,
+      "absoluteError": 0.012812614440917969
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:65b929a49cfaff71ca69bad98a331d2d478ff2c6e195904a6b132b604b267175",
+      "mlx": -7.820781707763672,
+      "native": -7.8347272872924805,
+      "absoluteError": 0.013945579528808594
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:692d34f416391027769dc9f60b24c17729cb4d2fba0328099b723b78c3dca273",
+      "mlx": -5.814197063446045,
+      "native": -5.832702159881592,
+      "absoluteError": 0.018505096435546875
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:96c4af146fe86a62c6cb2d5792d62d058f02ce9ee61c25c5f343f1d4587c68d5",
+      "mlx": -9.026294708251953,
+      "native": -9.024417877197266,
+      "absoluteError": 0.0018768310546875
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:a1e8707e8c991fee1394397d0cb92d2b011b5c350ce4a54acb161a90611c5395",
+      "mlx": -7.378019332885742,
+      "native": -7.383467197418213,
+      "absoluteError": 0.005447864532470703
+    },
+    {
+      "bank": "360",
+      "key": "0119ba0b655d86e2247dbcc590bf84f596f03c7d7277d8d0bf3a34b409f96977:b45a944f5af890ec4d3d4eb49fd5c44964d79d4ffe538e8c96c46afbb1deff0b",
+      "mlx": -12.025777816772461,
+      "native": -12.046793937683105,
+      "absoluteError": 0.02101612091064453
+    },
+    {
+      "bank": "360",
+      "key": "0170b030844d69368ee65fe8280214c23e759127c097be53707b643bbe5d5ff3:08cd1ed4fb350970ed3ba70405ebf14395b65180f7910fbb86d48779f45d1aae",
+      "mlx": -9.387455940246582,
+      "native": -9.391042709350586,
+      "absoluteError": 0.0035867691040039062
+    },
+    {
+      "bank": "360",
+      "key": "0170b030844d69368ee65fe8280214c23e759127c097be53707b643bbe5d5ff3:61a8fa1cd4a8ebd62edf15ab42900dd37aecc727c504a8d4161c0c8dca09f631",
+      "mlx": 6.749457359313965,
+      "native": 6.753297328948975,
+      "absoluteError": 0.0038399696350097656
+    },
+    {
+      "bank": "360",
+      "key": "0170b030844d69368ee65fe8280214c23e759127c097be53707b643bbe5d5ff3:7efd80572f978cf1f2b1649acce0843ff2639f8f9b92fff908180d32b7e19556",
+      "mlx": -8.079252243041992,
+      "native": -8.081716537475586,
+      "absoluteError": 0.00246429443359375
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:093947e3116c3b52a57d45650aadff8c2a5d3e481a6db2ecd8242243eb65333b",
+      "mlx": -8.872549057006836,
+      "native": -8.877848625183105,
+      "absoluteError": 0.005299568176269531
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:09a4a7bbd67c935deed2e5fa9d31c6a658e71527262201e12aef96cd9d49acf2",
+      "mlx": 3.8611199855804443,
+      "native": 3.8570644855499268,
+      "absoluteError": 0.004055500030517578
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:0abfa79656a12038e2e2fdee506484996e1a25fafdcf2dd35765ea122d07698a",
+      "mlx": -10.358467102050781,
+      "native": -10.354887962341309,
+      "absoluteError": 0.0035791397094726562
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:13586e9e78b15ce5588cdfecfd7ed2a436d68eb7dfdedb6afa0c01908628e817",
+      "mlx": -9.326706886291504,
+      "native": -9.340481758117676,
+      "absoluteError": 0.013774871826171875
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:17bcd1ee5071d0716f97c0b324b7ee224b21ec8e3db8bd610066188c482a22a0",
+      "mlx": -10.715246200561523,
+      "native": -10.737237930297852,
+      "absoluteError": 0.021991729736328125
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:18b83ea61516dc2a286a3011b3ef4672093011c2ee2c2ee5f8eb78c3d9e74704",
+      "mlx": -8.468963623046875,
+      "native": -8.477548599243164,
+      "absoluteError": 0.008584976196289062
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:18d4287739c4725c61b373ff295d7334d5ff294f48b6ce9e08ffe61d8659d242",
+      "mlx": -8.322425842285156,
+      "native": -8.324021339416504,
+      "absoluteError": 0.0015954971313476562
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:1fa26dae7aef5485534094f1917683a85f84e2985fe9aeb9fe5a8d8ad13c6054",
+      "mlx": -8.846628189086914,
+      "native": -8.84819507598877,
+      "absoluteError": 0.0015668869018554688
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:1ffc0c178cd41541eb9a983db2e4ed34aceb0b5f7fb6fa1c55c5439682e4cd73",
+      "mlx": 2.8604066371917725,
+      "native": 2.86739182472229,
+      "absoluteError": 0.006985187530517578
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:22c57d26d9bf90f300a87a173cab6730ae3e70356792e1a90519e946a78a9a1a",
+      "mlx": -3.8788938522338867,
+      "native": -3.8826513290405273,
+      "absoluteError": 0.003757476806640625
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:26e6f469dd2a9ca425ef609ccea7424b4e4a75aba2dc8639ed2281fa05cdbf82",
+      "mlx": -10.864057540893555,
+      "native": -10.870298385620117,
+      "absoluteError": 0.0062408447265625
+    },
+    {
+      "bank": "410",
+      "key": "0046ee893be1b8f88485f9600911b04939d6283e6a50b9c95331e1fd3c46f7ef:359499ac91e66afe6d97e0a21d5da52de5b70d156c7db8fbc39b7afa42b3a3c0",
+      "mlx": -10.963628768920898,
+      "native": -10.95146369934082,
+      "absoluteError": 0.012165069580078125
+    }
+  ],
+  "maxAbsoluteError": 0.021991729736328125,
+  "meanAbsoluteError": 0.008206695318222046,
+  "alsoRequestedByFinalRelease": 22
+}

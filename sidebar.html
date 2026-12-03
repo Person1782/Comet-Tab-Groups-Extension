@@ -14,7 +14,7 @@
           <svg class="app-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"></path></svg>
           <h1>Saved tabs</h1>
         </div>
-        <button id="refresh" class="icon-button" type="button" title="Refresh saved groups" aria-label="Refresh saved groups"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17"></path></svg></button>
+        <button id="refresh" class="icon-button" type="button" title="Refresh saved groups" aria-label="Refresh saved groups"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v5h-5M19.3 9a7.7 7.7 0 1 0 .2 5.5"></path></svg></button>
       </div>
       <div class="header-actions">
         <button id="save-window" class="command-button" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New collection</button>
@@ -47,6 +47,11 @@
       </main>
     </section>
 
+    <footer class="sidebar-footer">
+      <span>Made by Rishab Manas</span>
+      <a href="https://github.com/Person1782" target="_blank" rel="noopener noreferrer" aria-label="Rishab Manas on GitHub">GitHub<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8m-6 0h6v6"></path></svg></a>
+    </footer>
+
     <dialog id="collection-dialog" aria-labelledby="collection-dialog-title">
       <form id="collection-form">
         <h2 id="collection-dialog-title" class="dialog-title">New collection</h2>
@@ -54,7 +59,7 @@
         <label for="collection-name">Collection name</label>
         <input id="collection-name" name="name" type="text" maxlength="80" placeholder="e.g. Research" autocomplete="off" required>
         <div id="collection-options" class="collection-options"></div>
-        <button id="reload-collection" class="secondary-button" type="button">Refresh groups</button>
+        <button id="reload-collection" class="secondary-button" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v5h-5M19.3 9a7.7 7.7 0 1 0 .2 5.5"></path></svg>Refresh groups</button>
         <p class="dialog-hint">Saving closes selected open groups and moves selected saved groups into this collection.</p>
         <p id="collection-error" class="collection-error" aria-live="polite"></p>
         <div class="dialog-actions">

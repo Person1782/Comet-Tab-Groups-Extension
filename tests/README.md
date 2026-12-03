@@ -1,6 +1,6 @@
 # Test cases
 
-Start here to find a specific case or replay a failure. Each suite links to its executable cases and assertions. Generated cases include their seed or schedule number in the test name. For first-click grouping accuracy, see the [project README](../README.md), [release benchmark](../tools/training/release-344-canonical/method.md) and [unseen project cases](../tools/training/fourth-confirmation.md). Those evaluations compare predicted groups with labeled windows.
+Each suite links to its executable cases and assertions. Generated cases include their seed or schedule number in the test name. The first-click benchmarks compare predicted groups with labeled windows and count incorrectly joined and missed pairs separately. [Accuracy overview](../README.md#first-click-accuracy) · [Current release evaluation](../tools/training/release-345/method.md) · [Independent project cases](../tools/training/data/confirmation-345/README.md)
 
 ## Running the tests
 
@@ -14,7 +14,7 @@ Run these commands from the repository root with Node.js 20 or newer.
 | Ten deliberate faults in temporary source copies | `npm run test:mutations` |
 | Both real-browser suites | `npm ci`, then `npx playwright install chromium`, then `npm run test:browser` |
 
-For an installed Comet browser, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its executable path before running the browser suites. Each launch uses a disposable profile. The archive tests serve local pages and the sorting tests run offline with supplied page content.
+For an installed Comet browser, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its executable path before running the browser suites. Each launch uses a disposable profile. The discarded-tab fixture uses OpenSSL on the test machine to create a temporary certificate for its loopback server. The archive tests serve local pages and the sorting tests run offline with supplied page content.
 
 ## Tab sorting
 
@@ -23,10 +23,13 @@ For an installed Comet browser, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its exec
 | [Project classification](project-model.test.js) | Shared and distinct shopping purposes, hackathon registrations, school subjects, outside reading, sports, project names, Gmail threads, paraphrases, switching signals, conflicting evidence and protected groups. |
 | [One-click sorting](project-sorter.test.js) | Multi-window targeting, retiring automatic sorting, recent visits and return switches, concurrent clicks, pages changing mid-sort, native group reuse, manual changes and rollback. |
 | [Page excerpts](page-content.test.js) | Navigation and permission changes, slow-loading or inaccessible pages, repeated reads and fresh Gmail replies at the same URL. |
-| [Local translation](local-translation.test.js) | Excerpt translation, protected pages, missing resources, preserving original tab titles and URLs, and passing Portuguese text to the multilingual encoder. |
+| [Local translation](local-translation.test.js) | Excerpt translation, protected pages, missing resources, preserving original tab titles and URLs, and selecting Portuguese for local translation. |
+| [Offline pair comparisons](qwen-client.test.js) · [headless Chromium model check](../tools/training/qwen/verify_browser.cjs) | On-demand GPU inference, score ordering, duplicate comparisons, bounded batches, cache reuse and recovery when the GPU cannot finish. |
 | [Group decisions](purpose-decoder.test.js) | Dense and sparse evidence, a matching pair near the end of a 1,000-tab window, isolated tabs, unmatched threads, incomplete evidence and existing groups. |
 | [Unfamiliar projects](open-purpose.test.js) | Research mail with two matching references, protected native groups, missing model output and large windows. |
 | [Splitting web-page groups](web-boundary.test.js) | Two distinct activities proposed as one group, reversed input order, duplicate or invalid evidence and group names already in use. |
+| [Local verifier decisions](concrete-projects.test.js) | Reads a message body, weighs candidate reference groups, handles a missing or partial score set, protects broad subjects, and fairly selects reference candidates in large windows. |
+| [Offline GPU client](qwen-client.test.js) | Checks content-keyed score caching, input validation, partial results and failure handling. |
 
 ## Archiving, restoring and sidebar behavior
 
@@ -52,7 +55,7 @@ For an installed Comet browser, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its exec
 | File | What it exercises or supplies |
 | --- | --- |
 | [Archive browser suite](browser-smoke.cjs) | The shipped service worker and sidebar in Chromium. Cases cover saving and restoring near-duplicates, autosaving edits, browser restart, abrupt browser-process termination, exchanged tabs and navigation during a restore. |
-| [Sorting browser suite](project-browser.cjs) | One click through the sidebar with actual model files and native tab groups. Cases cover project-specific purchases across windows, reuniting History groups, identical titles in different subjects, hackathons, Gmail and medical physics, Spanish-to-English matching, and separating art inventory from a yearbook. |
+| [Sorting browser suite](project-browser.cjs) | One click through the sidebar with actual model files and native tab groups. Cases cover project-specific purchases across windows, reuniting History groups, identical titles in different subjects, hackathons, Gmail and medical physics, reading discarded and frozen Gmail threads, correcting an earlier Shopping placement after a dosimetry message loads, the refresh animation and footer, Spanish-to-English matching, and separating art inventory from a yearbook. |
 | [Shopping and hackathon fixtures](purpose-scenarios.cjs) | The event, retailer and unrelated pages used by the sorting browser suite, including multiple registration platforms and product types. |
 | [Chrome API harness](chrome-harness.js) | Simulated tabs, windows, tab groups, storage and worker events with controllable timing and fault injection. |
 | [Sidebar harness](sidebar-harness.js) | Loads the shipped sidebar markup and script with a simulated DOM, browser replies and timers. |

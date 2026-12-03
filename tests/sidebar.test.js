@@ -398,3 +398,32 @@ test('saved-card reordering keeps identity and focus and deleted cards do not li
   assert.equal(harness.get('saved-groups').children.length, 1);
   assert.equal(harness.get('saved-groups').children[0], second);
 });
+
+test('refresh finishes a full icon turn even when a local read completes immediately', async () => {
+  const h = await ready(createSidebar());
+  const button = h.get('refresh');
+  const icon = button.querySelector('svg');
+  let turns;
+  let initial;
+  icon.animate = (frames, options) => {
+    initial = options.iterations;
+    return {currentTime: 0, effect: {updateTiming(options) { turns = options.iterations; }}};
+  };
+  await h.fire(button);
+  assert.equal(initial, Infinity);
+  assert.equal(turns, 1);
+  assert.equal(button.getAttribute('aria-busy'), 'false');
+  const waiting = deferred();
+  h.respond(() => waiting.promise);
+  turns = null;
+  await h.fire(button);
+  assert.equal(button.getAttribute('aria-busy'), 'true');
+  assert.equal(turns, null);
+  waiting.resolve({ok:true, result:emptyState()});
+  await h.flush();
+  assert.equal(turns, 1);
+  assert.equal(button.disabled, false);
+  const footer = h.document.querySelector('footer');
+  assert.match(footer.textContent, /Made by Rishab Manas/);
+  assert.equal(footer.querySelector('a').getAttribute('href'), 'https://github.com/Person1782');
+});

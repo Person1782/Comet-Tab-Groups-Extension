@@ -4,8 +4,30 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const {tmpdir} = require('node:os');
 const {join} = require('node:path');
+const {gzipSync} = require('node:zlib');
 const {chromium} = require('playwright');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+// Only used inside disposable evaluation profiles. Record numeric results for
+// comparing inference implementations, without archiving document text again.
+function traceVerifierScores() {
+  const scorer = globalThis.LocalQwen;
+  if (!scorer) return;
+  const audit = new Map();
+  globalThis.readBenchmarkScores = () => [...audit];
+  globalThis.LocalQwen = Object.freeze({...scorer, async scorePairs(docs, pairs) {
+    const scores = await scorer.scorePairs(docs, pairs);
+    const keys = await Promise.all(docs.map(async doc => {
+      const text = String(doc || '').slice(0, 1000).replace(/<\|[^|<>]{1,64}\|>/g, ' ').trim();
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(bytes)].map(x => x.toString(16).padStart(2, '0')).join('');
+    }));
+    for (const [index, [left, right]] of pairs.entries()) {
+      if (Number.isFinite(scores[index])) audit.set(keys[left] + ':' + keys[right], scores[index]);
+    }
+    return scores;
+  }});
+}
 
 function runtimeIdentity(directory) {
   const worker = fs.readFileSync(join(directory, 'worker.js'), 'utf8');
@@ -14,6 +36,14 @@ function runtimeIdentity(directory) {
   for (const dir of ['vendor/ort', 'vendor/minilm', 'vendor/e5', 'vendor/bergamot']) {
     for (const file of fs.readdirSync(join(directory, dir)).sort()) {
       if (/\.(wasm|onnx|bin|txt|json|spm)$/i.test(file) && !/^(config|model-sources|ThirdPartyNotices)/.test(file)) names.add(join(dir, file));
+    }
+  }
+  if (fs.existsSync(join(directory, 'vendor/qwen'))) {
+    for (const file of fs.readdirSync(join(directory, 'vendor/qwen'))) {
+      if (/\.(?:wasm|onnx|bin|json|m?js)$/i.test(file)) names.add(join('vendor/qwen', file));
+    }
+    for (const file of fs.readdirSync(directory)) {
+      if (/^qwen-.*\.(?:html|m?js)$/i.test(file)) names.add(file);
     }
   }
   return Object.fromEntries([...names].sort().map(file => [file, sha(fs.readFileSync(join(directory, file)))]));
@@ -44,9 +74,11 @@ async function runShard(windows, directory, index, signature, output) {
     await context.setOffline(true);
     const isWorker = worker => worker.url().endsWith('/worker.js');
     const worker = context.serviceWorkers().find(isWorker) || await context.waitForEvent('serviceworker', {predicate: isWorker});
+    if (artifact) await worker.evaluate(traceVerifierScores);
     let stringsEncoded = 0;
     let secondaryViews = 0;
     let translatedTabs = 0;
+    const review = {requested: 0, scored: 0, windowsRequested: 0, windowsScored: 0, partialWindows: 0};
     for (const row of windows) {
       const result = await worker.evaluate(async input => {
         const tabs = await LocalTabLanguage.prepare(input.tabs);
@@ -67,26 +99,43 @@ async function runShard(windows, directory, index, signature, output) {
         const fullTabs = texts.e5Texts || [];
         if (tabs.length > 72 && fullTabs.length) throw Error('Unexpected E5 request for a large window.');
         for (const text of fullTabs) assertVector(vectors.get(text)?.e5, 'E5');
+        const stats = {};
+        const choices = ProjectModel.planAsync ? await ProjectModel.planAsync({...data, vectors}, stats) :
+          ProjectModel.plan({...data, vectors});
         return {
           primary: texts.length, secondary: fullTabs.length,
           translated: tabs.filter((tab, i) => tab.pageContent !== input.tabs[i].pageContent).length,
-          choices: ProjectModel.plan({...data, vectors}),
+          choices, requested: stats.requested ?? 0, scored: stats.scored ?? 0,
         };
       }, row.input);
       stringsEncoded += result.primary;
       secondaryViews += result.secondary;
       translatedTabs += result.translated;
+      assert.ok(Number.isInteger(result.scored) && result.scored >= 0 && Number.isInteger(result.requested) &&
+        result.scored <= result.requested, 'Invalid local verifier coverage');
+      review.requested += result.requested;
+      review.scored += result.scored;
+      review.windowsRequested += Number(result.requested > 0);
+      review.windowsScored += Number(result.scored > 0);
+      review.partialWindows += Number(result.scored < result.requested);
       picks.push(result.choices);
-      if (output && (picks.length === 1 || picks.length % 50 === 0 || picks.length === windows.length)) {
-        console.log('Shard', index + 1, picks.length, '/', windows.length, 'windows in', Math.round((Date.now() - started) / 1000), 'seconds');
+      if (output && (picks.length === 1 || picks.length % 25 === 0 || picks.length === windows.length)) {
+        console.log('Shard', index + 1, picks.length, '/', windows.length, 'windows in', Math.round((Date.now() - started) / 1000),
+          'seconds, verified pairs', review.scored, '/', review.requested);
       }
     }
     const report = {
       index, windows: windows.length, elapsedMs: Date.now() - started, assetSignature: signature,
-      input_sha256: inputSHA, placements_sha256: sha(JSON.stringify(picks)), stringsEncoded, secondaryViews, translatedTabs,
+      input_sha256: inputSHA, placements_sha256: sha(JSON.stringify(picks)), stringsEncoded, secondaryViews, translatedTabs, review,
       browserVersion: context.browser()?.version() || await worker.evaluate(() => navigator.userAgent), picks,
     };
     if (artifact) {
+      const nativeScores = await worker.evaluate(() => globalThis.readBenchmarkScores?.());
+      if (nativeScores) {
+        const bytes = gzipSync(JSON.stringify(nativeScores));
+        fs.writeFileSync(artifact + '.native-scores.json.gz', bytes);
+        report.nativeScores = {distinct: nativeScores.length, gzip_sha256: sha(bytes)};
+      }
       fs.writeFileSync(artifact + '.partial', JSON.stringify(report));
       fs.renameSync(artifact + '.partial', artifact);
     }
@@ -128,6 +177,8 @@ async function runPackagedPlanner(windows, directory, output) {
     strings_encoded: runs.reduce((n, run) => n + run.stringsEncoded, 0),
     secondary_views: runs.reduce((n, run) => n + run.secondaryViews, 0),
     translated_tabs: runs.reduce((n, run) => n + run.translatedTabs, 0),
+    verifier: Object.fromEntries(['requested', 'scored', 'windowsRequested', 'windowsScored', 'partialWindows'].map(key =>
+      [key, runs.reduce((sum, run) => sum + (run.review?.[key] || 0), 0)])),
     choices: runs.flatMap(run => run.picks), shards: runs.map(({picks, ...metadata}) => metadata),
     window_ids_sha256: sha(windows.map(row => row.id).join('\n') + '\n'),
     input_sha256: sha(JSON.stringify(windows.map(row => row.input))),

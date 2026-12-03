@@ -1,0 +1,14 @@
+{
+  "windows": 108,
+  "reportSHA": "01f7f5550d26ace9a8bc6cba37e1d93a74d17ac506eea19528a822077f2ee85f",
+  "placementsSHA": "e6ff82db314eaa5991d037563f6440cec9526d36edca9b089b977ab095515773",
+  "placementsGzipSHA": "d7d3b0a0658c2c6eb46b75de36438c58e2660b1c585c33611fe834c2165e7675",
+  "nativeScoreArchiveSHA": "ae654704f299be81d54170738f9ccb2d3da3e54505776d9371cbc27c45ccd17f",
+  "strictMailIndependentRecount": {
+    "tp": 219,
+    "fp": 16,
+    "fn": 10,
+    "tn": 1617
+  },
+  "originalBaselineChoicesEqualDirect": true
+}

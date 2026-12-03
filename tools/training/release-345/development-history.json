@@ -1,0 +1,222 @@
+[
+  {
+    "assetSignature": "a5df55ac872563554d21b9d006a70b992fc324d28ef04acc9e8a207e43d07451",
+    "overall": {
+      "tp": 215,
+      "fp": 27,
+      "fn": 1,
+      "tn": 1611,
+      "tabs": 444,
+      "duplicate_proposals": 0,
+      "exact": 42,
+      "micro_precision": 0.88843,
+      "micro_recall": 0.99537,
+      "micro_f1": 0.938865
+    },
+    "strictMail": {
+      "tp": 72,
+      "fp": 4,
+      "fn": 0,
+      "tn": 522,
+      "tabs": 444,
+      "duplicate_proposals": 0,
+      "exact": 46,
+      "micro_precision": 0.947368,
+      "micro_recall": 1,
+      "micro_f1": 0.972973
+    },
+    "exactWindows": 42,
+    "unmatchedEmails": {
+      "grouped": 1,
+      "total": 46
+    },
+    "input_sha256": "a9a6fb9669efe8af7d55b981d236d2a0f13f6b5daf4293f32076952ebcc62224",
+    "verifier": {
+      "requested": 1818,
+      "scored": 1818,
+      "windowsRequested": 47,
+      "windowsScored": 47,
+      "partialWindows": 0
+    },
+    "candidate": "B",
+    "label": "First independent check"
+  },
+  {
+    "assetSignature": "5d63aaae8accac7bdf8082ea1d7309f52088fcf65bc7a83579d7746942867e3a",
+    "overall": {
+      "tp": 215,
+      "fp": 45,
+      "fn": 1,
+      "tn": 1593,
+      "tabs": 444,
+      "duplicate_proposals": 0,
+      "exact": 33,
+      "micro_precision": 0.826923,
+      "micro_recall": 0.99537,
+      "micro_f1": 0.903361
+    },
+    "strictMail": {
+      "tp": 72,
+      "fp": 12,
+      "fn": 0,
+      "tn": 514,
+      "tabs": 444,
+      "duplicate_proposals": 0,
+      "exact": 40,
+      "micro_precision": 0.857143,
+      "micro_recall": 1,
+      "micro_f1": 0.923077
+    },
+    "exactWindows": 33,
+    "unmatchedEmails": {
+      "grouped": 8,
+      "total": 46
+    },
+    "input_sha256": "a9a6fb9669efe8af7d55b981d236d2a0f13f6b5daf4293f32076952ebcc62224",
+    "verifier": {
+      "requested": 1790,
+      "scored": 1790,
+      "windowsRequested": 46,
+      "windowsScored": 46,
+      "partialWindows": 0
+    },
+    "candidate": "L",
+    "label": "Frozen broad-subject candidate"
+  },
+  {
+    "assetSignature": "5d63aaae8accac7bdf8082ea1d7309f52088fcf65bc7a83579d7746942867e3a",
+    "overall": {
+      "tp": 654,
+      "fp": 40,
+      "fn": 27,
+      "tn": 5157,
+      "tabs": 1162,
+      "duplicate_proposals": 0,
+      "exact": 80,
+      "micro_precision": 0.942363,
+      "micro_recall": 0.960352,
+      "micro_f1": 0.951273
+    },
+    "strictMail": {
+      "tp": 220,
+      "fp": 24,
+      "fn": 9,
+      "tn": 1609,
+      "tabs": 1162,
+      "duplicate_proposals": 0,
+      "exact": 91,
+      "micro_precision": 0.901639,
+      "micro_recall": 0.960699,
+      "micro_f1": 0.930233
+    },
+    "exactWindows": 80,
+    "unmatchedEmails": {
+      "grouped": 21,
+      "total": 108
+    },
+    "input_sha256": "273fd8223079ee67d718929e0feecee827ebc3bdf188c43832000a1c2e83df0d",
+    "verifier": {
+      "requested": 5721,
+      "scored": 5721,
+      "windowsRequested": 108,
+      "windowsScored": 108,
+      "partialWindows": 0
+    },
+    "candidate": "L",
+    "label": "Previously-70.85% project regression"
+  },
+  {
+    "overall": {
+      "tp": 215,
+      "fp": 30,
+      "fn": 1,
+      "tn": 1608,
+      "tabs": 444,
+      "duplicate_proposals": 0,
+      "exact": 38,
+      "micro_precision": 0.877551,
+      "micro_recall": 0.99537,
+      "micro_f1": 0.932755
+    },
+    "strictMail": {
+      "tp": 72,
+      "fp": 7,
+      "fn": 0,
+      "tn": 519,
+      "tabs": 444,
+      "duplicate_proposals": 0,
+      "exact": 43,
+      "micro_precision": 0.911392,
+      "micro_recall": 1,
+      "micro_f1": 0.953642
+    },
+    "exactWindows": 38,
+    "unmatchedEmails": {
+      "grouped": 5,
+      "total": 46
+    },
+    "candidate": "AC",
+    "label": "new48 regression after initial split protection",
+    "input_sha256": "a9a6fb9669efe8af7d55b981d236d2a0f13f6b5daf4293f32076952ebcc62224",
+    "plannerHashes": {
+      "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+      "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+      "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+      "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+      "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+      "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+      "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+      "vendor/minilm/purpose-concrete.js": "5cd229921b2f5b1be7f36924b50414119b807b7b86f5d2a792ed2cb87c5055c8",
+      "vendor/minilm/purpose-mail-groups.js": "075144bfe4bc50485014838fc29f447415c9e119cde87ae02429a45cf5d9ceec",
+      "concrete-projects.js": "ebd02baf7b36cf15f65b1166568c2b0cf3546d4bb15fc3cbbb39a80c6f9c2038",
+      "project-model.js": "aed40bbc61b7ddbb12f2f08afc98efc9fdc830d956cbd87bfec71a45f5b730a3"
+    }
+  },
+  {
+    "overall": {
+      "tp": 649,
+      "fp": 18,
+      "fn": 32,
+      "tn": 5179,
+      "tabs": 1162,
+      "duplicate_proposals": 0,
+      "exact": 80,
+      "micro_precision": 0.973013,
+      "micro_recall": 0.95301,
+      "micro_f1": 0.962908
+    },
+    "strictMail": {
+      "tp": 219,
+      "fp": 12,
+      "fn": 10,
+      "tn": 1621,
+      "tabs": 1162,
+      "duplicate_proposals": 0,
+      "exact": 94,
+      "micro_precision": 0.948052,
+      "micro_recall": 0.956332,
+      "micro_f1": 0.952174
+    },
+    "exactWindows": 80,
+    "unmatchedEmails": {
+      "grouped": 14,
+      "total": 108
+    },
+    "candidate": "AC",
+    "label": "previous108 regression after initial split protection",
+    "input_sha256": "273fd8223079ee67d718929e0feecee827ebc3bdf188c43832000a1c2e83df0d",
+    "plannerHashes": {
+      "vendor/minilm/purpose-head.js": "ada7719164cc1c5f9005b8b36852fbb449998711e328fc1df36b086bd8af1f68",
+      "vendor/minilm/purpose-broad.js": "65083b36303d7cd94e925f9320d0ac9f7794bdeedd9b30daeba80f072150fff9",
+      "vendor/minilm/purpose-metric.js": "a5cf1b4785365422e1b8659088a7f93c2944c29e4778935d6dfc9445d926c5e1",
+      "vendor/minilm/purpose-decoder.js": "a7a3b7eea8f21c8224f45d31a9d93037b39dc70c3079898f15297fd7f399350d",
+      "vendor/minilm/purpose-semantic-check.js": "2880fcc1ae7b17141f1b0513b2486a2833a9b9f264b966b3afbefeaec732e186",
+      "vendor/minilm/purpose-open.js": "c4b625a578d52415f820d8992e8a4c963ca5c3f71ba3f8d73482bc53488b47b7",
+      "vendor/minilm/purpose-boundary.js": "0427f3e33f6fe559e08fee1b9fffcb26c581b3f032e486df0f19185553d3cb14",
+      "vendor/minilm/purpose-concrete.js": "5cd229921b2f5b1be7f36924b50414119b807b7b86f5d2a792ed2cb87c5055c8",
+      "vendor/minilm/purpose-mail-groups.js": "075144bfe4bc50485014838fc29f447415c9e119cde87ae02429a45cf5d9ceec",
+      "concrete-projects.js": "ebd02baf7b36cf15f65b1166568c2b0cf3546d4bb15fc3cbbb39a80c6f9c2038",
+      "project-model.js": "aed40bbc61b7ddbb12f2f08afc98efc9fdc830d956cbd87bfec71a45f5b730a3"
+    }
+  }
+]
