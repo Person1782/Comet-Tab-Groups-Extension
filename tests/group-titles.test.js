@@ -78,12 +78,41 @@ test('clear activity, subject, and project labels survive unrelated brand and pr
     ['Hackathons', ['Harbor Hacks · Luma', 'Valley AI Hackathon · Luma']],
     ['History', ['Medieval trade routes - Classroom', 'Treaty of Versailles - Google Docs']],
     ['Medical physics', ['Dose calculation in GATE', 'Simulation update - Gmail']],
-    ['VEX robotics', ['UHMWPE string - Amazon', 'Winch assembly - Google Docs']],
     ['skyFRAME', ['OV2640 module - Amazon', 'Eyeglass camera mount - Onshape']]
   ];
   for (const [source, headings] of examples) {
     assert.equal(label(source, headings.map(title => ({title}))), source);
   }
+});
+
+test('a compact interest or established short project name sheds the browsing task', () => {
+  for (const [source, expected] of [
+    ['VEX robotics', 'VEX'], ['VEX robotics research notes', 'VEX'],
+    ['Conrad Challenge planning', 'Conrad'], ['Photography tutorials', 'Photography'],
+    ['Clinical dosimetry research', 'Dosimetry'], ['Shopping · Electronics', 'Electronics'], ['Shopping · Home', 'Homewares'],
+    ['Medical physics notes', 'Medical physics'], ['Wind Tunnel planning', 'Wind Tunnel'],
+    ['Artificial intelligence research', 'AI'], ['Computer science', 'CS'], ['Kayaking tips', 'Kayaking']
+  ]) assert.equal(label(source, []), expected);
+});
+
+test('an interest used as a whole heading can replace a more specific model label', () => {
+  const tabs = [{title:'Orienteering - club website'}, {title:'Orienteering routes and maps'}];
+  assert.equal(label('Orienteering routes', tabs), 'Orienteering');
+  assert.equal(label('Orienteering routes', [...tabs].reverse()), 'Orienteering');
+});
+
+test('shortening preserves the qualifier that distinguishes school and personal groups', () => {
+  const tabs = [{title:'Chess'}, {title:'Chess openings guide'}];
+  for (const source of ['Chess class', 'School Chess', 'Personal Chess']) {
+    assert.equal(label(source, tabs), source);
+  }
+  assert.equal(label('VEX robotics class', []), 'VEX class');
+  assert.equal(label('School VEX robotics notes', []), 'School VEX');
+  assert.equal(shorten('VEX robotics class', [], new Set(['vex class'])), 'VEX robotics class');
+});
+
+test('a short form already used by another project keeps the original name', () => {
+  assert.equal(shorten('VEX robotics', [], new Set(['vex'])), 'VEX robotics');
 });
 
 test('a topic with connecting words keeps its natural name', () => {

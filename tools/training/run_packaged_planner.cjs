@@ -100,8 +100,9 @@ async function runShard(windows, directory, index, signature, output) {
         if (tabs.length > 72 && fullTabs.length) throw Error('Unexpected E5 request for a large window.');
         for (const text of fullTabs) assertVector(vectors.get(text)?.e5, 'E5');
         const stats = {};
-        const choices = ProjectModel.planAsync ? await ProjectModel.planAsync({...data, vectors}, stats) :
+        const proposals = ProjectModel.planAsync ? await ProjectModel.planAsync({...data, vectors}, stats) :
           ProjectModel.plan({...data, vectors});
+        const choices = globalThis.InterestGroups ? InterestGroups.reconcile(data, proposals) : proposals;
         return {
           primary: texts.length, secondary: fullTabs.length,
           translated: tabs.filter((tab, i) => tab.pageContent !== input.tabs[i].pageContent).length,

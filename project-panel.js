@@ -31,7 +31,7 @@
   function render(result) {
     state = result;
     renderControls();
-    if (sortingOnce || state.running) feedback.textContent = 'Checking for project matches…';
+    if (sortingOnce || state.running) feedback.textContent = 'Finding related tabs…';
     else feedback.textContent = state.summary || '';
     const matches = state.assignments || [];
     list.replaceChildren();
@@ -59,7 +59,7 @@
     if (!state || state.running || sortingOnce) return;
     sortingOnce = true;
     renderControls();
-    feedback.textContent = 'Checking for project matches…';
+    feedback.textContent = 'Finding related tabs…';
     try {
       const result = await request('sortNow');
       ++revision;

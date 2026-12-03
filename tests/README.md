@@ -1,6 +1,6 @@
 # Test cases
 
-Each suite links to its executable cases and assertions. Generated cases include their seed or schedule number in the test name. The first-click benchmarks compare predicted groups with labeled windows and count incorrectly joined and missed pairs separately. [Accuracy overview](../README.md#first-click-accuracy) · [Current release evaluation](../tools/training/release-345/method.md) · [Independent project cases](../tools/training/data/confirmation-345/README.md)
+Each suite links to its executable cases and assertions. Generated cases include their seed or schedule number in the test name. The first-click benchmarks compare predicted groups with labeled windows and count incorrectly joined and missed pairs separately. [Accuracy overview](../README.md#first-click-accuracy) · [3.4.7 interest replay](../tools/training/replay_interests.cjs) · [3.4.5 model evaluation](../tools/training/release-345/method.md) · [Independent project cases](../tools/training/data/confirmation-345/README.md)
 
 ## Running the tests
 
@@ -22,7 +22,8 @@ For an installed Comet browser, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its exec
 | --- | --- |
 | [Project classification](project-model.test.js) | Shared and distinct shopping purposes, hackathon registrations, school subjects, outside reading, sports, project names, Gmail threads, paraphrases, switching signals, conflicting evidence and protected groups. |
 | [One-click sorting](project-sorter.test.js) | Multi-window targeting, retiring automatic sorting, recent visits and return switches, concurrent clicks, pages changing mid-sort, native group reuse, manual changes and rollback. |
-| [Group names](group-titles.test.js) | Short names from chat prompts, school portals, repeated project headings and page text. Covers capitalization, names already in use, and sign-in text shared by unrelated pages. |
+| [Group names](group-titles.test.js) | One-word topics, proper names, short course labels, capitalization and conflicts with existing names. |
+| [Shared interests](interest-groups.test.js) | Related activities across websites, school and personal uses of the same topic, ambiguous references and protected groups. The one-click suite also checks repairs of existing mixed groups. |
 | [Page excerpts](page-content.test.js) | Navigation and permission changes, slow-loading or inaccessible pages, repeated reads and fresh Gmail replies at the same URL. |
 | [Local translation](local-translation.test.js) | Excerpt translation, protected pages, missing resources, preserving original tab titles and URLs, and selecting Portuguese for local translation. |
 | [Offline pair comparisons](qwen-client.test.js) · [headless Chromium model check](../tools/training/qwen/verify_browser.cjs) | On-demand GPU inference, score ordering, duplicate comparisons, bounded batches, cache reuse and recovery when the GPU cannot finish. |

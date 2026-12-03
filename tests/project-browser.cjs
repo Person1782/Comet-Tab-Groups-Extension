@@ -476,6 +476,32 @@ test('art market inventory and a school yearbook get separate native groups on t
   });
 });
 
+test('one click groups recreational chess across activities and keeps coursework separate', {timeout: 90000}, async () => {
+  await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const win = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const pages = [
+      ['Chess puzzles', 'Daily chess tactics for fun. Try a fork or a pin in a weekend practice game.'],
+      ['Saturday chess open', 'Sign up for the weekend chess tournament at our local recreation club.'],
+      ['My chess games', 'My personal notes from playing the weekend tournament and studying chess puzzles.'],
+      ['Chess analysis assignment', 'For chess class, submit your annotated endgame to your teacher for grading.'],
+      ['Endgame rubric', 'Chess class homework. Use this grading rubric to finish the endgame analysis assignment.']
+    ];
+    const ids = [];
+    for (const [i, [title, body]] of pages.entries()) {
+      ids.push(await addTab(win, 'site-' + i, title, undefined, '<main><p>' + body + '</p></main>'));
+    }
+    const sort = panel.getByRole('button', {name:'Sort all tabs'});
+    await expect(sort).toBeEnabled();
+    await sort.click();
+    await expect.poll(async () => {
+      const [puzzle, event, notes, school, rubric] = await memberships(ids);
+      return {hobby:puzzle.name, sameHobby:puzzle.id === event.id && event.id === notes.id,
+        sameClass:school.id >= 0 && school.id === rubric.id, separate:puzzle.id !== school.id};
+    }, {timeout:60000}).toEqual({hobby:'Chess', sameHobby:true, sameClass:true, separate:true});
+  });
+});
+
 test('the sidebar refresh icon completes a visible turn and respects reduced motion', async () => {
   await withOfflineBrowser(async ({openPanel}) => {
     const panel = await openPanel();

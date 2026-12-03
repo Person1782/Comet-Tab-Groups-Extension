@@ -10,11 +10,13 @@ A hackathon registration, judging rules and an email about the demo can belong t
 2. Open `comet://extensions` in Comet or `chrome://extensions` in Chrome. Enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
 3. Open the extension from the toolbar. Click **Sort all tabs** to group eligible tabs in each regular browser window. Tabs stay in their original windows. An uncertain tab can stay ungrouped and be reconsidered on the next click. A later click can correct an earlier placement the sorter made when a Gmail message has since loaded and its body identifies a different open reference group.
 
-Starting in **3.4.6**, the button also revisits names the extension can identify as its own. It looks for a short topic across tab titles and readable page text. A trip-planning chat and a destination search can become **Lake Bled**. School portals can become **School**, while a notebook and a rubric for the same project can become **Wind Tunnel**.
+In **3.4.7**, the sorter prefers a one-word name when it identifies the interest. Chess puzzles and tournament pages can share **Chess**. A graded photography assignment and a personal photo album can go into separate groups even when both mention the same camera. The sorter reads titles and available page text on your device and can revise groups it created on a later click.
 
 The extension requires Chrome 114 or newer, or a Chromium-based browser that implements its tab-group, storage and side-panel APIs. Loading the unpacked extension requires no build step. The side panel follows the browser’s light or dark appearance, uses consistent rounded corners and respects reduced-motion settings.
 
 ## First-click accuracy
+
+For **3.4.7**, we replayed the new interest-grouping step on the saved model recommendations from **1,506 fictional windows**. It reached **96.23% precision and 95.41% recall** on the 1,000 general windows and **95.23% precision and 90.54% recall** on the 200 Gmail-rich windows. The replay uses the original project labels for scoring, so a merge such as book-club reading with leisure reading can count as an error. Run `node tools/training/replay_interests.cjs` to see all seven sets. [Replay](tools/training/replay_interests.cjs)
 
 Version **3.4.5** recovered **95.30%** of the intended pairs at **96.72% precision** on the 108 windows that previously measured 70.85% precision and 89.57% recall. In the main general set, 14,915 of 15,281 tabs with an intended companion found one on the first click. The evaluations use fictional browsing data. [Release method, cases and complete placements](tools/training/release-345/method.md)
 
@@ -76,7 +78,7 @@ PYTHON
 
 ## Tests and reproduction
 
-The test suites cover sorting and archiving, including group names, fragmented History groups, hackathons across sites, project-specific purchases, sleeping Gmail threads and recovery after a browser restart. For **3.4.6**, all **9,522 Node tests passed** and the mutation checker caught **10 of 10 deliberate faults**. The last browser run was on 3.4.5, when all 19 headless Chromium test entries passed in disposable profiles. [Test case index](tests/README.md)
+For **3.4.7**, all **9,550 Node tests** and **20 headless Chromium test entries** passed. The browser checks exercised the actual Sort button with fictional pages in disposable profiles, including hobby and classroom chess in the same window, project-specific purchases and sleeping Gmail conversations. The mutation checker caught **10 of 10 deliberate faults**. [Test case index](tests/README.md)
 
 Run these from the repository root with Node.js 20 or newer. The last two commands download the test browser if needed and run the integration suite. To test an installed Comet instead, set `TAB_ARCHIVE_BROWSER_EXECUTABLE` to its executable path and run `npm run test:browser`.
 

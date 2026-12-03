@@ -61,7 +61,7 @@ module.exports = async function checkPurposes({ worker, openPanel, addTab, membe
   await expect(sort).toBeEnabled();
   assert.ok((await memberships(others)).every((g) => g.id !== target));
   const shopping = await memberships([...clothes, ...housewares]);
-  assert.deepEqual(shopping.map((g) => g.name), ['Shopping · Clothing', 'Shopping · Clothing', 'Shopping · Home', 'Shopping · Home']);
+  assert.deepEqual(shopping.map((g) => g.name), ['Clothing', 'Clothing', 'Homewares', 'Homewares']);
   assert.ok(shopping[0].id !== shopping[2].id);
 
   const documentTab = await page('https://docs.google.com/document/d/fixture/edit', 'Untitled document',

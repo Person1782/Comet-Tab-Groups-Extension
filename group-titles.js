@@ -21,6 +21,47 @@
   const wrapper = /^(?:(?:re|fw|fwd)\s*:|(?:we|i|what(?:['’]?s)?|which|how|can|does|should|please|tell me|help me|find me|give me|guide to|introduction to)\s)|\b(?:dashboard|homepage|student portal|google search|sign in)\b|\s[|–—]|\s-\s|[?@]|https?:\/\//i;
   const platform = /^(?:google (?:docs|drive|sheets|slides|classroom)|gmail|amazon|perplexity|github|reddit|youtube)$/i;
   const titleConnector = /^(?:of|the|in|de|la)$/i;
+  const fillerSuffix = /(?:\s+(?:notes?|research|planning|plans?|tutorials?|guides?|resources?|references?|bookmarks?|links?|projects?|practice|workbooks?|worksheets?|updates?|overviews?|tips|ideas|basics|fundamentals))+$/i;
+  const shortAliases = new Map([
+    ['vex robotics', 'VEX'], ['conrad challenge', 'Conrad'], ['clinical dosimetry', 'Dosimetry'],
+    ['hackathon events', 'Hackathons'], ['artificial intelligence', 'AI'], ['computer science', 'CS'],
+    ['computer-aided design', 'CAD'], ['computer aided design', 'CAD'], ['mathematics', 'Math'],
+    ['physical education', 'PE']
+  ]);
+  // A context supplied by the grouping pass is part of the identity of the
+  // group. A shorter name must still distinguish the two sides of that split.
+  const contextLabel = /^(?:(school|personal)\s+(.+)|(.+)\s+(class))$/i;
+
+  function compactTopic(name) {
+    if (/^shopping\s*·\s*home$/i.test(name)) return 'Homewares';
+    const topic = name.replace(/^shopping\s*·\s*/i, '').replace(fillerSuffix, '').trim();
+    if (!topic || /\b(?:and|of|for|to|in|the)$/i.test(topic)) return name;
+    if (topic !== name && !tokens(topic).some(useful)) return name;
+    return shortAliases.get(key(topic)) || topic;
+  }
+
+  // Keep a course or personal qualifier even when the underlying topic loses
+  // its wrappers, e.g. "VEX robotics class" becomes "VEX class".
+  function labelParts(name) {
+    const context = contextLabel.exec(name);
+    const topic = context ? context[2] || context[3] : name;
+    const format = value => !context ? value : context[1] ? context[1] + ' ' + value : value + ' ' + context[4];
+    return {topic, format, qualified: Boolean(context)};
+  }
+
+  function standaloneTopic(topic, members) {
+    const terms = tokens(topic);
+    if (members.length < 2 || terms.length < 2 || activity.test(topic) ||
+        terms.every(w => /^[\p{Lu}]/u.test(w)) || terms.some(w => titleConnector.test(w))) return '';
+    const headings = members.map(tab => sections(tab.title).map(part => key(compactTopic(part.trim()))));
+    for (const term of terms) {
+      if (!useful(term)) continue;
+      const word = key(term);
+      if (headings.some(parts => parts.includes(word)) &&
+          headings.filter(parts => parts.some(part => tokens(part).includes(word))).length > members.length / 2) return term;
+    }
+    return '';
+  }
   const activity = /^(?:history|math|biology|chemistry|physics|english|economics|hackathons?|sports|outside reading|reading|medical physics|vex robotics|school|shopping(?:\s*·.*)?)$/i;
   const coursePortal = /\b(?:school|student (?:dashboard|portal)|aeries|classroom|canvas lms)\b/i;
   const schoolHost = /(^|\.)(?:classroom\.google\.com|aeries\.(?:net|com)|instructure\.com|schoology\.com)$/i;
@@ -63,11 +104,17 @@
     return [...counts.values()].some(n => n > members.length / 2);
   }
 
-  function needsTopicLabel(name, members = []) {
+  function needsEvidence(name, members) {
     const terms = tokens(name);
     const joinedName = terms.length === 4 && titleConnector.test(terms[1]) && titleConnector.test(terms[2]);
     return name.length > limit || (terms.length > 3 && !joinedName) || generic.test(name) || wrapper.test(name) ||
       platform.test(name) || hasDifferentProject(name, members);
+  }
+
+  function needsTopicLabel(name, members = []) {
+    const {topic} = labelParts(name);
+    return name.length > limit || compactTopic(topic) !== topic || needsEvidence(topic, members) ||
+      Boolean(standaloneTopic(topic, members));
   }
 
   function display(phrase) {
@@ -77,10 +124,20 @@
 
   function shorten(name, members, occupied) {
     if (!needsTopicLabel(name, members)) return name;
+    const {topic, format, qualified} = labelParts(name);
+    const concise = compactTopic(topic);
+    const compact = concise !== topic ? concise : standaloneTopic(topic, members) || topic;
+    if (compact !== topic && !needsEvidence(compact, members)) {
+      const brief = format(display(compact));
+      if (brief.length <= limit && !occupied.has(key(brief))) return brief;
+      if (name.length <= limit) return name;
+    }
+    const fits = phrase => format(phrase).length <= limit && !occupied.has(key(format(phrase)));
     const candidates = new Map();
     function collect(value, field, index) {
       for (const section of sections(value)) {
         const words = tokens(section);
+        const whole = field === 'heading' ? key(compactTopic(section.trim())) : '';
         for (let start = 0; start < words.length; start++) {
           let substantive = 0;
           for (let end = start; end < Math.min(start + 4, words.length); end++) {
@@ -90,9 +147,9 @@
             }
             if (++substantive > 3) break;
             const phrase = words.slice(start, end + 1).join(' ');
-            if (phrase.length > limit) break;
+            if (format(phrase).length > limit) break;
             const normalized = key(phrase);
-            if (occupied.has(normalized)) continue;
+            if (!fits(phrase)) continue;
             let candidate = candidates.get(normalized);
             if (!candidate) {
               candidate = {phrase, size:substantive, source:false, headings:new Set(), support:new Set()};
@@ -105,27 +162,33 @@
             else {
               candidate.support.add(index);
               if (field === 'heading') candidate.headings.add(index);
+              if (whole === normalized && substantive === 1) candidate.standalone = true;
             }
           }
         }
       }
     }
-    collect(name, 'source');
+    collect(compact, 'source');
     for (const [index, tab] of members.entries()) collect(tab.title, 'heading', index);
     for (const [index, tab] of members.entries()) collect((tab.pageContent || '').slice(0, 1800), 'body', index);
 
     const threshold = Math.max(2, Math.ceil(members.length / 2));
     const ranked = [...candidates.values()].filter((c) => c.support.size >= threshold);
     // Each tab gets one vote, even if the page repeats its own heading many
-    // times. Prefer headings over body text and a two-word topic over a fragment.
+    // times. Favor a word that serves as a complete heading. Otherwise keep
+    // compound topics together instead of picking one fragment of their name.
     function score(c) {
-      const sizeBonus = c.size === 2 ? 1.5 : c.size === 3 ? 0.9 : 0;
+      const sizeBonus = c.standalone ? 2 : c.size === 2 ? 1.5 : c.size === 3 ? 0.9 : 0;
       return 4 * c.headings.size + 2 * c.support.size + Number(c.source) + sizeBonus;
     }
     ranked.sort((a, b) => score(b) - score(a) || key(a.phrase).localeCompare(key(b.phrase)));
-    if (ranked.length) return display(ranked[0].phrase);
+    if (ranked.length) {
+      const best = ranked[0].phrase;
+      const brief = compactTopic(best);
+      return format(display(fits(brief) ? brief : best));
+    }
 
-    if (members.length >= 2 && members.every(schoolPage)) {
+    if (!qualified && members.length >= 2 && members.every(schoolPage)) {
       const schoolLabel = ['School', 'School portals', 'School resources'].find(label => !occupied.has(key(label)));
       if (schoolLabel) return schoolLabel;
     }
@@ -133,11 +196,11 @@
     // contain a useful name. Never take the only distinctive word from one page.
     const seeded = [...candidates.values()].filter((c) => c.source);
     seeded.sort((a, b) => score(b) - score(a));
-    if (seeded.length) return display(seeded[0].phrase);
+    if (seeded.length) return format(display(seeded[0].phrase));
     if (name.length <= limit && !wrapper.test(name) && !platform.test(name)) return name;
     let fallback = 'Tabs';
-    for (let i = 2; occupied.has(key(fallback)); i++) fallback = 'Tabs ' + i;
-    return fallback;
+    for (let i = 2; !fits(fallback); i++) fallback = 'Tabs ' + i;
+    return format(fallback);
   }
 
   const api = {needsTopicLabel, shorten};

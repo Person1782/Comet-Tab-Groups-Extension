@@ -783,7 +783,7 @@ test('a generic generated label uses a topic shared by multiple member headings'
     [], ({tabs}) => tabs.map((tab) => verdict(tab.id,'Research')));
   await h.sort();
   const grp = h.liveTabs.get(1).groupId;
-  assert.equal(h.liveGroups.get(grp).title, 'Clinical dosimetry');
+  assert.equal(h.liveGroups.get(grp).title, 'Dosimetry');
   assert.equal(h.liveTabs.get(2).groupId, grp);
   assert.equal((await h.sort()).sorted, 0);
 });
@@ -875,7 +875,7 @@ test('a verified Gmail destination survives its group name being repaired on the
   const result = await h.sort();
   assert.equal(result.renamed,1);
   assert.equal(result.sorted,1);
-  assert.equal(h.liveGroups.get(20).title,'Clinical dosimetry');
+  assert.equal(h.liveGroups.get(20).title,'Dosimetry');
   assert.equal(h.liveTabs.get(1).groupId,20);
   assert.equal(h.liveTabs.get(2).groupId,10);
 });
@@ -942,4 +942,212 @@ test('manually renaming the original generated group ends individual Gmail reass
   await h.chrome.tabGroups.update(oldGroup,{title:'My reading list'});ready();
   assert.equal((await h.sort()).sorted,0);
   assert.equal(h.liveTabs.get(1).groupId,oldGroup);
+});
+
+function commonGroup(h, ids) {
+  const id = h.liveTabs.get(ids[0]).groupId;
+  assert.ok(h.liveGroups.has(id), 'expected the tabs to belong to a native group');
+  for (const tabId of ids) assert.equal(h.liveTabs.get(tabId).groupId, id, 'group for tab ' + tabId);
+  return id;
+}
+
+const chessPages = () => [
+  page(1, {title:'Chess tactics for my weekend practice', url:'https://chess.test/puzzles/forks'}),
+  page(2, {title:'Chess tactics puzzle of the day', url:'https://board.test/puzzles/pins'}),
+  page(3, {title:'Weekend chess tournament registration', url:'https://league.test/open/signup'}),
+  page(4, {title:'Pairings for the weekend chess tournament', url:'https://ratings.test/events/results'})
+];
+
+const chessFacet = ({id}) => id <= 2 ? 'Chess tactics' : id <= 4 ? 'Chess tournaments' : 'Chess endgames';
+
+test('interest grouping combines separate facets and accepts a later tab on another click', async () => {
+  const h = await fixture(chessPages(), [], ({tabs}) => tabs.filter(tab => tab.groupId === -1)
+    .map(tab => verdict(tab.id, chessFacet(tab))));
+  await h.sort();
+  const chess = commonGroup(h, [1, 2, 3, 4]);
+  assert.match(h.liveGroups.get(chess).title, /^chess$/i);
+  assert.equal((await h.sort()).sorted, 0);
+  const page = await h.chrome.tabs.create({url:'https://endgame.test/rook', title:'Rook endgames for weekend chess practice'});
+  await h.sort();
+  assert.equal(h.liveTabs.get(page.id).groupId, chess);
+  assert.equal((await h.sort()).sorted, 0);
+  assert.equal(h.liveGroups.size, 1);
+});
+
+test('interest grouping consolidates two existing generated facets even when the planner leaves them alone', async () => {
+  const tabs = chessPages().map(tab => ({...tab,groupId:tab.id <= 2 ? 10 : 11}));
+  const groups = [{id:10,title:'Chess tactics',color:'grey'},{id:11,title:'Chess tournaments',color:'grey'}];
+  const placed = Object.fromEntries(tabs.map(tab => [tab.id,generatedPlacement(tab, chessFacet(tab))]));
+  const h = await fixture(tabs, groups, () => [], {session:{projectSortUsage:{placed}}});
+  await h.sort();
+  const first = commonGroup(h, [1, 2, 3, 4]);
+  assert.equal(h.liveGroups.size, 1);
+  for (const tab of tabs) {
+    const record = h.session.projectSortUsage.placed[tab.id];
+    assert.equal(record.groupId, first);
+    assert.equal(record.generatedTitle, h.liveGroups.get(first).title);
+  }
+  assert.equal((await h.sort()).sorted, 0);
+  assert.equal(commonGroup(h, [1, 2, 3, 4]), first);
+});
+
+const photoPages = () => [
+  page(1, {title:'Photography portfolio',url:'https://classroom.google.com/c/demo/a/portfolio'}),
+  page(2, {title:'Exposure reference',url:'https://notes.test/exposure'}),
+  page(3, {title:'Weekend photography walk',url:'https://events.test/wildflowers'}),
+  page(4, {title:'My photography album',url:'https://docs.google.com/document/d/personal-album'})
+];
+const photoExcerpts = {
+  1:'Photography class assignment. Submit your graded portfolio before Friday.',
+  2:'Our photography teacher assigned this exercise for homework. Follow the grading rubric.',
+  3:'Our local photography club is hosting a weekend photo walk for hobbyists.',
+  4:'I photograph wildflowers for fun. My personal photography album from weekend trips.'
+};
+const photoReader = {read:async tab => photoExcerpts[tab.id] || '', invalidate(){}, remove(){}};
+const allPhotography = ({tabs}) => tabs.map(tab => verdict(tab.id, 'Photography'));
+
+function assertPhotoPurposes(h) {
+  const school = commonGroup(h, [1, 2]);
+  const personal = commonGroup(h, [3, 4]);
+  assert.notEqual(school, personal, 'coursework and recreational photography have different purposes');
+  assert.notEqual(h.liveGroups.get(school).title.toLowerCase(), h.liveGroups.get(personal).title.toLowerCase());
+  return [school, personal];
+}
+
+test('interest grouping splits identical proposals using school and personal purpose from page text', async () => {
+  const h = await fixture(photoPages(), [], allPhotography, {pageContent:photoReader});
+  await h.sort();
+  const initial = assertPhotoPurposes(h);
+  assert.equal((await h.sort()).sorted, 0);
+  assert.deepEqual(assertPhotoPurposes(h), initial);
+});
+
+async function previouslyMixedPhotos(tabs, options = {}) {
+  const members = tabs.map(tab => ({...tab,groupId:10}));
+  const placed = Object.fromEntries(members.map(tab => [tab.id,generatedPlacement(tab, 'Photography')]));
+  return fixture(members, [{id:10,title:'Photography',color:'grey'}], allPhotography,
+    {session:{projectSortUsage:{placed}}, pageContent:photoReader, ...options});
+}
+
+test('interest grouping separates an established mixed group when every placement still belongs to the sorter', async () => {
+  const h = await previouslyMixedPhotos(photoPages());
+  await h.sort();
+  const initial = assertPhotoPurposes(h);
+  assert.equal((await h.sort()).sorted, 0);
+  assert.deepEqual(assertPhotoPurposes(h), initial);
+});
+
+test('interest grouping separates a lone personal tab that was previously grouped with coursework', async () => {
+  const h = await previouslyMixedPhotos(photoPages().slice(0, 3));
+  await h.sort();
+  const school = commonGroup(h, [1, 2]);
+  assert.notEqual(h.liveTabs.get(3).groupId, school);
+  await h.sort();
+  assert.equal(commonGroup(h, [1, 2]), school);
+  assert.notEqual(h.liveTabs.get(3).groupId, school);
+});
+
+test('interest grouping keeps school and personal work apart when a manually named group owns the base name', async () => {
+  const tabs = photoPages().map(tab => tab.id <= 2 ? {...tab,groupId:10} : tab);
+  tabs.push(page(5, {groupId:11,title:'Shared photography class resources'}));
+  const groups = [{id:10,title:'Photography',color:'blue'}, {id:11,title:'Fieldwork',shared:true,color:'grey'}];
+  const h = await fixture(tabs, groups, ({tabs}) => tabs.filter(tab => tab.groupId === -1)
+    .map(tab => verdict(tab.id, 'Photography')), {pageContent:photoReader});
+  await h.sort();
+  assert.equal(commonGroup(h, [1, 2]), 10);
+  assert.notEqual(commonGroup(h, [3, 4]), 10);
+  assert.equal(h.liveGroups.get(10).title, 'Photography');
+  assert.equal(h.liveTabs.get(5).groupId, 11);
+  assert.equal(h.liveGroups.get(11).title, 'Fieldwork');
+});
+
+test('interest grouping abandons an inferred split when a user adds a member before the move', async () => {
+  let h;
+  let extra;
+  h = await previouslyMixedPhotos(photoPages(), {applySafely:async operation => {
+    if (!extra) {
+      extra = await h.chrome.tabs.create({url:'https://notes.test/library',title:'Library'});
+      await h.chrome.tabs.group({groupId:10,tabIds:[extra.id]});
+    }
+    return operation();
+  }});
+  await h.sort();
+  assert.ok(extra, 'the test intervened during the attempted split');
+  assert.equal(commonGroup(h, [1, 2, 3, 4, extra.id]), 10);
+});
+
+test('interest grouping keeps class reading separate from a personal book club across sites', async () => {
+  const tabs = [
+    page(1,{title:'Class handout: the narrator’s point of view'}),
+    page(2,{title:'Comprehension check for chapter eleven'}),
+    page(3,{title:'Our community book club picks for the weekend'}),
+    page(4,{title:'Book club voting for next month’s novel'})
+  ];
+  const excerpts = [
+    'The instructor expects a written response on this week’s reading.',
+    'Use the marking scheme to check the evidence in your book report.',
+    'We read mystery novels for pleasure after work.',
+    'The neighborhood book club chooses its next mystery.'
+  ];
+  const h = await fixture(tabs, [], ({tabs}) => tabs.map(tab => verdict(tab.id, tab.id <= 2 ? 'Reading' : 'Book club')),
+    {pageContent:{read:async tab => excerpts[tab.id - 1], invalidate(){}, remove(){}}});
+  await h.sort();
+  assert.notEqual(commonGroup(h, [1, 2]), commonGroup(h, [3, 4]));
+});
+
+test('interest grouping keeps a school destination distinct from an old personal-group alias', async () => {
+  const tabs = [
+    page(1,{groupId:10,title:'My weekend chess practice'}),
+    page(2,{groupId:10,title:'Personal chess tournament calendar'}),
+    page(3,{title:'Chess homework: endgame evaluation'}),
+    page(4,{title:'Graded chess assignment: opening principles'})
+  ];
+  const placed = Object.fromEntries(tabs.slice(0, 2).map(tab => [tab.id,generatedPlacement(tab, 'Chess', 'Chess class')]));
+  const h = await fixture(tabs, [{id:10,title:'Chess',color:'grey'}],
+    ({tabs}) => tabs.filter(tab => tab.groupId === -1).map(tab => verdict(tab.id, 'Chess class')),
+    {session:{projectSortUsage:{placed}}});
+  await h.sort();
+  assert.equal(commonGroup(h, [1, 2]), 10);
+  const school = commonGroup(h, [3, 4]);
+  assert.notEqual(school, 10);
+  assert.notEqual(h.liveGroups.get(school).title, 'Chess');
+  assert.equal((await h.sort()).sorted, 0);
+  assert.equal(commonGroup(h, [3, 4]), school);
+});
+
+test('an opaque old project alias cannot send leisure pages into a coursework group on the first click', async () => {
+  const tabs = [
+    page(1, {title:'Knitting homework', groupId:10}),
+    page(2, {title:'Knitting assignment for my teacher', groupId:10}),
+    page(3, {title:'Weekend knitting with friends'}),
+    page(4, {title:'Personal knitting project'})
+  ];
+  const placed = Object.fromEntries(tabs.slice(0, 2).map(tab =>
+    [tab.id, generatedPlacement(tab, 'Knitting', 'Needlecraft')]));
+  const h = await fixture(tabs, [{id:10, title:'Knitting', color:'grey'}], ({tabs}) =>
+    tabs.filter(tab => tab.groupId === -1).map(tab => verdict(tab.id, 'Needlecraft')),
+  {session:{projectSortUsage:{placed}}});
+  await h.sort();
+  const school = commonGroup(h, [1, 2]);
+  const personal = commonGroup(h, [3, 4]);
+  assert.notEqual(school, personal);
+  assert.equal((await h.sort()).sorted, 0);
+  assert.equal(commonGroup(h, [1, 2]), school);
+  assert.equal(commonGroup(h, [3, 4]), personal);
+});
+
+test('a second click preserves outside reading when only its original model label identified the purpose', async () => {
+  const tabs = [
+    page(1, {title:'Assigned reading: chapter one'}), page(2, {title:'Assigned reading: chapter two'}),
+    page(3, {title:'Chapter bookmarks'}), page(4, {title:'Book recommendations'})
+  ];
+  const h = await fixture(tabs, [], ({tabs}) => tabs.filter(tab => tab.groupId === -1)
+    .map(tab => verdict(tab.id, tab.id <= 2 ? 'Reading' : 'Outside reading')));
+  await h.sort();
+  const school = commonGroup(h, [1, 2]);
+  const personal = commonGroup(h, [3, 4]);
+  assert.notEqual(school, personal);
+  assert.equal((await h.sort()).sorted, 0);
+  assert.equal(commonGroup(h, [1, 2]), school);
+  assert.equal(commonGroup(h, [3, 4]), personal);
 });
