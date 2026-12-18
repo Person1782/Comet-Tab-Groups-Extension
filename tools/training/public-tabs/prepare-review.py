@@ -5,6 +5,7 @@ import base64
 import csv
 import gzip
 import hashlib
+import importlib
 import json
 import sys
 from collections import defaultdict
@@ -80,7 +81,7 @@ def pair_scores(model, features):
     return raw.round(6).tolist()
 
 
-def main(cache, host_dir, output):
+def main(cache, host_dir, output, proposals=None):
     host.HOME_DIR = host_dir
     windows = selected_windows(cache)
     urls = public_urls(cache)
@@ -89,30 +90,80 @@ def main(cache, host_dir, output):
     e5 = train.encode_e5(titles, cache)
     model, arguments, projection = compact_model()
     paths = train.page_urls(cache)
+    topic_path = train.ROOT / "vendor/minilm/topic-affinity.js"
+    topics = None
+    if topic_path.exists():
+        topic_fit = importlib.import_module("train-topics")
+        topics = json.loads(
+            topic_path.read_text()
+            .split("globalThis.PublicTopicWeights = ")[1]
+            .rstrip(";\n")
+        )
+        heads = [
+            np.frombuffer(base64.b64decode(data), dtype="i1").reshape(-1, 384)
+            for data in topics["heads"]
+        ]
+    published = {}
+    if proposals:
+        published = {
+            r["id"]: r for r in json.loads(gzip.decompress(proposals.read_bytes()))
+        }
     observations = []
     for source, split, key, tabs in windows:
         locale, pages = urls[key]
         task_ids = {}
         reference = [task_ids.setdefault(label, len(task_ids)) for _, label in tabs]
-        request = []
-        for title, _ in tabs:
-            url = urlsplit(pages[title])
-            request.append(
-                {
-                    "title": title[:280],
-                    "url": (url.scheme + "://" + (url.hostname or "") + url.path)[:180],
-                }
-            )
-        proposal = host.request({"locale": locale, "tabs": request})["labels"]
-        try:
-            reverse = host.request({"locale": locale, "tabs": request[::-1]})["labels"][
-                ::-1
-            ]
-        except (ValueError, KeyError):
-            reverse = None
+        if proposals:
+            row = published[key]
+            if (row["source"], row["split"], row["reference"]) != (
+                source,
+                split,
+                reference,
+            ):
+                raise ValueError(f"Saved proposal does not match window {key}")
+            proposal, reverse = row["proposed"], row["reverse"]
+        else:
+            request = []
+            for title, _ in tabs:
+                url = urlsplit(pages[title])
+                request.append(
+                    {
+                        "title": title[:280],
+                        "url": (url.scheme + "://" + (url.hostname or "") + url.path)[
+                            :180
+                        ],
+                    }
+                )
+            proposal = host.request({"locale": locale, "tabs": request})["labels"]
+            try:
+                reverse = host.request({"locale": locale, "tabs": request[::-1]})[
+                    "labels"
+                ][::-1]
+            except (ValueError, KeyError):
+                reverse = None
         values, _ = train.features(
             [(source, split, key, tabs)], *arguments, mini, e5, projection, paths
         )
+        if topics:
+            window = (source, split, key, tabs)
+            raw = topic_fit.predict_trees(model, values)
+            extra = topic_fit.topic_features(
+                window,
+                e5 if topics.get("encoder") == "e5" else mini,
+                heads,
+                topics["domains"],
+                paths[key],
+            )
+            refined = topic_fit.predict_trees(
+                topics, np.column_stack([raw, values, extra])
+            )
+            odds = (
+                ((1 - topics["strength"]) * raw + topics["strength"] * refined)
+                .round(6)
+                .tolist()
+            )
+        else:
+            odds = pair_scores(model, values)
         observations.append(
             {
                 "source": source,
@@ -121,7 +172,7 @@ def main(cache, host_dir, output):
                 "reference": reference,
                 "proposed": proposal,
                 "reverse": reverse,
-                "logits": pair_scores(model, values),
+                "logits": odds,
             }
         )
     output.write_bytes(
@@ -141,5 +192,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "--output", type=Path, default=train.HERE / "review-observations.json.gz"
     )
+    parser.add_argument(
+        "--reuse-proposals",
+        type=Path,
+        help="Reuse native predictions from a matching observation archive.",
+    )
     args = parser.parse_args()
-    main(args.cache, args.host_dir, args.output)
+    main(args.cache, args.host_dir, args.output, args.reuse_proposals)

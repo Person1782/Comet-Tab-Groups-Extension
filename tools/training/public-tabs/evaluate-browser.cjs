@@ -6,6 +6,11 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {chromium, expect} = require('playwright/test');
 
+// Some public Mozilla fixtures contain a hostname and path without a scheme.
+function fixtureURL(value) {
+  return URL.canParse(value) ? new URL(value) : new URL('https://' + value);
+}
+
 async function evaluate(dataset, extension, count = 10, offset = 0) {
   const rows = (await fs.readFile(dataset, 'utf8')).trim().split('\n').map(JSON.parse);
   const hash = row => createHash('sha256').update(row.id).digest('hex');
@@ -42,7 +47,7 @@ async function evaluate(dataset, extension, count = 10, offset = 0) {
       const pages = [];
       const oldIds = await worker.evaluate(async () => (await chrome.tabs.query({})).map(tab => tab.id));
       for (const tab of row.tabs) {
-        const url = new URL(tab.url);
+        const url = fixtureURL(tab.url);
         fixtures.set(url.href.split('#')[0],tab.title);
         const page = await browser.newPage();
         await page.goto(url.href);
@@ -50,7 +55,7 @@ async function evaluate(dataset, extension, count = 10, offset = 0) {
       }
       const ids = await worker.evaluate(async old => (await chrome.tabs.query({}))
         .filter(tab => !old.includes(tab.id)).sort((a,b) => a.index-b.index).map(tab => ({id:tab.id,url:tab.url})),oldIds);
-      if (ids.length !== row.tabs.length || ids.some((tab,i) => tab.url !== new URL(row.tabs[i].url).href)) {
+      if (ids.length !== row.tabs.length || ids.some((tab,i) => tab.url !== fixtureURL(row.tabs[i].url).href)) {
         throw Error('Could not associate fixture pages with browser tab IDs');
       }
       const initial = await worker.evaluate(() => globalThis.LocalTabCrew?.stats.completed || 0);

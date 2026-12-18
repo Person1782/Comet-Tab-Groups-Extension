@@ -1,0 +1,1203 @@
+{
+  "newTrainingRecords": {
+    "mtop-en.jsonl": 9299,
+    "mtop-es.jsonl": 7572,
+    "news-category.json": 21000,
+    "gen_test_set_1__10_4.csv": 903,
+    "gen_test_set_3_12_9_user_locs.csv": 1169,
+    "augmented_processed.csv": 263
+  },
+  "validation": {
+    "Mozilla": {
+      "0": {
+        "precision": 0.814,
+        "recall": 0.7448,
+        "f1": 0.7779,
+        "pairs": 19485,
+        "windows": 30,
+        "exact": 8
+      },
+      "0.25": {
+        "precision": 0.826,
+        "recall": 0.7615,
+        "f1": 0.7924,
+        "pairs": 19485,
+        "windows": 30,
+        "exact": 11
+      },
+      "0.5": {
+        "precision": 0.8488,
+        "recall": 0.7557,
+        "f1": 0.7995,
+        "pairs": 19485,
+        "windows": 30,
+        "exact": 11
+      },
+      "0.75": {
+        "precision": 0.8674,
+        "recall": 0.7506,
+        "f1": 0.8048,
+        "pairs": 19485,
+        "windows": 30,
+        "exact": 11
+      },
+      "1": {
+        "precision": 0.8739,
+        "recall": 0.7593,
+        "f1": 0.8126,
+        "pairs": 19485,
+        "windows": 30,
+        "exact": 13
+      }
+    },
+    "TabCrew": {
+      "0": {
+        "precision": 0.8682,
+        "recall": 0.8386,
+        "f1": 0.8531,
+        "pairs": 68448,
+        "windows": 367,
+        "exact": 188
+      },
+      "0.25": {
+        "precision": 0.8754,
+        "recall": 0.8406,
+        "f1": 0.8577,
+        "pairs": 68448,
+        "windows": 367,
+        "exact": 192
+      },
+      "0.5": {
+        "precision": 0.88,
+        "recall": 0.842,
+        "f1": 0.8606,
+        "pairs": 68448,
+        "windows": 367,
+        "exact": 192
+      },
+      "0.75": {
+        "precision": 0.8954,
+        "recall": 0.8369,
+        "f1": 0.8651,
+        "pairs": 68448,
+        "windows": 367,
+        "exact": 192
+      },
+      "1": {
+        "precision": 0.9023,
+        "recall": 0.8333,
+        "f1": 0.8664,
+        "pairs": 68448,
+        "windows": 367,
+        "exact": 191
+      }
+    }
+  },
+  "heldOut": {
+    "Mozilla": {
+      "installed": {
+        "precision": 0.7665,
+        "recall": 0.7232,
+        "f1": 0.7442,
+        "pairs": 11635,
+        "windows": 26,
+        "exact": 4
+      },
+      "candidate": {
+        "precision": 0.8703,
+        "recall": 0.7535,
+        "f1": 0.8077,
+        "pairs": 11635,
+        "windows": 26,
+        "exact": 7
+      }
+    },
+    "TabCrew": {
+      "installed": {
+        "precision": 0.8022,
+        "recall": 0.8363,
+        "f1": 0.8189,
+        "pairs": 66630,
+        "windows": 369,
+        "exact": 164
+      },
+      "candidate": {
+        "precision": 0.8283,
+        "recall": 0.8418,
+        "f1": 0.835,
+        "pairs": 66630,
+        "windows": 369,
+        "exact": 175
+      }
+    }
+  },
+  "strength": 1,
+  "additionalExperiments": {
+    "thirdNativeOrder": {
+      "baseline": [
+        [
+          0.9393548387096774,
+          0.9642384105960264,
+          0.9516339869281045
+        ],
+        [
+          0.9971574758385446,
+          0.9870568373663478,
+          0.9920814479638009
+        ]
+      ],
+      "selected": [
+        0,
+        0,
+        false
+      ],
+      "validation": [
+        [
+          0.9393548387096774,
+          0.9642384105960264,
+          0.9516339869281045
+        ],
+        [
+          0.9971574758385446,
+          0.9870568373663478,
+          0.9920814479638009
+        ]
+      ],
+      "calls": 60
+    },
+    "largeWindowThreshold": {
+      "selected": {},
+      "windows": {
+        "train": 58,
+        "val": 12,
+        "test": 8
+      },
+      "results": {
+        "train": {
+          "original": [
+            0.8227747652426928,
+            0.7634065529512823,
+            0.7919796308084023
+          ],
+          "selected": [
+            0.8227747652426928,
+            0.7634065529512823,
+            0.7919796308084023
+          ]
+        },
+        "val": {
+          "original": [
+            0.8114419147694104,
+            0.695,
+            0.7487207110153514
+          ],
+          "selected": [
+            0.8114419147694104,
+            0.695,
+            0.7487207110153514
+          ]
+        },
+        "test": {
+          "original": [
+            0.7688927943760984,
+            0.7847533632286996,
+            0.7767421216156236
+          ],
+          "selected": [
+            0.7688927943760984,
+            0.7847533632286996,
+            0.7767421216156236
+          ]
+        }
+      }
+    },
+    "miniLMWithoutNewSessions": {
+      "newTrainingRecords": {
+        "mtop-en.jsonl": 9299,
+        "mtop-es.jsonl": 7572,
+        "news-category.json": 21000
+      },
+      "validation": {
+        "Mozilla": {
+          "0": {
+            "precision": 0.814,
+            "recall": 0.7448,
+            "f1": 0.7779,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 8
+          },
+          "0.25": {
+            "precision": 0.8181,
+            "recall": 0.7492,
+            "f1": 0.7821,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 8
+          },
+          "0.5": {
+            "precision": 0.819,
+            "recall": 0.7619,
+            "f1": 0.7894,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 10
+          },
+          "0.75": {
+            "precision": 0.8274,
+            "recall": 0.7706,
+            "f1": 0.798,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 11
+          },
+          "1": {
+            "precision": 0.8489,
+            "recall": 0.7768,
+            "f1": 0.8112,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 11
+          }
+        },
+        "TabCrew": {
+          "0": {
+            "precision": 0.8682,
+            "recall": 0.8386,
+            "f1": 0.8531,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 188
+          },
+          "0.25": {
+            "precision": 0.8814,
+            "recall": 0.8297,
+            "f1": 0.8548,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 186
+          },
+          "0.5": {
+            "precision": 0.8904,
+            "recall": 0.8195,
+            "f1": 0.8535,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 187
+          },
+          "0.75": {
+            "precision": 0.8906,
+            "recall": 0.8203,
+            "f1": 0.854,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 183
+          },
+          "1": {
+            "precision": 0.8991,
+            "recall": 0.8125,
+            "f1": 0.8536,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 189
+          }
+        }
+      },
+      "heldOut": {
+        "Mozilla": {
+          "installed": {
+            "precision": 0.7665,
+            "recall": 0.7232,
+            "f1": 0.7442,
+            "pairs": 11635,
+            "windows": 26,
+            "exact": 4
+          },
+          "candidate": {
+            "precision": 0.7533,
+            "recall": 0.7509,
+            "f1": 0.7521,
+            "pairs": 11635,
+            "windows": 26,
+            "exact": 5
+          }
+        },
+        "TabCrew": {
+          "installed": {
+            "precision": 0.8022,
+            "recall": 0.8363,
+            "f1": 0.8189,
+            "pairs": 66630,
+            "windows": 369,
+            "exact": 164
+          },
+          "candidate": {
+            "precision": 0.8417,
+            "recall": 0.8191,
+            "f1": 0.8302,
+            "pairs": 66630,
+            "windows": 369,
+            "exact": 170
+          }
+        }
+      },
+      "strength": 1
+    },
+    "e5WithoutNewSessions": {
+      "newTrainingRecords": {
+        "mtop-en.jsonl": 9299,
+        "mtop-es.jsonl": 7572,
+        "news-category.json": 21000
+      },
+      "validation": {
+        "Mozilla": {
+          "0": {
+            "precision": 0.814,
+            "recall": 0.7448,
+            "f1": 0.7779,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 8
+          },
+          "0.25": {
+            "precision": 0.8159,
+            "recall": 0.7561,
+            "f1": 0.7849,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 9
+          },
+          "0.5": {
+            "precision": 0.8219,
+            "recall": 0.7655,
+            "f1": 0.7927,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 10
+          },
+          "0.75": {
+            "precision": 0.8224,
+            "recall": 0.7699,
+            "f1": 0.7953,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 10
+          },
+          "1": {
+            "precision": 0.8161,
+            "recall": 0.7601,
+            "f1": 0.7871,
+            "pairs": 19485,
+            "windows": 30,
+            "exact": 10
+          }
+        },
+        "TabCrew": {
+          "0": {
+            "precision": 0.8682,
+            "recall": 0.8386,
+            "f1": 0.8531,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 188
+          },
+          "0.25": {
+            "precision": 0.8824,
+            "recall": 0.8402,
+            "f1": 0.8608,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 190
+          },
+          "0.5": {
+            "precision": 0.8955,
+            "recall": 0.8363,
+            "f1": 0.8649,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 200
+          },
+          "0.75": {
+            "precision": 0.9038,
+            "recall": 0.8398,
+            "f1": 0.8706,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 198
+          },
+          "1": {
+            "precision": 0.9086,
+            "recall": 0.8466,
+            "f1": 0.8765,
+            "pairs": 68448,
+            "windows": 367,
+            "exact": 197
+          }
+        }
+      },
+      "heldOut": {
+        "Mozilla": {
+          "installed": {
+            "precision": 0.7665,
+            "recall": 0.7232,
+            "f1": 0.7442,
+            "pairs": 11635,
+            "windows": 26,
+            "exact": 4
+          },
+          "candidate": {
+            "precision": 0.7723,
+            "recall": 0.7368,
+            "f1": 0.7541,
+            "pairs": 11635,
+            "windows": 26,
+            "exact": 5
+          }
+        },
+        "TabCrew": {
+          "installed": {
+            "precision": 0.8022,
+            "recall": 0.8363,
+            "f1": 0.8189,
+            "pairs": 66630,
+            "windows": 369,
+            "exact": 164
+          },
+          "candidate": {
+            "precision": 0.8517,
+            "recall": 0.8325,
+            "f1": 0.842,
+            "pairs": 66630,
+            "windows": 369,
+            "exact": 178
+          }
+        }
+      },
+      "strength": 0.75
+    },
+    "lexicalUrlClassifier": {
+      "Mozilla": {
+        "0": {
+          "precision": 0.8538,
+          "recall": 0.7695,
+          "f1": 0.8095,
+          "pairs": 19485,
+          "windows": 30,
+          "exact": 10
+        },
+        "0.25": {
+          "precision": 0.8603,
+          "recall": 0.7735,
+          "f1": 0.8146,
+          "pairs": 19485,
+          "windows": 30,
+          "exact": 11
+        },
+        "0.5": {
+          "precision": 0.8608,
+          "recall": 0.7764,
+          "f1": 0.8164,
+          "pairs": 19485,
+          "windows": 30,
+          "exact": 10
+        },
+        "0.75": {
+          "precision": 0.8595,
+          "recall": 0.7771,
+          "f1": 0.8162,
+          "pairs": 19485,
+          "windows": 30,
+          "exact": 10
+        },
+        "1": {
+          "precision": 0.8597,
+          "recall": 0.7898,
+          "f1": 0.8233,
+          "pairs": 19485,
+          "windows": 30,
+          "exact": 11
+        }
+      },
+      "TabCrew": {
+        "0": {
+          "precision": 0.9001,
+          "recall": 0.8209,
+          "f1": 0.8587,
+          "pairs": 68448,
+          "windows": 367,
+          "exact": 194
+        },
+        "0.25": {
+          "precision": 0.907,
+          "recall": 0.8209,
+          "f1": 0.8618,
+          "pairs": 68448,
+          "windows": 367,
+          "exact": 193
+        },
+        "0.5": {
+          "precision": 0.9138,
+          "recall": 0.8211,
+          "f1": 0.865,
+          "pairs": 68448,
+          "windows": 367,
+          "exact": 195
+        },
+        "0.75": {
+          "precision": 0.914,
+          "recall": 0.8215,
+          "f1": 0.8653,
+          "pairs": 68448,
+          "windows": 367,
+          "exact": 197
+        },
+        "1": {
+          "precision": 0.9166,
+          "recall": 0.8215,
+          "f1": 0.8664,
+          "pairs": 68448,
+          "windows": 367,
+          "exact": 191
+        }
+      }
+    },
+    "learnedNativeVotes": {
+      "trainingWindows": 96,
+      "validationWindows": 38,
+      "action": [
+        0.75,
+        -0.25
+      ],
+      "validation": {
+        "Mozilla": [
+          0.9380764163372859,
+          0.9430463576158941,
+          0.940554821664465
+        ],
+        "TabCrew": [
+          0.997093023255814,
+          0.9651097355092854,
+          0.9808407206176722
+        ]
+      },
+      "baseline": {
+        "Mozilla": [
+          0.928843710292249,
+          0.9682119205298013,
+          0.9481193255512321
+        ],
+        "TabCrew": [
+          1.0,
+          0.9780528981429375,
+          0.9889046941678521
+        ]
+      }
+    }
+  },
+  "browser": {
+    "Multilingual regression": {
+      "previous": {
+        "windows": 12,
+        "tabs": 210,
+        "pairs": 2097,
+        "exact": 9,
+        "correctJoins": 796,
+        "wrongJoins": 37,
+        "missedJoins": 52,
+        "pairAccuracy": 0.9575584167858846,
+        "precision": 0.9555822328931572,
+        "recall": 0.9386792452830188
+      },
+      "trained": {
+        "windows": 12,
+        "tabs": 210,
+        "pairs": 2097,
+        "exact": 9,
+        "correctJoins": 796,
+        "wrongJoins": 37,
+        "missedJoins": 52,
+        "pairAccuracy": 0.9575584167858846,
+        "precision": 0.9555822328931572,
+        "recall": 0.9386792452830188
+      },
+      "details": [
+        {
+          "id": "deepseek:research-final_test-04-050",
+          "tabs": 30,
+          "native": true,
+          "correct": 191,
+          "wrong": 28,
+          "missed": 28
+        },
+        {
+          "id": "deepseek:research-final_test-01-029",
+          "tabs": 12,
+          "native": true,
+          "correct": 13,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "ifm:ifm-research-final_test-03-039",
+          "tabs": 10,
+          "native": true,
+          "correct": 8,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-056",
+          "tabs": 18,
+          "native": true,
+          "correct": 37,
+          "wrong": 9,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-043",
+          "tabs": 30,
+          "native": true,
+          "correct": 214,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "ifm:ifm-research-final_test-00-028",
+          "tabs": 10,
+          "native": true,
+          "correct": 20,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-077",
+          "tabs": 12,
+          "native": true,
+          "correct": 31,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-065",
+          "tabs": 30,
+          "native": true,
+          "correct": 124,
+          "wrong": 0,
+          "missed": 24
+        },
+        {
+          "id": "deepseek:research-final_test-00-063",
+          "tabs": 18,
+          "native": true,
+          "correct": 33,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-058",
+          "tabs": 18,
+          "native": true,
+          "correct": 73,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "local_qwen:qwen-research-final_test-03-038",
+          "tabs": 10,
+          "native": true,
+          "correct": 21,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-027",
+          "tabs": 12,
+          "native": true,
+          "correct": 31,
+          "wrong": 0,
+          "missed": 0
+        }
+      ]
+    },
+    "Fresh Mozilla sample": {
+      "previous": {
+        "windows": 10,
+        "tabs": 345,
+        "pairs": 7563,
+        "exact": 0,
+        "correctJoins": 768,
+        "wrongJoins": 386,
+        "missedJoins": 292,
+        "pairAccuracy": 0.9103530345101151,
+        "precision": 0.6655112651646448,
+        "recall": 0.7245283018867924
+      },
+      "trained": {
+        "windows": 10,
+        "tabs": 345,
+        "pairs": 7563,
+        "exact": 0,
+        "correctJoins": 796,
+        "wrongJoins": 200,
+        "missedJoins": 264,
+        "pairAccuracy": 0.9386486843845036,
+        "precision": 0.7991967871485943,
+        "recall": 0.7509433962264151
+      },
+      "details": [
+        {
+          "id": "2fc0cd39-e842-4d87-8159-06c85fa46d20",
+          "tabs": 55,
+          "native": false,
+          "correct": 120,
+          "wrong": 20,
+          "missed": 26
+        },
+        {
+          "id": "5415060f-ec34-4ebe-b6ba-de00add99eb4",
+          "tabs": 22,
+          "native": true,
+          "correct": 39,
+          "wrong": 25,
+          "missed": 33
+        },
+        {
+          "id": "d54ec90b-5b84-4fae-9747-53359eb09531",
+          "tabs": 7,
+          "native": true,
+          "correct": 11,
+          "wrong": 0,
+          "missed": 10
+        },
+        {
+          "id": "77116353-24e9-4203-a8db-75597b6b309f",
+          "tabs": 16,
+          "native": true,
+          "correct": 36,
+          "wrong": 24,
+          "missed": 0
+        },
+        {
+          "id": "10418a52-0088-4ace-8cdc-1965bf035ad4",
+          "tabs": 16,
+          "native": true,
+          "correct": 39,
+          "wrong": 2,
+          "missed": 10
+        },
+        {
+          "id": "0d5205fd-3135-4d2b-9350-e5f89a547227",
+          "tabs": 26,
+          "native": true,
+          "correct": 78,
+          "wrong": 39,
+          "missed": 9
+        },
+        {
+          "id": "24ee7814-b6b4-4395-ba56-1c392d4bc44a",
+          "tabs": 58,
+          "native": false,
+          "correct": 130,
+          "wrong": 19,
+          "missed": 45
+        },
+        {
+          "id": "97ae95f5-bedb-4375-b1b3-b4a9a15edc13",
+          "tabs": 33,
+          "native": false,
+          "correct": 66,
+          "wrong": 19,
+          "missed": 46
+        },
+        {
+          "id": "dfe371b0-001e-45b5-9ebe-1a57cf7283ab",
+          "tabs": 56,
+          "native": false,
+          "correct": 170,
+          "wrong": 0,
+          "missed": 9
+        },
+        {
+          "id": "13eae857-ba06-4f69-bd86-aced606168d5",
+          "tabs": 56,
+          "native": false,
+          "correct": 107,
+          "wrong": 52,
+          "missed": 76
+        }
+      ]
+    },
+    "English regression": {
+      "previous": {
+        "windows": 10,
+        "tabs": 106,
+        "pairs": 513,
+        "exact": 9,
+        "correctJoins": 199,
+        "wrongJoins": 0,
+        "missedJoins": 3,
+        "pairAccuracy": 0.9941520467836258,
+        "precision": 1.0,
+        "recall": 0.9851485148514851
+      },
+      "trained": {
+        "windows": 10,
+        "tabs": 106,
+        "pairs": 513,
+        "exact": 9,
+        "correctJoins": 199,
+        "wrongJoins": 0,
+        "missedJoins": 3,
+        "pairAccuracy": 0.9941520467836258,
+        "precision": 1.0,
+        "recall": 0.9851485148514851
+      },
+      "details": [
+        {
+          "id": "deepseek:research-final_test-01-051",
+          "tabs": 12,
+          "native": true,
+          "correct": 22,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-041",
+          "tabs": 10,
+          "native": true,
+          "correct": 21,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-073",
+          "tabs": 10,
+          "native": true,
+          "correct": 21,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "ifm:ifm-research-final_test-03-060",
+          "tabs": 10,
+          "native": true,
+          "correct": 12,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-022",
+          "tabs": 10,
+          "native": true,
+          "correct": 8,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "ifm:ifm-research-final_test-03-064",
+          "tabs": 10,
+          "native": true,
+          "correct": 18,
+          "wrong": 0,
+          "missed": 3
+        },
+        {
+          "id": "deepseek:research-final_test-03-042",
+          "tabs": 12,
+          "native": true,
+          "correct": 31,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-044",
+          "tabs": 10,
+          "native": true,
+          "correct": 21,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-050",
+          "tabs": 12,
+          "native": true,
+          "correct": 31,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "ifm:ifm-research-final_test-03-063",
+          "tabs": 10,
+          "native": true,
+          "correct": 14,
+          "wrong": 0,
+          "missed": 0
+        }
+      ]
+    },
+    "Fresh mixed-language sample": {
+      "previous": {
+        "windows": 12,
+        "tabs": 202,
+        "pairs": 1953,
+        "exact": 11,
+        "correctJoins": 643,
+        "wrongJoins": 5,
+        "missedJoins": 6,
+        "pairAccuracy": 0.9943676395289298,
+        "precision": 0.9922839506172839,
+        "recall": 0.9907550077041603
+      },
+      "trained": {
+        "windows": 12,
+        "tabs": 202,
+        "pairs": 1953,
+        "exact": 11,
+        "correctJoins": 643,
+        "wrongJoins": 5,
+        "missedJoins": 6,
+        "pairAccuracy": 0.9943676395289298,
+        "precision": 0.9922839506172839,
+        "recall": 0.9907550077041603
+      },
+      "details": [
+        {
+          "id": "local_qwen:qwen-research-final_test-02-046",
+          "tabs": 12,
+          "native": true,
+          "correct": 31,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-067",
+          "tabs": 30,
+          "native": true,
+          "correct": 106,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "local_qwen:qwen-research-final_test-02-044",
+          "tabs": 10,
+          "native": true,
+          "correct": 12,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-01-045",
+          "tabs": 10,
+          "native": true,
+          "correct": 14,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-04-081",
+          "tabs": 10,
+          "native": true,
+          "correct": 21,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "ifm:ifm-research-final_test-02-041",
+          "tabs": 10,
+          "native": true,
+          "correct": 20,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-03-077",
+          "tabs": 24,
+          "native": true,
+          "correct": 63,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-04-043",
+          "tabs": 18,
+          "native": true,
+          "correct": 76,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-04-061",
+          "tabs": 12,
+          "native": true,
+          "correct": 25,
+          "wrong": 5,
+          "missed": 6
+        },
+        {
+          "id": "local_qwen:qwen-research-final_test-00-017",
+          "tabs": 24,
+          "native": true,
+          "correct": 157,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-03-056",
+          "tabs": 30,
+          "native": true,
+          "correct": 99,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-071",
+          "tabs": 12,
+          "native": true,
+          "correct": 19,
+          "wrong": 0,
+          "missed": 0
+        }
+      ]
+    },
+    "Additional multilingual windows": {
+      "trained": {
+        "windows": 6,
+        "tabs": 106,
+        "pairs": 969,
+        "exact": 6,
+        "correctJoins": 443,
+        "wrongJoins": 0,
+        "missedJoins": 0,
+        "pairAccuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "details": [
+        {
+          "id": "deepseek:research-final_test-00-032",
+          "tabs": 12,
+          "native": true,
+          "correct": 31,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-053",
+          "tabs": 18,
+          "native": true,
+          "correct": 38,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-03-060",
+          "tabs": 10,
+          "native": true,
+          "correct": 12,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-056",
+          "tabs": 24,
+          "native": true,
+          "correct": 157,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-078",
+          "tabs": 18,
+          "native": true,
+          "correct": 73,
+          "wrong": 0,
+          "missed": 0
+        },
+        {
+          "id": "deepseek:research-final_test-02-031",
+          "tabs": 24,
+          "native": true,
+          "correct": 132,
+          "wrong": 0,
+          "missed": 0
+        }
+      ]
+    },
+    "Additional Mozilla windows": {
+      "trained": {
+        "windows": 6,
+        "tabs": 123,
+        "pairs": 1371,
+        "exact": 0,
+        "correctJoins": 221,
+        "wrongJoins": 107,
+        "missedJoins": 133,
+        "pairAccuracy": 0.824945295404814,
+        "precision": 0.6737804878048781,
+        "recall": 0.6242937853107344
+      },
+      "details": [
+        {
+          "id": "aa9edbd0-5ec6-482c-b794-d257b71c4281",
+          "tabs": 22,
+          "native": true,
+          "correct": 48,
+          "wrong": 27,
+          "missed": 4
+        },
+        {
+          "id": "4c0fd1df-f4e2-472c-a48a-18705fc402c6",
+          "tabs": 19,
+          "native": true,
+          "correct": 17,
+          "wrong": 11,
+          "missed": 42
+        },
+        {
+          "id": "0d01fd9a-6db1-44fb-9931-81e1e0a08e4c",
+          "tabs": 21,
+          "native": true,
+          "correct": 38,
+          "wrong": 0,
+          "missed": 18
+        },
+        {
+          "id": "bcf6768d-6648-4ba2-818a-e14d242b4e37",
+          "tabs": 7,
+          "native": true,
+          "correct": 7,
+          "wrong": 2,
+          "missed": 4
+        },
+        {
+          "id": "79fb9c03-3183-460a-a63d-4732f6d05a54",
+          "tabs": 21,
+          "native": true,
+          "correct": 70,
+          "wrong": 36,
+          "missed": 0
+        },
+        {
+          "id": "fb352e06-2709-4d08-880b-e4c257465ce5",
+          "tabs": 33,
+          "native": false,
+          "correct": 41,
+          "wrong": 31,
+          "missed": 65
+        }
+      ]
+    }
+  },
+  "pooledBrowser": {
+    "windows": 56,
+    "tabs": 1092,
+    "pairs": 14466,
+    "exact": 35,
+    "correctJoins": 3098,
+    "wrongJoins": 349,
+    "missedJoins": 458,
+    "pairAccuracy": 0.9442140190792202,
+    "precision": 0.8987525384392225,
+    "recall": 0.8712035995500562
+  }
+}

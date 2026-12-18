@@ -62,6 +62,12 @@
     return [score, score-(means[i]+means[j])/2, score-(best[i]+best[j])/2, support];
   }
 
+  function dot(a, b) {
+    let result = 0;
+    for (let i = 0; i < a.length; i++) result += a[i] * b[i];
+    return result;
+  }
+
   function pageEvidence(rows, mini) {
     const pages = rows.map(row => {
       let host = '', path = '';
@@ -81,11 +87,6 @@
     }
     const average = sum / count;
     const spread = Math.sqrt(Math.max(0, squares / count - average * average));
-    function dot(a,b) {
-      let value = 0;
-      for (let k=0; k<a.length; k++) value += a[k] * b[k];
-      return value;
-    }
     return (i,j) => {
       const a = pages[i], b = pages[j];
       const left = dot(a.vector, rows[j].publicTerms.vector);
@@ -95,10 +96,60 @@
     };
   }
 
+  const topics = globalThis.PublicTopicWeights;
+  const topicHeads = (topics?.heads || []).map(data => Int8Array.from(atob(data), c => c.charCodeAt(0)));
+
+  function topicScorer(rows) {
+    if (!topics || !topics.strength || rows.some(row => !row.multilingualTitle)) return null;
+    const vectors = rows.map(row => {
+      const vector = topics.encoder === "e5" ? row.multilingualTitle : row.titleVector;
+      const heads = topicHeads.map(head => {
+        const scores = new Float32Array(head.length / vector.length);
+        for (let k = 0; k < scores.length; k++) {
+          const offset = k * vector.length;
+          let total = 0;
+          for (let d = 0; d < vector.length; d++) total += vector[d] * head[offset + d];
+          scores[k] = total / 127;
+        }
+        const peak = Math.max(...scores);
+        const soft = scores.map(score => Math.exp(14 * (score - peak)));
+        const sum = soft.reduce((a, b) => a + b, 0);
+        const norm = Math.hypot(...soft);
+        return {
+          scores, best: scores.indexOf(peak),
+          unit: soft.map(v => v / norm), probabilities: soft.map(v => v / sum)
+        };
+      });
+      let domain = '';
+      try {
+        domain = new URL(row.tab?.url).hostname.replace(/^www\./, '');
+      } catch { /* A page without a host gets a zero prior. */ }
+      const activity = heads.at(-1).probabilities;
+      const prior = Object.hasOwn(topics.domains, domain)
+        ? topics.domains[domain] : new Float32Array(activity.length);
+      const combined = activity.map((v, k) => v + prior[k]);
+      return {heads, prior, combined};
+    });
+    return (i, j, original, features) => {
+      const a = vectors[i], b = vectors[j];
+      const values = [original, ...features];
+      a.heads.forEach((left, k) => {
+        const right = b.heads[k];
+        values.push(dot(left.unit, right.unit), Math.min(left.scores[right.best], right.scores[left.best]),
+          Number(left.best === right.best));
+      });
+      for (const key of ['prior', 'combined']) {
+        values.push(dot(a[key], b[key]), Math.min(Math.max(...a[key]), Math.max(...b[key])));
+      }
+      return original * (1 - topics.strength) + logOdds(values, topics) * topics.strength;
+    };
+  }
+
   function windowScorer(rows) {
     const mini = context(rows.map(row => row.titleVector));
     const adapted = context(rows.map(row => project(row.titleVector)));
     const e5 = context(rows.map(row => row.multilingualTitle));
+    const refine = topicScorer(rows);
     const evidence = weights.pageEvidence ? pageEvidence(rows, mini) : () => [];
     return (i,j) => {
       const a = rows[i].publicTerms, b = rows[j].publicTerms;
@@ -107,8 +158,10 @@
       let cosine = 0;
       for (let k = 0; k < dim; k++) cosine += a.vector[k] * b.vector[k];
       const [semantic, relative, gap, support] = relation(mini,i,j);
-      return logOdds([cosine, shared / Math.max(1, a.mass + b.mass - shared),
-        semantic, relative, gap, Math.log2(rows.length), support, ...relation(adapted,i,j), ...relation(e5,i,j), ...evidence(i,j)]);
+      const features = [cosine, shared / Math.max(1, a.mass + b.mass - shared),
+        semantic, relative, gap, Math.log2(rows.length), support, ...relation(adapted,i,j), ...relation(e5,i,j), ...evidence(i,j)];
+      const original = logOdds(features);
+      return refine ? refine(i,j,original,features) : original;
     };
   }
 
@@ -122,9 +175,9 @@
     return policy.cutoffs[logits.indexOf(Math.max(...logits))];
   }
 
-  function logOdds(features) {
-    let result = weights.intercept;
-    for (const tree of weights.trees) {
+  function logOdds(features, model = weights) {
+    let result = model.intercept;
+    for (const tree of model.trees) {
       let node = tree[0];
       while (node.length > 1) node = tree[features[node[0]] <= node[1] ? node[2] : node[3]];
       result += node[0];
