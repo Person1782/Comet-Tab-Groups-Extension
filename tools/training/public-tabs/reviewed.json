@@ -1,0 +1,482 @@
+[
+  [
+    {
+      "title": "VEX V5 lift keeps stalling",
+      "url": "https://source0.example/1/1",
+      "task": "VEX"
+    },
+    {
+      "title": "Sizing sprockets for a chain-driven arm",
+      "url": "https://source1.example/1/2",
+      "task": "VEX"
+    },
+    {
+      "title": "Engineering notebook for the competition bot",
+      "url": "https://source2.example/1/3",
+      "task": "VEX"
+    },
+    {
+      "title": "Bridge engineering course: truss deflection",
+      "url": "https://source0.example/1/4",
+      "task": "Bridge class"
+    },
+    {
+      "title": "Statics homework on loads in a footbridge",
+      "url": "https://source1.example/1/5",
+      "task": "Bridge class"
+    },
+    {
+      "title": "History essay checklist",
+      "url": "https://source2.example/1/6",
+      "task": "History essay checklist"
+    }
+  ],
+  [
+    {
+      "title": "VEX team drive base inspection",
+      "url": "https://source0.example/2/1",
+      "task": "VEX"
+    },
+    {
+      "title": "CAD clearance around mecanum wheels",
+      "url": "https://source1.example/2/2",
+      "task": "VEX"
+    },
+    {
+      "title": "How much torque do our drive motors need?",
+      "url": "https://source2.example/2/3",
+      "task": "VEX"
+    },
+    {
+      "title": "Adjusting wheel alignment on a sedan",
+      "url": "https://source0.example/2/4",
+      "task": "Vehicle repair"
+    },
+    {
+      "title": "Where to order replacement car tires",
+      "url": "https://source1.example/2/5",
+      "task": "Vehicle repair"
+    },
+    {
+      "title": "How chess ratings work",
+      "url": "https://source2.example/2/6",
+      "task": "How chess ratings work"
+    }
+  ],
+  [
+    {
+      "title": "VEXcode autonomous routine timing",
+      "url": "https://source0.example/3/1",
+      "task": "VEX"
+    },
+    {
+      "title": "Calibrating the inertial sensor on our six-motor base",
+      "url": "https://source1.example/3/2",
+      "task": "VEX"
+    },
+    {
+      "title": "Closed-loop heading control for competition robots",
+      "url": "https://source2.example/3/3",
+      "task": "VEX"
+    },
+    {
+      "title": "Integral homework for Friday",
+      "url": "https://source0.example/3/4",
+      "task": "Calculus course"
+    },
+    {
+      "title": "Differentiation practice with answer key",
+      "url": "https://source1.example/3/5",
+      "task": "Calculus course"
+    },
+    {
+      "title": "Hotel booking confirmation",
+      "url": "https://source2.example/3/6",
+      "task": "Hotel booking confirmation"
+    }
+  ],
+  [
+    {
+      "title": "VEX IQ claw design ideas",
+      "url": "https://source0.example/4/1",
+      "task": "VEX"
+    },
+    {
+      "title": "Choosing a servo linkage for the gripper",
+      "url": "https://source1.example/4/2",
+      "task": "VEX"
+    },
+    {
+      "title": "Fabricating a bracket for a robot wrist",
+      "url": "https://source2.example/4/3",
+      "task": "VEX"
+    },
+    {
+      "title": "Cabinet hinge replacement",
+      "url": "https://source0.example/4/4",
+      "task": "Household repair"
+    },
+    {
+      "title": "Finding the right wall bracket for shelves",
+      "url": "https://source1.example/4/5",
+      "task": "Household repair"
+    },
+    {
+      "title": "Violin rehearsal calendar",
+      "url": "https://source2.example/4/6",
+      "task": "Violin rehearsal calendar"
+    }
+  ],
+  [
+    {
+      "title": "Polar alignment for a star tracker",
+      "url": "https://source0.example/5/1",
+      "task": "Astrophotography"
+    },
+    {
+      "title": "Stacking exposures of the Andromeda galaxy",
+      "url": "https://source1.example/5/2",
+      "task": "Astrophotography"
+    },
+    {
+      "title": "Dark frame calibration for night sky images",
+      "url": "https://source2.example/5/3",
+      "task": "Astrophotography"
+    },
+    {
+      "title": "Choosing a compact camera for travel",
+      "url": "https://source0.example/5/4",
+      "task": "Camera shopping"
+    },
+    {
+      "title": "Price comparison for used mirrorless kits",
+      "url": "https://source1.example/5/5",
+      "task": "Camera shopping"
+    },
+    {
+      "title": "Solving inequalities",
+      "url": "https://source2.example/5/6",
+      "task": "Solving inequalities"
+    }
+  ],
+  [
+    {
+      "title": "Dialing in a burr grinder",
+      "url": "https://source0.example/6/1",
+      "task": "Home coffee"
+    },
+    {
+      "title": "Adjusting espresso extraction time",
+      "url": "https://source1.example/6/2",
+      "task": "Home coffee"
+    },
+    {
+      "title": "Bottomless portafilter spraying coffee",
+      "url": "https://source2.example/6/3",
+      "task": "Home coffee"
+    },
+    {
+      "title": "Fluid dynamics lab pressure drop across an orifice",
+      "url": "https://source0.example/6/4",
+      "task": "Engineering class"
+    },
+    {
+      "title": "Submit viscosity measurements to course portal",
+      "url": "https://source1.example/6/5",
+      "task": "Engineering class"
+    },
+    {
+      "title": "Piano exam date",
+      "url": "https://source2.example/6/6",
+      "task": "Piano exam date"
+    }
+  ],
+  [
+    {
+      "title": "Blocking notes for the second act",
+      "url": "https://source0.example/7/1",
+      "task": "Community musical"
+    },
+    {
+      "title": "Rehearsal schedule for the pit orchestra",
+      "url": "https://source1.example/7/2",
+      "task": "Community musical"
+    },
+    {
+      "title": "Costume fittings for opening night",
+      "url": "https://source2.example/7/3",
+      "task": "Community musical"
+    },
+    {
+      "title": "Analyze a film soundtrack for homework",
+      "url": "https://source0.example/7/4",
+      "task": "Film studies class"
+    },
+    {
+      "title": "Essay rubric for cinematic lighting",
+      "url": "https://source1.example/7/5",
+      "task": "Film studies class"
+    },
+    {
+      "title": "Bakery near me",
+      "url": "https://source2.example/7/6",
+      "task": "Bakery near me"
+    }
+  ],
+  [
+    {
+      "title": "Tempo workout pace calculator",
+      "url": "https://source0.example/8/1",
+      "task": "Marathon preparation"
+    },
+    {
+      "title": "Carb loading before a long race",
+      "url": "https://source1.example/8/2",
+      "task": "Marathon preparation"
+    },
+    {
+      "title": "Avoiding blisters on a twenty mile run",
+      "url": "https://source2.example/8/3",
+      "task": "Marathon preparation"
+    },
+    {
+      "title": "Aid station shift signup",
+      "url": "https://source0.example/8/4",
+      "task": "Race volunteering"
+    },
+    {
+      "title": "Instructions for course marshals",
+      "url": "https://source1.example/8/5",
+      "task": "Race volunteering"
+    },
+    {
+      "title": "How to repot mint",
+      "url": "https://source2.example/8/6",
+      "task": "How to repot mint"
+    }
+  ],
+  [
+    {
+      "title": "Choosing a cone six glaze",
+      "url": "https://source0.example/9/1",
+      "task": "Pottery"
+    },
+    {
+      "title": "Kiln firing schedule for stoneware",
+      "url": "https://source1.example/9/2",
+      "task": "Pottery"
+    },
+    {
+      "title": "Trimming a foot ring on the wheel",
+      "url": "https://source2.example/9/3",
+      "task": "Pottery"
+    },
+    {
+      "title": "Pizza stone oven temperature",
+      "url": "https://source0.example/9/4",
+      "task": "Cooking"
+    },
+    {
+      "title": "How long to proof dough",
+      "url": "https://source1.example/9/5",
+      "task": "Cooking"
+    },
+    {
+      "title": "French verbs quiz",
+      "url": "https://source2.example/9/6",
+      "task": "French verbs quiz"
+    }
+  ],
+  [
+    {
+      "title": "Drip emitter spacing for raised beds",
+      "url": "https://source0.example/10/1",
+      "task": "Garden irrigation"
+    },
+    {
+      "title": "Adjust water timer for summer heat",
+      "url": "https://source1.example/10/2",
+      "task": "Garden irrigation"
+    },
+    {
+      "title": "Connecting a rain barrel to a soaker hose",
+      "url": "https://source2.example/10/3",
+      "task": "Garden irrigation"
+    },
+    {
+      "title": "Calculate water pressure in a cylinder",
+      "url": "https://source0.example/10/4",
+      "task": "Physics homework"
+    },
+    {
+      "title": "Fluid statics problem set due Monday",
+      "url": "https://source1.example/10/5",
+      "task": "Physics homework"
+    },
+    {
+      "title": "Transit fares",
+      "url": "https://source2.example/10/6",
+      "task": "Transit fares"
+    }
+  ],
+  [
+    {
+      "title": "Fixing latency on a USB audio interface",
+      "url": "https://source0.example/11/1",
+      "task": "Music production"
+    },
+    {
+      "title": "Recording a vocal take in Ableton",
+      "url": "https://source1.example/11/2",
+      "task": "Music production"
+    },
+    {
+      "title": "Adjusting the gain on a condenser mic",
+      "url": "https://source2.example/11/3",
+      "task": "Music production"
+    },
+    {
+      "title": "Calculate op amp gain for lab",
+      "url": "https://source0.example/11/4",
+      "task": "Electronics homework"
+    },
+    {
+      "title": "Inverting amplifier assignment rubric",
+      "url": "https://source1.example/11/5",
+      "task": "Electronics homework"
+    },
+    {
+      "title": "Train timetable",
+      "url": "https://source2.example/11/6",
+      "task": "Train timetable"
+    }
+  ],
+  [
+    {
+      "title": "Grade a bodice pattern between sizes",
+      "url": "https://source0.example/12/1",
+      "task": "Sewing"
+    },
+    {
+      "title": "Zipper foot for an invisible seam",
+      "url": "https://source1.example/12/2",
+      "task": "Sewing"
+    },
+    {
+      "title": "Cut layout for a linen dress",
+      "url": "https://source2.example/12/3",
+      "task": "Sewing"
+    },
+    {
+      "title": "Triangle scale factor worksheet",
+      "url": "https://source0.example/12/4",
+      "task": "Geometry course"
+    },
+    {
+      "title": "Proportions quiz review",
+      "url": "https://source1.example/12/5",
+      "task": "Geometry course"
+    },
+    {
+      "title": "Bike helmets",
+      "url": "https://source2.example/12/6",
+      "task": "Bike helmets"
+    }
+  ],
+  [
+    {
+      "title": "Tide tables for launching at dawn",
+      "url": "https://source0.example/13/1",
+      "task": "Kayak trip"
+    },
+    {
+      "title": "Dry bag packing list for a coastal paddle",
+      "url": "https://source1.example/13/2",
+      "task": "Kayak trip"
+    },
+    {
+      "title": "Landing spots along the estuary",
+      "url": "https://source2.example/13/3",
+      "task": "Kayak trip"
+    },
+    {
+      "title": "Tidal range lab worksheet",
+      "url": "https://source0.example/13/4",
+      "task": "Oceanography class"
+    },
+    {
+      "title": "Submit estuary salinity data",
+      "url": "https://source1.example/13/5",
+      "task": "Oceanography class"
+    },
+    {
+      "title": "Shopping for pencils",
+      "url": "https://source2.example/13/6",
+      "task": "Shopping for pencils"
+    }
+  ],
+  [
+    {
+      "title": "Rear derailleur skips on climbs",
+      "url": "https://source0.example/14/1",
+      "task": "Bike maintenance"
+    },
+    {
+      "title": "Index the shifter after replacing a cable",
+      "url": "https://source1.example/14/2",
+      "task": "Bike maintenance"
+    },
+    {
+      "title": "Cassette compatibility with a ten speed chain",
+      "url": "https://source2.example/14/3",
+      "task": "Bike maintenance"
+    },
+    {
+      "title": "Stationary bike interval program",
+      "url": "https://source0.example/14/4",
+      "task": "Indoor workout"
+    },
+    {
+      "title": "Heart rate zones for spin class",
+      "url": "https://source1.example/14/5",
+      "task": "Indoor workout"
+    },
+    {
+      "title": "Map of Spain",
+      "url": "https://source2.example/14/6",
+      "task": "Map of Spain"
+    }
+  ],
+  [
+    {
+      "title": "Feed a sourdough starter before bed",
+      "url": "https://source0.example/15/1",
+      "task": "Bread baking"
+    },
+    {
+      "title": "Stretch and fold a high hydration dough",
+      "url": "https://source1.example/15/2",
+      "task": "Bread baking"
+    },
+    {
+      "title": "Steam setup for a crisp crust",
+      "url": "https://source2.example/15/3",
+      "task": "Bread baking"
+    },
+    {
+      "title": "Yeast respiration lab report",
+      "url": "https://source0.example/15/4",
+      "task": "Microbiology class"
+    },
+    {
+      "title": "Petri dish colony counting homework",
+      "url": "https://source1.example/15/5",
+      "task": "Microbiology class"
+    },
+    {
+      "title": "Minutes from committee meeting",
+      "url": "https://source2.example/15/6",
+      "task": "Minutes from committee meeting"
+    }
+  ]
+]

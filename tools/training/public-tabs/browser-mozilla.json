@@ -1,0 +1,63 @@
+{
+  "split": "mozilla_test",
+  "mixed": true,
+  "sessions": 6,
+  "tabs": 107,
+  "nativeSessions": 5,
+  "exact": 0,
+  "correct": 230,
+  "wrong": 33,
+  "missed": 70,
+  "precision": 0.8745247148288974,
+  "recall": 0.7666666666666667,
+  "details": [
+    {
+      "id": "e0d3d5ab-14ae-4b32-8b10-dbbdb7cb3020",
+      "tabs": 2,
+      "native": true,
+      "correct": 0,
+      "wrong": 0,
+      "missed": 1
+    },
+    {
+      "id": "4a5a5cf5-f31d-4920-a59c-938fb39dc085",
+      "tabs": 26,
+      "native": true,
+      "correct": 61,
+      "wrong": 9,
+      "missed": 19
+    },
+    {
+      "id": "fc902d39-806b-4cfb-926f-06a76d38c163",
+      "tabs": 16,
+      "native": true,
+      "correct": 52,
+      "wrong": 8,
+      "missed": 0
+    },
+    {
+      "id": "9194bdc0-6727-41e1-a8cb-c3c4f536ea1a",
+      "tabs": 7,
+      "native": true,
+      "correct": 7,
+      "wrong": 0,
+      "missed": 14
+    },
+    {
+      "id": "d7b810fd-7b7f-4c58-a7bb-dc32030fd0d4",
+      "tabs": 13,
+      "native": true,
+      "correct": 16,
+      "wrong": 15,
+      "missed": 22
+    },
+    {
+      "id": "f8e11a89-0edf-4a63-aedd-c9175544e31b",
+      "tabs": 43,
+      "native": false,
+      "correct": 94,
+      "wrong": 1,
+      "missed": 14
+    }
+  ]
+}

@@ -75,7 +75,7 @@
     if (cache.size > maxScores) cache.delete(cache.keys().next().value);
   }
 
-  async function scorePairs(docs, pairs) {
+  async function scorePairs(docs, pairs, onProgress) {
     if (!Array.isArray(pairs)) return [];
     const scores = Array(pairs.length).fill(null);
     if (!pairs.length || !Array.isArray(docs)) return scores;
@@ -110,7 +110,9 @@
     busy = true;
     clearTimeout(idleTimer);
     const deadline = Date.now() + 90000;
+    let completed = scores.filter(Number.isFinite).length;
     try {
+      if (onProgress) await onProgress(completed, pairs.length);
       await startHost();
       for (const [a, refs] of queries) {
         const distinct = [...refs.values()];
@@ -134,8 +136,10 @@
             const value = reply.scores[i];
             remember(entry.key, value);
             for (const index of entry.positions) scores[index] = value;
+            completed += entry.positions.length;
             stats.computed++;
           }
+          if (onProgress) await onProgress(completed, pairs.length);
         }
       }
       stats.lastFailure = '';

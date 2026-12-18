@@ -1,0 +1,102 @@
+{
+  "windows": {
+    "TabCrew": 3030,
+    "Mozilla": 198,
+    "Authored": 15,
+    "CLINC150": 2550,
+    "Banking77": 1682,
+    "Mozilla Crawl": 140,
+    "Stack Exchange": 4500
+  },
+  "auxiliaryExamples": {
+    "CLINC150": 15000,
+    "Banking77": 9983,
+    "Mozilla Crawl": 1749,
+    "Stack Exchange": 36000
+  },
+  "newTrainingRecords": {
+    "Stack Exchange title pairs": 18000,
+    "Mozilla Crawl labeled pages": 1749
+  },
+  "termFitWindows": 11624,
+  "classifierFitWindows": 491,
+  "policyFitWindows": 128,
+  "terms": 24713,
+  "threshold": 0.375,
+  "validation": {
+    "Mozilla": {
+      "precision": 0.814,
+      "recall": 0.7448,
+      "f1": 0.7779,
+      "pairs": 19485,
+      "windows": 30,
+      "exact": 8
+    },
+    "TabCrew": {
+      "precision": 0.8682,
+      "recall": 0.8386,
+      "f1": 0.8531,
+      "pairs": 68448,
+      "windows": 367,
+      "exact": 188
+    }
+  },
+  "test": {
+    "Mozilla": {
+      "foundation": {
+        "precision": 0.5499,
+        "recall": 0.7285,
+        "f1": 0.6267,
+        "pairs": 11635
+      },
+      "lexical": {
+        "precision": 0.5513,
+        "recall": 0.483,
+        "f1": 0.5149,
+        "pairs": 11635
+      },
+      "learned": {
+        "precision": 0.6529,
+        "recall": 0.7906,
+        "f1": 0.7152,
+        "pairs": 11635
+      },
+      "compactPartition": {
+        "precision": 0.7665,
+        "recall": 0.7232,
+        "f1": 0.7442,
+        "pairs": 11635,
+        "windows": 26,
+        "exact": 4
+      }
+    },
+    "TabCrew": {
+      "foundation": {
+        "precision": 0.6639,
+        "recall": 0.7281,
+        "f1": 0.6945,
+        "pairs": 66630
+      },
+      "lexical": {
+        "precision": 0.647,
+        "recall": 0.5125,
+        "f1": 0.5719,
+        "pairs": 66630
+      },
+      "learned": {
+        "precision": 0.7775,
+        "recall": 0.8226,
+        "f1": 0.7994,
+        "pairs": 66630
+      },
+      "compactPartition": {
+        "precision": 0.8022,
+        "recall": 0.8363,
+        "f1": 0.8189,
+        "pairs": 66630,
+        "windows": 369,
+        "exact": 164
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "split": "final_test",
+  "mixed": false,
+  "sessions": 10,
+  "tabs": 106,
+  "nativeSessions": 10,
+  "exact": 9,
+  "correct": 199,
+  "wrong": 0,
+  "missed": 3,
+  "precision": 1,
+  "recall": 0.9851485148514851,
+  "details": [
+    {
+      "id": "deepseek:research-final_test-01-051",
+      "tabs": 12,
+      "native": true,
+      "correct": 22,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-02-041",
+      "tabs": 10,
+      "native": true,
+      "correct": 21,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-073",
+      "tabs": 10,
+      "native": true,
+      "correct": 21,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "ifm:ifm-research-final_test-03-060",
+      "tabs": 10,
+      "native": true,
+      "correct": 12,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-022",
+      "tabs": 10,
+      "native": true,
+      "correct": 8,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "ifm:ifm-research-final_test-03-064",
+      "tabs": 10,
+      "native": true,
+      "correct": 18,
+      "wrong": 0,
+      "missed": 3
+    },
+    {
+      "id": "deepseek:research-final_test-03-042",
+      "tabs": 12,
+      "native": true,
+      "correct": 31,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-02-044",
+      "tabs": 10,
+      "native": true,
+      "correct": 21,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-050",
+      "tabs": 12,
+      "native": true,
+      "correct": 31,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "ifm:ifm-research-final_test-03-063",
+      "tabs": 10,
+      "native": true,
+      "correct": 14,
+      "wrong": 0,
+      "missed": 0
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "split": "final_test",
+  "mixed": true,
+  "sessions": 12,
+  "tabs": 210,
+  "nativeSessions": 12,
+  "exact": 9,
+  "correct": 796,
+  "wrong": 37,
+  "missed": 52,
+  "precision": 0.9555822328931572,
+  "recall": 0.9386792452830188,
+  "details": [
+    {
+      "id": "deepseek:research-final_test-04-050",
+      "tabs": 30,
+      "native": true,
+      "correct": 191,
+      "wrong": 28,
+      "missed": 28
+    },
+    {
+      "id": "deepseek:research-final_test-01-029",
+      "tabs": 12,
+      "native": true,
+      "correct": 13,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "ifm:ifm-research-final_test-03-039",
+      "tabs": 10,
+      "native": true,
+      "correct": 8,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-056",
+      "tabs": 18,
+      "native": true,
+      "correct": 37,
+      "wrong": 9,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-043",
+      "tabs": 30,
+      "native": true,
+      "correct": 214,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "ifm:ifm-research-final_test-00-028",
+      "tabs": 10,
+      "native": true,
+      "correct": 20,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-077",
+      "tabs": 12,
+      "native": true,
+      "correct": 31,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-065",
+      "tabs": 30,
+      "native": true,
+      "correct": 124,
+      "wrong": 0,
+      "missed": 24
+    },
+    {
+      "id": "deepseek:research-final_test-00-063",
+      "tabs": 18,
+      "native": true,
+      "correct": 33,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-058",
+      "tabs": 18,
+      "native": true,
+      "correct": 73,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "local_qwen:qwen-research-final_test-03-038",
+      "tabs": 10,
+      "native": true,
+      "correct": 21,
+      "wrong": 0,
+      "missed": 0
+    },
+    {
+      "id": "deepseek:research-final_test-01-027",
+      "tabs": 12,
+      "native": true,
+      "correct": 31,
+      "wrong": 0,
+      "missed": 0
+    }
+  ]
+}

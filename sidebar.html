@@ -24,8 +24,12 @@
     <p id="archive-status" class="archive-status" role="status" aria-live="polite" hidden></p>
 
     <section id="project-panel" class="project-panel" aria-label="Tab sorting">
+      <label for="sort-prompt">Sorting instructions <small>(optional)</small></label>
+      <textarea id="sort-prompt" maxlength="1000" rows="2" aria-describedby="prompt-help" placeholder="Group robotics tabs into Robotics"></textarea>
+      <p id="prompt-help" class="project-hint">Write one instruction per line. You can also say “Group by website”. Clear to use default sorting.</p>
       <button id="sort-now" type="button" class="secondary-button" aria-describedby="sort-hint" disabled>Sort all tabs</button>
       <p id="sort-hint" class="project-hint">Group shared interests. Keep schoolwork separate. Runs on this device.</p>
+      <progress id="sort-progress" max="100" value="0" aria-label="Sorting progress" aria-describedby="sort-feedback" hidden></progress>
       <p id="sort-feedback" class="sort-feedback" role="status"></p>
       <details id="sort-recent" hidden>
         <summary>Recently sorted</summary>

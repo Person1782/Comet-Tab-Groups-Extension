@@ -562,3 +562,131 @@ test('a second click corrects a generated Gmail placement when the body becomes 
     assert.equal(still.id,old.id);
   });
 });
+
+test('editing a sorting prompt updates native groups and reports live stages', {timeout:100000}, async () => {
+  await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const ids = [await addTab(windowId, 'build', 'Robotics controller'),
+      await addTab(windowId, 'build', 'Robotics drivetrain')];
+    const field = panel.getByLabel('Sorting instructions', {exact:false});
+    const sort = panel.getByRole('button', {name:'Sort all tabs'});
+    await expect(field).toBeEnabled();
+    await panel.evaluate(() => {
+      window.stages = [];
+      window.barValues = [];
+      const status = document.querySelector('#sort-feedback');
+      const bar = document.querySelector('#sort-progress');
+      new MutationObserver(() => {
+        window.stages.push(status.textContent);
+        if (!bar.hidden) window.barValues.push(bar.value);
+      }).observe(status, {childList:true});
+    });
+    await field.fill('Group robotics tabs into Build Team');
+    await sort.click();
+    await expect.poll(async () => (await memberships(ids)).map(group => group.name), {timeout:40000})
+      .toEqual(['Build Team', 'Build Team']);
+    await expect(sort).toBeEnabled();
+    const stages = await panel.evaluate(() => window.stages);
+    assert.ok(stages.some(stage => /Reading page|Comparing tab|Checking which tabs/.test(stage)), stages.join('\n'));
+    const values = await panel.evaluate(() => window.barValues);
+    assert.ok(values.some(value => value > 0 && value < 100), 'Visible progress from the running worker');
+    assert.deepEqual(values, [...values].sort((a,b) => a-b));
+    await expect(panel.getByRole('progressbar', {name:'Sorting progress', includeHidden:true})).toBeHidden();
+    await panel.reload();
+    await expect(field).toHaveValue('Group robotics tabs into Build Team');
+    await field.fill('Group by website');
+    await sort.click();
+    await expect.poll(async () => (await memberships(ids)).map(group => group.name), {timeout:40000})
+      .toEqual(['build.example.test', 'build.example.test']);
+    await expect(sort).toBeEnabled();
+  });
+});
+
+test('default sorting connects the VEX build to engineering references across sites', {timeout:100000}, async () => {
+  await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const ids = [];
+    for (const [host, title, text] of [
+      ['manual', 'VEX V5 competition kit', 'Selecting a motor cartridge for the team robot.'],
+      ['engineering', 'Calculating gear reduction', 'Mechanical engineering guide to balancing wheel speed and stall torque on a mobile robot.'],
+      ['design', 'Onshape assembly clearance', 'Checking a competition drivetrain CAD model before machining the chassis.'],
+      ['course', 'Civil engineering assignment', 'Submit the pedestrian bridge bending moment diagram for structural analysis class.'],
+      ['reading', 'Poetry annotation', 'Identify the speaker in the poem.']
+    ]) ids.push(await addTab(windowId, host, title, undefined, '<main><p>' + text + '</p></main>'));
+    const button = panel.getByRole('button', {name:'Sort all tabs'});
+    await button.click();
+    await expect(button).toBeEnabled({timeout:65000});
+    const groups = await memberships(ids);
+    assert.ok(groups[0].id >= 0, JSON.stringify(groups));
+    assert.deepEqual(groups.slice(0,3).map(group => group.id), Array(3).fill(groups[0].id), JSON.stringify(groups));
+    assert.ok(groups.slice(3).every(group => group.id !== groups[0].id), JSON.stringify(groups));
+  });
+});
+
+test('default sorting links engineering references to VEX when only the titles are available', {timeout:100000}, async () => {
+  await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const ids = [];
+    for (const [host, title] of [
+      ['vendor', 'VEX V5 Smart Motor cartridges'],
+      ['build', 'Engineering a high-torque swerve drivetrain'],
+      ['cad', 'Competition robot chassis assembly in CAD'],
+      ['class', 'Civil engineering homework: suspension bridge loading'],
+      ['recipes', 'Fresh noodles for two']
+    ]) ids.push(await addTab(windowId, host, title));
+    const button = panel.getByRole('button', {name:'Sort all tabs'});
+    await button.click();
+    await expect(button).toBeEnabled({timeout:65000});
+    const groups = await memberships(ids);
+    assert.ok(groups[0].id >= 0 && groups.slice(1,3).every(group => group.id === groups[0].id), JSON.stringify(groups));
+    assert.ok(groups.slice(3).every(group => group.id !== groups[0].id), JSON.stringify(groups));
+  });
+});
+
+test('the default sorter recognizes a robotics platform used in an engineering course', {timeout:90000}, async () => {
+  await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const win = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const ids = [];
+    for (const [site,title,body] of [
+      ['course','Principles of Engineering · automation lab','Wire the sensor test bed, then submit the control sequence for your sorting machine.'],
+      ['docs','VEX V5 inputs and outputs worksheet','Record your observations from the sensor lab in your PLTW engineering notebook.'],
+      ['tools','VEXcode V5','Program the controller and download the sorting machine sequence to the test bed.'],
+      ['design','Engineering design journal: sorting mechanism','Document the optical sensor, actuator, and control program for the automation lab.'],
+      ['class','Industrial Revolution essay','Compare economic changes in the nineteenth century.']
+    ]) ids.push(await addTab(win,site,title,undefined,'<main>'+body+'</main>'));
+    const sort = panel.getByRole('button',{name:'Sort all tabs'});
+    await sort.click();
+    await expect(sort).toBeEnabled({timeout:65000});
+    const groups = await memberships(ids);
+    assert.ok(groups[0].id >= 0 && groups.slice(1,4).every(group => group.id === groups[0].id),JSON.stringify(groups));
+    assert.notEqual(groups[4].id,groups[0].id);
+  });
+});
+
+test('a new default sort repairs an old generated VEX group', {timeout:90000}, async () => {
+  await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
+    const panel = await openPanel();
+    const win = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
+    const ids = [];
+    for (const title of ['VEX V5 Smart Motor cartridges', 'Engineering a high-torque swerve drivetrain',
+      'Competition robot chassis assembly in CAD', 'Civil engineering homework: suspension bridge loading']) {
+      ids.push(await addTab(win, 'workspace', title));
+    }
+    const prompt = panel.getByLabel('Sorting instructions', {exact:false});
+    const sort = panel.getByRole('button',{name:'Sort all tabs'});
+    await prompt.fill('Group workspace tabs into VEX');
+    await sort.click();
+    await expect(sort).toBeEnabled({timeout:50000});
+    assert.deepEqual((await memberships(ids)).map(group => group.name), Array(4).fill('VEX'));
+    await prompt.fill('');
+    await sort.click();
+    await expect(sort).toBeEnabled({timeout:50000});
+    const groups = await memberships(ids);
+    assert.ok(groups[0].id >= 0 && groups.slice(1,3).every(group => group.id === groups[0].id),JSON.stringify(groups));
+    assert.notEqual(groups[3].id, groups[0].id, JSON.stringify(groups));
+  });
+});

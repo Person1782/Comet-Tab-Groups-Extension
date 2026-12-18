@@ -12,7 +12,10 @@
   const HOUR = 3600000;
   const titles = typeof module === 'object' && module.exports ? require('./group-titles') : globalThis.GroupTitles;
   const interests = typeof module === 'object' && module.exports ? require('./interest-groups') : globalThis.InterestGroups;
+  const instructions = typeof module === 'object' && module.exports ? require('./sorting-instructions') : globalThis.SortingInstructions;
   const CONTENT_BATCH_SIZE = 4;
+  const sortStep = Object.freeze({scan:0, read:1, prepare:2, embed:3, compare:4, apply:5});
+  const stepsPerWindow = Object.keys(sortStep).length;
   const normalized = (name) => String(name || '').trim().normalize('NFKC').toLowerCase();
   const archivedNames = (groups, collections) => new Set(groups.concat(collections,
     collections.flatMap(collection => collection.groups || [])).map(entry => normalized(entry.title)));
@@ -77,9 +80,25 @@
     let excludedPages;
     let report;
     let initialization;
+    let prompt = '';
+    let rules = [];
+    let progress = '';
+    let progressPercent = 0;
+    let windowIndex = 0;
+    let windowCount = 0;
+    // Track stages reached across windows and completed batches within a stage.
+    // Rechecking a window after a navigation must not move the bar backwards.
+    async function stage(message, step, fraction = 0) {
+      const windowLabel = windowCount > 1 ? `Window ${windowIndex + 1} of ${windowCount} · ` : '';
+      progress = windowLabel + message;
+      const completed = windowIndex * stepsPerWindow + step + fraction;
+      progressPercent = Math.max(progressPercent, Math.floor(100 * completed / (stepsPerWindow * windowCount + 1)));
+      await session.set({projectSortProgress:{message:progress, percent:progressPercent}});
+    }
     let working = false;
     let writes = Promise.resolve();
     let pending;
+    let pendingPrompt;
     const rollbacks = new Set();
     const placing = new Map();
     let manualCorrections;
@@ -89,9 +108,10 @@
     // Archive recovery uses a separate alarm and independent storage keys.
     function ready() {
       if (!initialization) initialization = Promise.all([
-        local.get([CONFIG, EXCLUSIONS]), session.get([HISTORY, REPORT]), api.alarms?.clear?.(LEGACY_SORT_ALARM)
+        local.get([CONFIG, EXCLUSIONS, "projectSortPrompt"]), session.get([HISTORY, REPORT]), api.alarms?.clear?.(LEGACY_SORT_ALARM)
       ]).then(async ([settings, transient]) => {
         if (Object.hasOwn(settings, CONFIG)) await local.remove(CONFIG);
+        prompt = settings.projectSortPrompt || '';
         const old = transient[HISTORY];
         history = {visits: {}, edges: {}, active: {}, excluded: {}, placed: {}, userGrouped: {},
           since: now(), lastViewed: {}, lastSwitch: {}, ...old};
@@ -113,7 +133,8 @@
       writes = result.catch(() => {});
       return result;
     }
-    const status = () => ({...report, mode: 'on-demand', running: working});
+    const status = () => ({...report, mode: 'on-demand', running: working, prompt,
+      progress: working ? progress : '', progressPercent: working ? progressPercent : 0});
     async function setWorking(value) {
       if (working === value) return;
       working = value;
@@ -255,6 +276,8 @@
     async function readPages(input, pass, snippets) {
       const readable = input.tabs.filter((t) => !snippets.has(t.id) && !t.discarded && !t.autoSortExcluded);
       for (let i = 0; i < readable.length && current(pass); i += CONTENT_BATCH_SIZE) {
+        await stage(`Reading page content, tabs ${i + 1}–${Math.min(i + CONTENT_BATCH_SIZE, readable.length)} of ${readable.length}…`,
+          sortStep.read, i / readable.length);
         await Promise.all(readable.slice(i, i + CONTENT_BATCH_SIZE).map(async (tab) => {
           try {
             const text = await pageContent.read(tab, {refresh: !pass.prepared.has(tab.id)});
@@ -658,20 +681,31 @@
       }
       input.mailSources = mailSources;
       const modelTabs = mailSources.size ? input.tabs.map(tab => mailSources.has(tab.id) ? {...tab, groupId:-1} : tab) : input.tabs;
+      await stage('Preparing tab text for comparison…', sortStep.prepare);
       const modelInput = {...input, reassessmentMailIds:[...mailSources.keys()], tabs:language ? await language.prepare(modelTabs) : modelTabs};
       if (!current(pass)) return;
       const texts = model.texts(modelInput);
-      const vectors = texts.length ? await semantic.embed(texts) : new Map();
+      await stage('Comparing tab topics on this device…', sortStep.embed);
+      if (rules.some(rule => rule.topic)) texts.push(...rules.filter(rule => rule.topic).map(rule => rule.topic), ...modelInput.tabs.map(instructions.documentText));
+      const vectors = texts.length ? await semantic.embed(texts, {onBatch: (done, total) =>
+        stage(`Analyzed ${done} of ${total} text samples on this device…`, sortStep.embed, done / total)}) : new Map();
       if (!current(pass)) return;
-      const evidence = {...modelInput, vectors};
-      const review = {};
+      const readableBodies = new Map(modelTabs.filter(tab => tab.pageContent &&
+        normalized(tab.pageContent) !== normalized(tab.title)).map(tab => [tab.id, tab.pageContent]));
+      const evidence = {...modelInput, vectors, sortingIntent:pendingPrompt, readableBodies};
+      const review = {onWindowReview:(count, secondPass) => stage(
+        secondPass ? `Rechecking ${count} tabs in a different order…` : `Reading ${count} tabs together with the on-device TabCrew model…`, sortStep.compare), onProgress:(done, total) => stage(
+        `Checking related tabs · ${done} of ${total} comparisons…`, sortStep.compare, done / total)};
+      await stage('Checking which tabs belong together…', sortStep.compare);
       const proposed = model.planAsync ? await model.planAsync(evidence, review) : model.plan(evidence);
       if (!current(pass)) return;
       const contextTabs = mailSources.size ?
         modelInput.tabs.map(tab => ({...tab, groupId:candidates.get(tab.id)?.groupId ?? tab.groupId})) : modelInput.tabs;
-      const choices = interests.reconcile({...input, tabs:contextTabs}, resolvePreviousTitles(input, proposed));
+      const defaults = interests.reconcile({...input, tabs:contextTabs}, resolvePreviousTitles(input, proposed));
+      const custom = instructions.match(rules.length ? contextTabs.filter(tab => tab.groupId < 0 || reviewable.has(tab.groupId)) : [], rules, vectors);
+      const choices = [...custom.values(), ...defaults.filter(choice => !custom.has(choice.tabId))];
       if (review.fallback) result.usedBaseline = true;
-      const aliases = await shortTitles(windowId, input, choices, pass, result);
+      const aliases = rules.length ? new Map() : await shortTitles(windowId, input, choices, pass, result);
       const accepted = new Map();
       const names = new Map(input.groups.map((group) => [group.id, normalized(group.title)]));
       for (const choice of choices) {
@@ -697,21 +731,34 @@
         if (!byProject.has(choice.project)) byProject.set(choice.project, []);
         byProject.get(choice.project).push(choice);
       }
+      let updated = 0;
       for (const [project, choices] of byProject) {
+        await stage(`Updating group ${updated + 1} of ${byProject.size} · ${project}…`, sortStep.apply, updated / byProject.size);
         await writes;
         if (!current(pass)) return;
         await applySafely(() => applyProject(windowId, project, choices, input, pass, result, moved));
+        updated++;
       }
     }
 
-    async function run() {
+    async function run(nextPrompt) {
       await writes;
       const result = {...emptyReport(), windowsChecked: 0, considered: 0, reconsidered: 0, unreadGmail: 0};
       let failure;
       try {
+        if (nextPrompt !== prompt) {
+          await local.set({projectSortPrompt:nextPrompt});
+          prompt = nextPrompt;
+        }
+        progressPercent = 0;
+        progress = 'Checking open windows…';
         await setWorking(true);
         const windows = await api.windows.getAll({windowTypes: ['normal']});
-        for (const win of windows.filter(isWindow)) {
+        const regular = windows.filter(isWindow);
+        windowCount = regular.length;
+        for (const [index, win] of regular.entries()) {
+          windowIndex = index;
+          await stage('Finding eligible tabs and preparing pages…', sortStep.scan);
           try {
             await sortWindow(win.id, result);
           } catch (error) {
@@ -719,6 +766,9 @@
             failure ||= error;
           }
         }
+        progress = 'Saving sorting results…';
+        progressPercent = Math.floor(100 * stepsPerWindow * windowCount / (stepsPerWindow * windowCount + 1));
+        await session.set({projectSortProgress:{message:progress, percent:progressPercent}});
         const scope = result.windowsChecked > 1 ? ` across ${result.windowsChecked} windows` : '';
         const reviewed = `Reviewed ${result.considered} tab${result.considered === 1 ? '' : 's'}${scope}.`;
         result.summary = result.sorted ? `Sorted ${result.sorted} tab${result.sorted === 1 ? '' : 's'}${scope}.` :
@@ -740,12 +790,16 @@
       }
     }
 
-    function requestSort() {
+    function requestSort(nextPrompt = prompt) {
+      if (pending && nextPrompt !== pendingPrompt) throw new Error('A sort is already running. Apply your new instructions when it finishes.');
       if (!pending) {
+        rules = instructions.parse(nextPrompt);
+        pendingPrompt = nextPrompt;
         manualCorrections = new Set();
-        pending = run().finally(() => {
+        pending = run(nextPrompt).finally(() => {
           manualCorrections = null;
           pending = undefined;
+          pendingPrompt = undefined;
         });
       }
       return pending;
@@ -754,7 +808,7 @@
     async function handle(message) {
       await ready();
       if (message.action === 'status') await writes;
-      else if (message.action === 'sortNow') await requestSort();
+      else if (message.action === 'sortNow') await requestSort(message.prompt);
       else throw new Error('Unknown local sorting command.');
       return status();
     }

@@ -96,8 +96,8 @@
   }
 
   globalThis.LocalSemantic = Object.freeze({
-    async embed(texts, {e5Texts = texts.e5Texts || []} = {}) {
-      const vectors = await base.embed(texts);
+    async embed(texts, {e5Texts = texts.e5Texts || [], onBatch} = {}) {
+      const vectors = await base.embed(texts, {onBatch});
       if (!e5Texts.length && !(e5Texts instanceof Set && e5Texts.size)) return vectors;
       // A secondary model failure must leave the primary planner usable for
       // every tab in this pass. A later click can retry local initialization.

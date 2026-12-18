@@ -92,7 +92,7 @@ globalThis.LocalSemantic = (() => {
     });
   }
 
-  async function embed(texts) {
+  async function embed(texts, {onBatch} = {}) {
     const result = new Map();
     const missing = [];
     for (const text of new Set(texts)) {
@@ -117,6 +117,7 @@ globalThis.LocalSemantic = (() => {
         result.set(text, vectors[index]);
         if (cache.size > cacheLimit) cache.delete(cache.keys().next().value);
       }
+      if (onBatch) await onBatch(i + batch.length, missing.length);
     }
     return result;
   }

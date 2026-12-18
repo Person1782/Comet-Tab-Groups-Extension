@@ -1,15 +1,18 @@
 (() => {
   const button = document.getElementById('sort-now');
   const feedback = document.getElementById('sort-feedback');
+  const progressBar = document.getElementById('sort-progress');
   const recent = document.getElementById('sort-recent');
   const list = document.getElementById('sort-results');
+  const prompt = document.getElementById('sort-prompt');
+  let promptLoaded = false;
   let state = null;
   let sortingOnce = false;
   let updating = false;
   let revision = 0;
 
-  async function request(action) {
-    const response = await chrome.runtime.sendMessage({ type: 'project-sort', action });
+  async function request(action, data = {}) {
+    const response = await chrome.runtime.sendMessage({ type: 'project-sort', action, ...data });
     if (!response?.ok) throw new Error(response?.error || 'Reopen the sidebar to reconnect to the organizer.');
     // An unpacked update can open the new sidebar while the old background
     // worker is still running. Replace it before enabling on-demand sorting.
@@ -25,13 +28,21 @@
 
   function renderControls() {
     button.disabled = !state || sortingOnce || Boolean(state.running);
-    button.textContent = sortingOnce || state?.running ? 'Sorting…' : 'Sort all tabs';
+    prompt.disabled = button.disabled;
+    const sorting = sortingOnce || Boolean(state?.running);
+    button.textContent = sorting ? 'Sorting…' : 'Sort all tabs';
+    progressBar.hidden = !sorting;
+    if (state?.running) progressBar.value = state.progressPercent || 0;
   }
 
   function render(result) {
     state = result;
+    if (!promptLoaded) {
+      prompt.value = state.prompt || '';
+      promptLoaded = true;
+    }
     renderControls();
-    if (sortingOnce || state.running) feedback.textContent = 'Finding related tabs…';
+    if (sortingOnce || state.running) feedback.textContent = state.progress || 'Checking open windows…';
     else feedback.textContent = state.summary || '';
     const matches = state.assignments || [];
     list.replaceChildren();
@@ -58,10 +69,11 @@
   button.addEventListener('click', async () => {
     if (!state || state.running || sortingOnce) return;
     sortingOnce = true;
+    progressBar.value = 0;
     renderControls();
-    feedback.textContent = 'Finding related tabs…';
+    feedback.textContent = state.progress || 'Checking open windows…';
     try {
-      const result = await request('sortNow');
+      const result = await request('sortNow', {prompt: prompt.value});
       ++revision;
       sortingOnce = false;
       render(result);
@@ -74,7 +86,7 @@
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'session' && (changes.projectSortReport || changes.projectSortBusy)) refresh();
+    if (area === 'session' && (changes.projectSortReport || changes.projectSortBusy || changes.projectSortProgress)) refresh();
   });
   document.getElementById('refresh').addEventListener('click', refresh);
   renderControls();

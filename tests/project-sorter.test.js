@@ -1151,3 +1151,23 @@ test('a second click preserves outside reading when only its original model labe
   assert.equal(commonGroup(h, [1, 2]), school);
   assert.equal(commonGroup(h, [3, 4]), personal);
 });
+
+test('invalid instructions leave groups and the saved prompt intact', async () => {
+  const h = await fixture([page(1), page(2)], [], () => [], {storage:{projectSortPrompt:'Group by website'}});
+  await assert.rejects(h.send('sortNow', {prompt:'something unsupported'}), /each instruction/);
+  assert.equal((await h.send('status')).prompt, 'Group by website');
+  assert.equal(h.liveTabs.get(1).groupId, -1);
+  const reset = await h.send('sortNow', {prompt:''});
+  assert.equal(reset.prompt, '');
+  assert.equal(reset.sorted, 0);
+});
+
+test('separate-topic instructions use page content and leave unrelated tabs to the default sorter', async () => {
+  const bodies = ['robotics motor', 'robotics wheel', 'biology cells', 'biology plants', 'pasta', 'pizza'];
+  const h = await fixture(bodies.map((_,i) => page(i+1)), [], () => bodies.map((_,i) => verdict(i+1, 'General')), {
+    pageContent:{read:async tab => bodies[tab.id - 1], messageStatus:() => null}
+  });
+  await h.send('sortNow', {prompt:'Keep robotics and biology separate'});
+  assert.deepEqual(bodies.map((_,i) => h.liveGroups.get(h.liveTabs.get(i+1).groupId)?.title),
+    ['Robotics','Robotics','Biology','Biology','General','General']);
+});

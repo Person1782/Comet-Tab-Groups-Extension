@@ -301,7 +301,7 @@
         const missing = a.ids.length * b.ids.length - seen;
         const average = (sum + missing * (cutoff - 1)) / (seen + missing);
         // Two established clusters need more cross-group support than a single new tab.
-        const value = average - 2*Math.log2(Math.min(a.ids.length,b.ids.length));
+        const value = average - (evidence.mergePenalty ?? 2)*Math.log2(Math.min(a.ids.length,b.ids.length));
         if (value > best) { best = value; first = i; second = j; }
       }
       if (first === undefined) break;
@@ -747,7 +747,128 @@
     return recoverPairs(rows,placed,details,makeName,reserved);
   }
 
-  const api = {review};
+  // A saved name can be a plausible suggestion for more than one new task.
+  // Let only the best-supported partition inherit it. Existing members stay in place.
+  function archiveAnchors(groups, open, archives, scorer) {
+    const titles = new Map();
+    const candidates = [];
+    for (const group of groups) {
+      if (group.ids.length < 2) continue;
+      const counts = new Map();
+      for (const i of group.ids) {
+        const name = open[i].prior;
+        if (archives.has(name)) counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      for (const [name, votes] of counts) {
+        if (votes <= group.ids.length / 2) continue;
+        if (!titles.has(name)) titles.set(name, [name, ...archives.get(name).slice(0,16).map(tab => tab.title)]
+          .filter(Boolean).map(title => scorer.encode(title).vector));
+        const related = group.ids.reduce((sum,i) => sum + Math.max(...titles.get(name)
+          .map(vector => cosine(open[i].publicTerms.vector, vector))), 0) / group.ids.length;
+        candidates.push({group, name, score:votes / group.ids.length + related});
+      }
+    }
+    const used = new Set();
+    for (const {group,name} of candidates.sort((a,b) => b.score-a.score)) {
+      if (group.anchor || used.has(name)) continue;
+      group.anchor = name;
+      used.add(name);
+    }
+  }
+
+  async function reviewedGroups(rows, labels, scorer, weights, intent, onProgress) {
+    const score = scorer.windowScorer(rows);
+    const matrix = new Map();
+    let conflicts = 0;
+    for (let i=0; i<rows.length; i++) for (let j=0; j<i; j++) {
+      const raw = score(i,j);
+      matrix.set(key(i,j),raw);
+      if ((raw >= 0) !== (labels[i] === labels[j])) conflicts++;
+    }
+    const order = weights.order;
+    let other;
+    if (order && conflicts / matrix.size >= order.conflict) {
+      const backwards = await globalThis.LocalTabCrew.partition([...rows].reverse(), intent,
+        count => onProgress?.(count, true));
+      if (backwards) other = [...backwards].reverse();
+    }
+    const vote = other ? order.vote : weights.vote;
+    const fraction = other ? order.fraction : 0;
+    for (let i=0; i<rows.length; i++) for (let j=0; j<i; j++) {
+      const first = labels[i] === labels[j] ? 1 : -1;
+      const second = other && other[i] === other[j] ? 1 : -1;
+      const pair = key(i,j);
+      matrix.set(pair, matrix.get(pair) + vote * ((1-fraction)*first + fraction*second));
+    }
+    return clusters(rows, matrix, other ? order.cutoff : weights.cutoff, {split:new Set(), mergePenalty:0});
+  }
+
+  // The public datasets label tasks for titles in a mixed window. Give the existing
+  // planner priority when it has a richer page, manual group, or usage signal.
+  async function reviewTitles({rows, makeName, reserved, usage}, choices, input, stats = {}) {
+    if (rows.length < 2 || rows.length > maxSmallWindow) return choices;
+    const scorer = globalThis.PublicTabAffinity;
+    const prior = new Map(choices.map(choice => [choice.tabId, choice.project]));
+    const generated = new Set(input.subjectGroupIds || []);
+    const fixedNames = new Set(reserved);
+    const live = new Set((input.groups || []).map(group => group.title));
+    const archives = new Map();
+    for (const group of [...(input.savedGroups || []), ...(input.collections || []).flatMap(c => c.groups || [])]) {
+      if (group.title && !live.has(group.title)) archives.set(group.title, group.tabs || []);
+    }
+    const locked = new Set([...fixedNames].filter(name => !archives.has(name)));
+    const linked = new Set(Object.entries(usage?.edges || {}).filter(([,count]) => count >= 2)
+      .flatMap(([ids]) => ids.split(':').map(Number)));
+    const selected = [];
+    for (const row of rows) {
+      const {tab, doc} = row;
+      const body = input.readableBodies ? input.readableBodies.get(tab.id) :
+        (doc.body && normalize(tab.pageContent) !== normalize(tab.title) ? tab.pageContent : null);
+      const rich = Boolean(body);
+      const vector = input.vectors.get(tab.title)?.foundation;
+      const project = prior.get(tab.id);
+      if (rich && project) fixedNames.add(project);
+      if (!vector || row.mail || doc.weakTitle || row.native && !generated.has(tab.groupId) ||
+          row.explicit || linked.has(tab.id) || project && locked.has(project) ||
+          archives.get(project)?.some(saved => saved.url === tab.url)) {
+        if (project) { fixedNames.add(project); locked.add(project); }
+        continue;
+      }
+      selected.push({...row, prior:project || row.native, anchor:row.native, titleVector:vector,
+        readableExcerpt:body, multilingualTitle:input.vectors.get(tab.title)?.e5, publicTerms:scorer.encode(tab.title)});
+    }
+    // Distinguish a tentative suggestion of an archived name from live membership.
+    const fresh = selected.filter(row => !locked.has(row.prior));
+    // Short-window calibration used titles. If a small window has readable
+    // pages, keep the planner's cross-page course and project evidence.
+    const shortTitles = fresh.every(row => !row.readableExcerpt) && (rows.length >= 10 || fresh.length === rows.length);
+    if (fresh.length >= 2 && fresh.length <= 30 && (fresh.length >= 10 || shortTitles) &&
+        fresh.every(r => !r.native)) {
+      const labels = await globalThis.LocalTabCrew?.partition(fresh, input.sortingIntent, stats.onWindowReview);
+      if (labels) {
+        const groups = await reviewedGroups(fresh, labels, scorer, globalThis.WindowReviewWeights,
+          input.sortingIntent, stats.onWindowReview);
+        archiveAnchors(groups, fresh, archives, scorer);
+        return mergedPicks(fresh, groups, choices, makeName, [...fixedNames]);
+      }
+    }
+    const open = selected.filter(row => !fixedNames.has(row.prior) || row.native && generated.has(row.tab.groupId));
+    if (open.length < 2) return choices;
+    const score = scorer.windowScorer(open);
+    const scores = [];
+    const matrix = new Map();
+    for (let i=0; i<open.length; i++) for (let j=0; j<i; j++) {
+      const a = open[i], b = open[j];
+      const learned = score(i,j);
+      scores.push(learned);
+      const agreement = a.prior && a.prior === b.prior ? 1.6 : 0;
+      matrix.set(key(i,j), 2 * learned + agreement);
+    }
+    const grouping = clusters(open, matrix, 2*scorer.mergeCutoff(open.length, scores), {split:new Set(), mergePenalty:0});
+    return mergedPicks(open, grouping, choices, makeName, [...fixedNames]);
+  }
+
+  const api = {review, reviewTitles};
   globalThis.LocalConcreteProjects = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

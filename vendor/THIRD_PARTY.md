@@ -1,5 +1,7 @@
 # Bundled offline inference assets
 
+The public tab affinity weights were trained using Mozilla Smart Tab Grouping, th3nolo’s TabCrew synthetic tab sessions (CC BY 4.0), and assistant-authored examples. [Source revisions, attribution and training method](../tools/training/public-tabs/README.md)
+
 The extension includes two locally trained purpose classifiers, a learned similarity measure for pairs of tabs, and models for forming and reviewing groups. Version 3.4.2 compares each possible grouping with other projects in the open window. It can recognize an unfamiliar task and leave an email ungrouped if its references are missing. Training used fictional correspondence and browsing windows. [Training method and corpus](../tools/training/transfer-training.md).
 
 `minilm/model_quantized.onnx` is a modified MiniLM encoder. Comet Tab Archive fine-tuned the final Transformer block’s feed-forward output projection and LayerNorm parameters on synthetic tab-grouping pairs, then continued training on 10,000 distinct simulated browsing windows for version 3.3.3. Version 3.4.1 combines this adapted encoder and the original encoder in one model with shared layers and two outputs. Each single-output model can be recovered byte for byte from the bundled file. The vocabulary is the original unmodified file. The model and vocabulary are distributed under the [Apache License 2.0](minilm/LICENSE). See the [training instructions](../tools/training/versions-training.md) and [held-out measurements](../tools/training/versions-train-metrics.json). The compact 3.3.2 checkpoint in `tools/training/checkpoints` records the earlier modifications under the same license.
@@ -27,3 +29,7 @@ Version 3.4.3 compares unfamiliar projects with an additional local multilingual
 Version 3.4.4 also includes a locally trained scorer for separating closely related webpage projects. [Training examples, fitted parameters and reproduction](../tools/training/web-boundaries/method.md).
 
 The optional Qwen3 reranker compares two pages using the local GPU. Its packaged weights, tokenizer, runtime versions, licenses and reproducible graph modifications are documented in the [Qwen model notice](qwen/NOTICE.md).
+
+The public tab affinity weights also derive from CLINC150 (Larson et al., CC BY 3.0) and Banking77 (PolyAI, CC BY 4.0). Source links and transformations appear in the [training report](../tools/training/public-tabs/README.md). The optional whole-window model uses Qwen3.5, TabCrew and llama.cpp. [Attribution and checksums](tabcrew/NOTICE.md)
+
+The expanded compact affinity model also learns from Stack Exchange duplicate page-title pairs published by Sentence Transformers and Mozilla’s Common Crawl topic labels. The training notes identify the exact snapshots and transformations. [Source records and attribution](../tools/training/public-tabs/README.md) · [Stack Exchange licensing](https://stackoverflow.com/help/licensing)

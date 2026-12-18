@@ -368,6 +368,14 @@
     for (const project of profiles) for (const sample of project.samples) {
       if (Number.isInteger(sample.tabId) && sample.combined) fullTabText.add(sample.combined);
     }
+    if (root.PublicTabAffinity) {
+      for (const {tab, doc} of subjectCandidates) {
+        if (doc.host !== 'mail.google.com' && !doc.utility && !doc.weakTitle && tab.title) {
+          ordered.add(tab.title);
+          fullTabText.add(tab.title);
+        }
+      }
+    }
     const primary = [...ordered];
     Object.defineProperty(primary, 'e5Texts', {value: [...fullTabText]});
     return primary;
@@ -1675,7 +1683,10 @@
         categoryMargin=first-runner; categoryCenter=learned.centers[index];
       }
       const name = picks.get(tab.id);
-      const explicit = name && (subjects.some(sub => sub.name === name && sub.course.test(doc.subjectText)) ||
+      // The retail planner and a product term independently identify this shopping purpose.
+      const purchase = doc.retail && name && purchaseTypes.some(([label, pattern]) =>
+        name === 'Shopping · ' + label && pattern.test(doc.subjectText));
+      const explicit = name && (purchase || subjects.some(sub => sub.name === name && sub.course.test(doc.subjectText)) ||
         purposeName(name) === 'hackathons' && /hackathon|devpost/i.test(doc.combined + ' ' + doc.host)) ? name : null;
       rows.push({tab, doc, vector, id:tab.id, entry:{tab}, native:nativeNames.get(tab.groupId),
         explicit, category, categoryPeak, categoryMargin, categoryCenter, label:broad.labels[best], familiarity:1/(1+Math.exp(-logit)), mail:doc.host==='mail.google.com'});
@@ -1693,14 +1704,20 @@
       return null;
     }
     const reviewed = {rows, prior, usage:input.usage, makeName, reserved};
+    const compare = (docs, pairs) => root.LocalQwen.scorePairs(docs, pairs, stats.onProgress);
     const reconsider = new Set(input.reassessmentMailIds || []);
-    if (!reconsider.size) return root.LocalConcreteProjects.review(reviewed, root.LocalQwen.scorePairs, stats);
+    if (!reconsider.size) {
+      const choices = await root.LocalConcreteProjects.review(reviewed, compare, stats);
+      if (!root.PublicTabAffinity) return choices;
+      const byTitle = await root.LocalConcreteProjects.reviewTitles(reviewed, choices, input, stats);
+      return root.PublicTabAffinity.reviewExamples(rows, byTitle, input);
+    }
 
     // A previous group is a real placement. Require a positive direct comparison
     // with a reference in the destination and separation from competing projects.
     const references = new Map();
     const scorePairs = async (docs, pairs) => {
-      const scores = await root.LocalQwen.scorePairs(docs, pairs);
+      const scores = await compare(docs, pairs);
       for (const [k, [a, b]] of pairs.entries()) {
         const thread = rows[a], reference = rows[b], score = scores?.[k];
         if (!reconsider.has(thread.id) || !thread.mail || reference.mail || !reference.native || !Number.isFinite(score)) continue;
