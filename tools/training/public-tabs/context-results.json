@@ -1,0 +1,1511 @@
+{
+  "additionalExamples": {
+    "AG News": 10000,
+    "DBpedia": 8400,
+    "SNIPS": 4900,
+    "20 Newsgroups": 6000,
+    "Bitext": 8100,
+    "arXiv": 10445,
+    "bioRxiv": 3692,
+    "medRxiv": 5539,
+    "MASSIVE": 20193,
+    "Mozilla topics": 818,
+    "stackexchange": 16200,
+    "reddit": 19800
+  },
+  "trainingWindows": 785,
+  "compact": {
+    "val": {
+      "Mozilla": {
+        "original": {
+          "precision": 0.9371,
+          "recall": 0.9358,
+          "f1": 0.9364,
+          "pairs": 19485,
+          "pairAccuracy": 0.982037,
+          "windows": 30,
+          "exact": 14
+        },
+        "shuffled": {
+          "precision": 0.8839,
+          "recall": 0.8403,
+          "f1": 0.8616,
+          "pairs": 19485,
+          "pairAccuracy": 0.961817,
+          "windows": 30,
+          "exact": 11
+        }
+      },
+      "TabCrew": {
+        "original": {
+          "precision": 0.9027,
+          "recall": 0.8687,
+          "f1": 0.8854,
+          "pairs": 68448,
+          "pairAccuracy": 0.912328,
+          "windows": 367,
+          "exact": 233
+        },
+        "shuffled": {
+          "precision": 0.8999,
+          "recall": 0.8696,
+          "f1": 0.8845,
+          "pairs": 68448,
+          "pairAccuracy": 0.911422,
+          "windows": 367,
+          "exact": 224
+        }
+      }
+    },
+    "test": {
+      "Mozilla": {
+        "original": {
+          "precision": 0.8997,
+          "recall": 0.941,
+          "f1": 0.9199,
+          "pairs": 11635,
+          "pairAccuracy": 0.973012,
+          "windows": 26,
+          "exact": 13
+        },
+        "shuffled": {
+          "precision": 0.9093,
+          "recall": 0.8063,
+          "f1": 0.8547,
+          "pairs": 11635,
+          "pairAccuracy": 0.954878,
+          "windows": 26,
+          "exact": 8
+        }
+      },
+      "TabCrew": {
+        "original": {
+          "precision": 0.8409,
+          "recall": 0.8786,
+          "f1": 0.8593,
+          "pairs": 66630,
+          "pairAccuracy": 0.885352,
+          "windows": 369,
+          "exact": 192
+        },
+        "shuffled": {
+          "precision": 0.8424,
+          "recall": 0.8758,
+          "f1": 0.8588,
+          "pairs": 66630,
+          "pairAccuracy": 0.885187,
+          "windows": 369,
+          "exact": 190
+        }
+      }
+    }
+  },
+  "browser": {
+    "previous": {
+      "pooled": {
+        "windows": 56,
+        "native": 50,
+        "tabs": 1092,
+        "pairs": 14466,
+        "exact": 35,
+        "correctJoins": 3098,
+        "wrongJoins": 349,
+        "missedJoins": 458,
+        "pairAccuracy": 0.944214,
+        "precision": 0.898753,
+        "recall": 0.871204,
+        "f1": 0.884764
+      },
+      "bySource": {
+        "Mozilla": {
+          "windows": 16,
+          "native": 10,
+          "tabs": 468,
+          "pairs": 8934,
+          "exact": 0,
+          "correctJoins": 1017,
+          "wrongJoins": 307,
+          "missedJoins": 397,
+          "pairAccuracy": 0.9212,
+          "precision": 0.768127,
+          "recall": 0.719236,
+          "f1": 0.742878
+        },
+        "TabCrew": {
+          "windows": 40,
+          "native": 40,
+          "tabs": 624,
+          "pairs": 5532,
+          "exact": 35,
+          "correctJoins": 2081,
+          "wrongJoins": 42,
+          "missedJoins": 61,
+          "pairAccuracy": 0.981381,
+          "precision": 0.980217,
+          "recall": 0.971522,
+          "f1": 0.97585
+        }
+      }
+    },
+    "original": {
+      "pooled": {
+        "windows": 56,
+        "native": 42,
+        "tabs": 1092,
+        "pairs": 14466,
+        "exact": 40,
+        "correctJoins": 3388,
+        "wrongJoins": 111,
+        "missedJoins": 168,
+        "pairAccuracy": 0.980713,
+        "precision": 0.968277,
+        "recall": 0.952756,
+        "f1": 0.960454
+      },
+      "bySource": {
+        "Mozilla": {
+          "windows": 16,
+          "native": 2,
+          "tabs": 468,
+          "pairs": 8934,
+          "exact": 5,
+          "correctJoins": 1299,
+          "wrongJoins": 65,
+          "missedJoins": 115,
+          "pairAccuracy": 0.979852,
+          "precision": 0.952346,
+          "recall": 0.91867,
+          "f1": 0.935205
+        },
+        "TabCrew": {
+          "windows": 40,
+          "native": 40,
+          "tabs": 624,
+          "pairs": 5532,
+          "exact": 35,
+          "correctJoins": 2089,
+          "wrongJoins": 46,
+          "missedJoins": 53,
+          "pairAccuracy": 0.982104,
+          "precision": 0.978454,
+          "recall": 0.975257,
+          "f1": 0.976853
+        }
+      },
+      "cohorts": {
+        "Multilingual regression": {
+          "windows": 12,
+          "native": 12,
+          "tabs": 210,
+          "pairs": 2097,
+          "exact": 7,
+          "correctJoins": 795,
+          "wrongJoins": 46,
+          "missedJoins": 53,
+          "pairAccuracy": 0.95279,
+          "precision": 0.945303,
+          "recall": 0.9375,
+          "f1": 0.941385,
+          "details": [
+            {
+              "id": "deepseek:research-final_test-04-050",
+              "tabs": 30,
+              "native": true,
+              "correct": 191,
+              "wrong": 28,
+              "missed": 28
+            },
+            {
+              "id": "deepseek:research-final_test-01-029",
+              "tabs": 12,
+              "native": true,
+              "correct": 12,
+              "wrong": 3,
+              "missed": 1
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-039",
+              "tabs": 10,
+              "native": true,
+              "correct": 8,
+              "wrong": 6,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-056",
+              "tabs": 18,
+              "native": true,
+              "correct": 37,
+              "wrong": 9,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-043",
+              "tabs": 30,
+              "native": true,
+              "correct": 214,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-00-028",
+              "tabs": 10,
+              "native": true,
+              "correct": 20,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-077",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-065",
+              "tabs": 30,
+              "native": true,
+              "correct": 124,
+              "wrong": 0,
+              "missed": 24
+            },
+            {
+              "id": "deepseek:research-final_test-00-063",
+              "tabs": 18,
+              "native": true,
+              "correct": 33,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-058",
+              "tabs": 18,
+              "native": true,
+              "correct": 73,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "local_qwen:qwen-research-final_test-03-038",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-027",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Fresh Mozilla sample": {
+          "windows": 10,
+          "native": 1,
+          "tabs": 345,
+          "pairs": 7563,
+          "exact": 3,
+          "correctJoins": 989,
+          "wrongJoins": 57,
+          "missedJoins": 71,
+          "pairAccuracy": 0.983075,
+          "precision": 0.945507,
+          "recall": 0.933019,
+          "f1": 0.939221,
+          "details": [
+            {
+              "id": "2fc0cd39-e842-4d87-8159-06c85fa46d20",
+              "tabs": 55,
+              "native": false,
+              "correct": 130,
+              "wrong": 0,
+              "missed": 16
+            },
+            {
+              "id": "5415060f-ec34-4ebe-b6ba-de00add99eb4",
+              "tabs": 22,
+              "native": false,
+              "correct": 72,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "d54ec90b-5b84-4fae-9747-53359eb09531",
+              "tabs": 7,
+              "native": true,
+              "correct": 11,
+              "wrong": 0,
+              "missed": 10
+            },
+            {
+              "id": "77116353-24e9-4203-a8db-75597b6b309f",
+              "tabs": 16,
+              "native": false,
+              "correct": 36,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "10418a52-0088-4ace-8cdc-1965bf035ad4",
+              "tabs": 16,
+              "native": false,
+              "correct": 49,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "0d5205fd-3135-4d2b-9350-e5f89a547227",
+              "tabs": 26,
+              "native": false,
+              "correct": 78,
+              "wrong": 9,
+              "missed": 9
+            },
+            {
+              "id": "24ee7814-b6b4-4395-ba56-1c392d4bc44a",
+              "tabs": 58,
+              "native": false,
+              "correct": 168,
+              "wrong": 0,
+              "missed": 7
+            },
+            {
+              "id": "97ae95f5-bedb-4375-b1b3-b4a9a15edc13",
+              "tabs": 33,
+              "native": false,
+              "correct": 95,
+              "wrong": 10,
+              "missed": 17
+            },
+            {
+              "id": "dfe371b0-001e-45b5-9ebe-1a57cf7283ab",
+              "tabs": 56,
+              "native": false,
+              "correct": 179,
+              "wrong": 4,
+              "missed": 0
+            },
+            {
+              "id": "13eae857-ba06-4f69-bd86-aced606168d5",
+              "tabs": 56,
+              "native": false,
+              "correct": 171,
+              "wrong": 34,
+              "missed": 12
+            }
+          ]
+        },
+        "English regression": {
+          "windows": 10,
+          "native": 10,
+          "tabs": 106,
+          "pairs": 513,
+          "exact": 10,
+          "correctJoins": 202,
+          "wrongJoins": 0,
+          "missedJoins": 0,
+          "pairAccuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "details": [
+            {
+              "id": "deepseek:research-final_test-01-051",
+              "tabs": 12,
+              "native": true,
+              "correct": 22,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-041",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-073",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-060",
+              "tabs": 10,
+              "native": true,
+              "correct": 12,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-022",
+              "tabs": 10,
+              "native": true,
+              "correct": 8,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-064",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-042",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-044",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-050",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-063",
+              "tabs": 10,
+              "native": true,
+              "correct": 14,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Fresh mixed-language sample": {
+          "windows": 12,
+          "native": 12,
+          "tabs": 202,
+          "pairs": 1953,
+          "exact": 12,
+          "correctJoins": 649,
+          "wrongJoins": 0,
+          "missedJoins": 0,
+          "pairAccuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "details": [
+            {
+              "id": "local_qwen:qwen-research-final_test-02-046",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-067",
+              "tabs": 30,
+              "native": true,
+              "correct": 106,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "local_qwen:qwen-research-final_test-02-044",
+              "tabs": 10,
+              "native": true,
+              "correct": 12,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-045",
+              "tabs": 10,
+              "native": true,
+              "correct": 14,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-04-081",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-02-041",
+              "tabs": 10,
+              "native": true,
+              "correct": 20,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-077",
+              "tabs": 24,
+              "native": true,
+              "correct": 63,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-04-043",
+              "tabs": 18,
+              "native": true,
+              "correct": 76,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-04-061",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "local_qwen:qwen-research-final_test-00-017",
+              "tabs": 24,
+              "native": true,
+              "correct": 157,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-056",
+              "tabs": 30,
+              "native": true,
+              "correct": 99,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-071",
+              "tabs": 12,
+              "native": true,
+              "correct": 19,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Additional multilingual windows": {
+          "windows": 6,
+          "native": 6,
+          "tabs": 106,
+          "pairs": 969,
+          "exact": 6,
+          "correctJoins": 443,
+          "wrongJoins": 0,
+          "missedJoins": 0,
+          "pairAccuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "details": [
+            {
+              "id": "deepseek:research-final_test-00-032",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-053",
+              "tabs": 18,
+              "native": true,
+              "correct": 38,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-060",
+              "tabs": 10,
+              "native": true,
+              "correct": 12,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-056",
+              "tabs": 24,
+              "native": true,
+              "correct": 157,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-078",
+              "tabs": 18,
+              "native": true,
+              "correct": 73,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-031",
+              "tabs": 24,
+              "native": true,
+              "correct": 132,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Additional Mozilla windows": {
+          "windows": 6,
+          "native": 1,
+          "tabs": 123,
+          "pairs": 1371,
+          "exact": 2,
+          "correctJoins": 310,
+          "wrongJoins": 8,
+          "missedJoins": 44,
+          "pairAccuracy": 0.962071,
+          "precision": 0.974843,
+          "recall": 0.875706,
+          "f1": 0.922619,
+          "details": [
+            {
+              "id": "aa9edbd0-5ec6-482c-b794-d257b71c4281",
+              "tabs": 22,
+              "native": false,
+              "correct": 48,
+              "wrong": 0,
+              "missed": 4
+            },
+            {
+              "id": "4c0fd1df-f4e2-472c-a48a-18705fc402c6",
+              "tabs": 19,
+              "native": false,
+              "correct": 41,
+              "wrong": 8,
+              "missed": 18
+            },
+            {
+              "id": "0d01fd9a-6db1-44fb-9931-81e1e0a08e4c",
+              "tabs": 21,
+              "native": false,
+              "correct": 38,
+              "wrong": 0,
+              "missed": 18
+            },
+            {
+              "id": "bcf6768d-6648-4ba2-818a-e14d242b4e37",
+              "tabs": 7,
+              "native": true,
+              "correct": 7,
+              "wrong": 0,
+              "missed": 4
+            },
+            {
+              "id": "79fb9c03-3183-460a-a63d-4732f6d05a54",
+              "tabs": 21,
+              "native": false,
+              "correct": 70,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "fb352e06-2709-4d08-880b-e4c257465ce5",
+              "tabs": 33,
+              "native": false,
+              "correct": 106,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        }
+      }
+    },
+    "shuffled": {
+      "pooled": {
+        "windows": 56,
+        "native": 50,
+        "tabs": 1092,
+        "pairs": 14466,
+        "exact": 39,
+        "correctJoins": 3238,
+        "wrongJoins": 167,
+        "missedJoins": 318,
+        "pairAccuracy": 0.966473,
+        "precision": 0.950954,
+        "recall": 0.910574,
+        "f1": 0.930326
+      },
+      "bySource": {
+        "Mozilla": {
+          "windows": 16,
+          "native": 10,
+          "tabs": 468,
+          "pairs": 8934,
+          "exact": 2,
+          "correctJoins": 1148,
+          "wrongJoins": 133,
+          "missedJoins": 266,
+          "pairAccuracy": 0.955339,
+          "precision": 0.896175,
+          "recall": 0.811881,
+          "f1": 0.851948
+        },
+        "TabCrew": {
+          "windows": 40,
+          "native": 40,
+          "tabs": 624,
+          "pairs": 5532,
+          "exact": 37,
+          "correctJoins": 2090,
+          "wrongJoins": 34,
+          "missedJoins": 52,
+          "pairAccuracy": 0.984454,
+          "precision": 0.983992,
+          "recall": 0.975724,
+          "f1": 0.979841
+        }
+      },
+      "cohorts": {
+        "Multilingual regression": {
+          "windows": 12,
+          "native": 12,
+          "tabs": 210,
+          "pairs": 2097,
+          "exact": 9,
+          "correctJoins": 796,
+          "wrongJoins": 34,
+          "missedJoins": 52,
+          "pairAccuracy": 0.958989,
+          "precision": 0.959036,
+          "recall": 0.938679,
+          "f1": 0.948749,
+          "details": [
+            {
+              "id": "deepseek:research-final_test-04-050",
+              "tabs": 30,
+              "native": true,
+              "correct": 191,
+              "wrong": 28,
+              "missed": 28
+            },
+            {
+              "id": "deepseek:research-final_test-01-029",
+              "tabs": 12,
+              "native": true,
+              "correct": 13,
+              "wrong": 6,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-039",
+              "tabs": 10,
+              "native": true,
+              "correct": 8,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-056",
+              "tabs": 18,
+              "native": true,
+              "correct": 37,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-043",
+              "tabs": 30,
+              "native": true,
+              "correct": 214,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-00-028",
+              "tabs": 10,
+              "native": true,
+              "correct": 20,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-077",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-065",
+              "tabs": 30,
+              "native": true,
+              "correct": 124,
+              "wrong": 0,
+              "missed": 24
+            },
+            {
+              "id": "deepseek:research-final_test-00-063",
+              "tabs": 18,
+              "native": true,
+              "correct": 33,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-058",
+              "tabs": 18,
+              "native": true,
+              "correct": 73,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "local_qwen:qwen-research-final_test-03-038",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-027",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Fresh Mozilla sample": {
+          "windows": 10,
+          "native": 5,
+          "tabs": 345,
+          "pairs": 7563,
+          "exact": 1,
+          "correctJoins": 879,
+          "wrongJoins": 115,
+          "missedJoins": 181,
+          "pairAccuracy": 0.960862,
+          "precision": 0.884306,
+          "recall": 0.829245,
+          "f1": 0.855891,
+          "details": [
+            {
+              "id": "2fc0cd39-e842-4d87-8159-06c85fa46d20",
+              "tabs": 55,
+              "native": false,
+              "correct": 115,
+              "wrong": 24,
+              "missed": 31
+            },
+            {
+              "id": "5415060f-ec34-4ebe-b6ba-de00add99eb4",
+              "tabs": 22,
+              "native": true,
+              "correct": 60,
+              "wrong": 18,
+              "missed": 12
+            },
+            {
+              "id": "d54ec90b-5b84-4fae-9747-53359eb09531",
+              "tabs": 7,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "77116353-24e9-4203-a8db-75597b6b309f",
+              "tabs": 16,
+              "native": true,
+              "correct": 35,
+              "wrong": 22,
+              "missed": 1
+            },
+            {
+              "id": "10418a52-0088-4ace-8cdc-1965bf035ad4",
+              "tabs": 16,
+              "native": true,
+              "correct": 49,
+              "wrong": 7,
+              "missed": 0
+            },
+            {
+              "id": "0d5205fd-3135-4d2b-9350-e5f89a547227",
+              "tabs": 26,
+              "native": true,
+              "correct": 70,
+              "wrong": 7,
+              "missed": 17
+            },
+            {
+              "id": "24ee7814-b6b4-4395-ba56-1c392d4bc44a",
+              "tabs": 58,
+              "native": false,
+              "correct": 134,
+              "wrong": 18,
+              "missed": 41
+            },
+            {
+              "id": "97ae95f5-bedb-4375-b1b3-b4a9a15edc13",
+              "tabs": 33,
+              "native": false,
+              "correct": 98,
+              "wrong": 6,
+              "missed": 14
+            },
+            {
+              "id": "dfe371b0-001e-45b5-9ebe-1a57cf7283ab",
+              "tabs": 56,
+              "native": false,
+              "correct": 179,
+              "wrong": 4,
+              "missed": 0
+            },
+            {
+              "id": "13eae857-ba06-4f69-bd86-aced606168d5",
+              "tabs": 56,
+              "native": false,
+              "correct": 118,
+              "wrong": 9,
+              "missed": 65
+            }
+          ]
+        },
+        "English regression": {
+          "windows": 10,
+          "native": 10,
+          "tabs": 106,
+          "pairs": 513,
+          "exact": 10,
+          "correctJoins": 202,
+          "wrongJoins": 0,
+          "missedJoins": 0,
+          "pairAccuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "details": [
+            {
+              "id": "deepseek:research-final_test-01-051",
+              "tabs": 12,
+              "native": true,
+              "correct": 22,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-041",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-073",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-060",
+              "tabs": 10,
+              "native": true,
+              "correct": 12,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-022",
+              "tabs": 10,
+              "native": true,
+              "correct": 8,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-064",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-042",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-044",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-050",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-03-063",
+              "tabs": 10,
+              "native": true,
+              "correct": 14,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Fresh mixed-language sample": {
+          "windows": 12,
+          "native": 12,
+          "tabs": 202,
+          "pairs": 1953,
+          "exact": 12,
+          "correctJoins": 649,
+          "wrongJoins": 0,
+          "missedJoins": 0,
+          "pairAccuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "details": [
+            {
+              "id": "local_qwen:qwen-research-final_test-02-046",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-067",
+              "tabs": 30,
+              "native": true,
+              "correct": 106,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "local_qwen:qwen-research-final_test-02-044",
+              "tabs": 10,
+              "native": true,
+              "correct": 12,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-01-045",
+              "tabs": 10,
+              "native": true,
+              "correct": 14,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-04-081",
+              "tabs": 10,
+              "native": true,
+              "correct": 21,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "ifm:ifm-research-final_test-02-041",
+              "tabs": 10,
+              "native": true,
+              "correct": 20,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-077",
+              "tabs": 24,
+              "native": true,
+              "correct": 63,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-04-043",
+              "tabs": 18,
+              "native": true,
+              "correct": 76,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-04-061",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "local_qwen:qwen-research-final_test-00-017",
+              "tabs": 24,
+              "native": true,
+              "correct": 157,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-056",
+              "tabs": 30,
+              "native": true,
+              "correct": 99,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-071",
+              "tabs": 12,
+              "native": true,
+              "correct": 19,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Additional multilingual windows": {
+          "windows": 6,
+          "native": 6,
+          "tabs": 106,
+          "pairs": 969,
+          "exact": 6,
+          "correctJoins": 443,
+          "wrongJoins": 0,
+          "missedJoins": 0,
+          "pairAccuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "details": [
+            {
+              "id": "deepseek:research-final_test-00-032",
+              "tabs": 12,
+              "native": true,
+              "correct": 31,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-053",
+              "tabs": 18,
+              "native": true,
+              "correct": 38,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-03-060",
+              "tabs": 10,
+              "native": true,
+              "correct": 12,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-056",
+              "tabs": 24,
+              "native": true,
+              "correct": 157,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-078",
+              "tabs": 18,
+              "native": true,
+              "correct": 73,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "deepseek:research-final_test-02-031",
+              "tabs": 24,
+              "native": true,
+              "correct": 132,
+              "wrong": 0,
+              "missed": 0
+            }
+          ]
+        },
+        "Additional Mozilla windows": {
+          "windows": 6,
+          "native": 5,
+          "tabs": 123,
+          "pairs": 1371,
+          "exact": 1,
+          "correctJoins": 269,
+          "wrongJoins": 18,
+          "missedJoins": 85,
+          "pairAccuracy": 0.924872,
+          "precision": 0.937282,
+          "recall": 0.759887,
+          "f1": 0.839314,
+          "details": [
+            {
+              "id": "aa9edbd0-5ec6-482c-b794-d257b71c4281",
+              "tabs": 22,
+              "native": true,
+              "correct": 48,
+              "wrong": 0,
+              "missed": 4
+            },
+            {
+              "id": "4c0fd1df-f4e2-472c-a48a-18705fc402c6",
+              "tabs": 19,
+              "native": true,
+              "correct": 27,
+              "wrong": 16,
+              "missed": 32
+            },
+            {
+              "id": "0d01fd9a-6db1-44fb-9931-81e1e0a08e4c",
+              "tabs": 21,
+              "native": true,
+              "correct": 38,
+              "wrong": 0,
+              "missed": 18
+            },
+            {
+              "id": "bcf6768d-6648-4ba2-818a-e14d242b4e37",
+              "tabs": 7,
+              "native": true,
+              "correct": 7,
+              "wrong": 2,
+              "missed": 4
+            },
+            {
+              "id": "79fb9c03-3183-460a-a63d-4732f6d05a54",
+              "tabs": 21,
+              "native": true,
+              "correct": 70,
+              "wrong": 0,
+              "missed": 0
+            },
+            {
+              "id": "fb352e06-2709-4d08-880b-e4c257465ce5",
+              "tabs": 33,
+              "native": false,
+              "correct": 79,
+              "wrong": 0,
+              "missed": 27
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOriginalWindows": {
+    "windows": 70,
+    "native": 54,
+    "tabs": 1357,
+    "pairs": 17792,
+    "exact": 50,
+    "correctJoins": 4369,
+    "wrongJoins": 225,
+    "missedJoins": 244,
+    "pairAccuracy": 0.97364,
+    "precision": 0.951023,
+    "recall": 0.947106,
+    "f1": 0.94906
+  },
+  "newBrowserSample": {
+    "pooled": {
+      "windows": 14,
+      "native": 12,
+      "tabs": 265,
+      "pairs": 3326,
+      "exact": 10,
+      "correctJoins": 981,
+      "wrongJoins": 114,
+      "missedJoins": 76,
+      "pairAccuracy": 0.942874,
+      "precision": 0.89589,
+      "recall": 0.928098,
+      "f1": 0.91171
+    },
+    "bySource": {
+      "Mozilla": {
+        "windows": 4,
+        "native": 2,
+        "tabs": 79,
+        "pairs": 1253,
+        "exact": 2,
+        "correctJoins": 163,
+        "wrongJoins": 84,
+        "missedJoins": 38,
+        "pairAccuracy": 0.902634,
+        "precision": 0.659919,
+        "recall": 0.810945,
+        "f1": 0.727679,
+        "details": [
+          {
+            "id": "14879bec-5e46-496b-99ae-0cb87f8f56b7",
+            "tabs": 24,
+            "native": false,
+            "correct": 30,
+            "wrong": 11,
+            "missed": 34
+          },
+          {
+            "id": "85a199f9-dc88-4667-82bf-b2b8c2cd4605",
+            "tabs": 8,
+            "native": true,
+            "correct": 28,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "06694dc6-8ea7-43f7-9e50-e8e48c82c2e0",
+            "tabs": 44,
+            "native": false,
+            "correct": 102,
+            "wrong": 73,
+            "missed": 4
+          },
+          {
+            "id": "1789e33a-26df-44fd-9497-26ebe9f31691",
+            "tabs": 3,
+            "native": true,
+            "correct": 3,
+            "wrong": 0,
+            "missed": 0
+          }
+        ]
+      },
+      "TabCrew": {
+        "windows": 10,
+        "native": 10,
+        "tabs": 186,
+        "pairs": 2073,
+        "exact": 8,
+        "correctJoins": 818,
+        "wrongJoins": 30,
+        "missedJoins": 38,
+        "pairAccuracy": 0.967197,
+        "precision": 0.964623,
+        "recall": 0.955607,
+        "f1": 0.960094,
+        "details": [
+          {
+            "id": "ifm:ifm-research-final_test-02-045",
+            "tabs": 12,
+            "native": true,
+            "correct": 31,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "ifm:ifm-research-final_test-01-049",
+            "tabs": 10,
+            "native": true,
+            "correct": 21,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "deepseek:research-final_test-02-068",
+            "tabs": 10,
+            "native": true,
+            "correct": 12,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "deepseek:research-final_test-04-000",
+            "tabs": 30,
+            "native": true,
+            "correct": 191,
+            "wrong": 11,
+            "missed": 28
+          },
+          {
+            "id": "deepseek:research-final_test-03-093",
+            "tabs": 12,
+            "native": true,
+            "correct": 19,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "deepseek:research-final_test-01-042",
+            "tabs": 30,
+            "native": true,
+            "correct": 138,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "deepseek:research-final_test-04-085",
+            "tabs": 12,
+            "native": true,
+            "correct": 30,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "deepseek:research-final_test-04-075",
+            "tabs": 30,
+            "native": true,
+            "correct": 216,
+            "wrong": 19,
+            "missed": 10
+          },
+          {
+            "id": "deepseek:research-final_test-00-049",
+            "tabs": 30,
+            "native": true,
+            "correct": 139,
+            "wrong": 0,
+            "missed": 0
+          },
+          {
+            "id": "ifm:ifm-research-final_test-01-024",
+            "tabs": 10,
+            "native": true,
+            "correct": 21,
+            "wrong": 0,
+            "missed": 0
+          }
+        ]
+      }
+    }
+  }
+}

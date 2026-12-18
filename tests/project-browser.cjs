@@ -88,7 +88,7 @@ async function withOfflineBrowser(run, localPort) {
         });
         await cdp.send('Target.closeTarget', {targetId: target.targetId});
         await browserPage.reload();
-        await expect(browserPage.getByRole('button', {name: 'Sort all tabs'})).toBeEnabled();
+        await expect(browserPage.getByRole('button', {name: 'Sort tabs'})).toBeEnabled();
         // Comet can retain the same DevTools target while starting a fresh JS
         // global. Check the global itself instead of expecting a close event.
         await expect.poll(async () => {
@@ -113,7 +113,7 @@ async function withOfflineBrowser(run, localPort) {
   }
 }
 
-test('observes project usage locally and waits for a click before sorting every window', { timeout: 150000 }, async () => {
+test('observes project usage locally and sorts only the window where the user clicks', { timeout: 150000 }, async () => {
   await withOfflineBrowser(async ({ worker, context, openPanel, addTab, memberships }) => {
     const useTabsTogether = async (anchor, product) => {
       for (const id of [anchor, product, anchor, product, anchor, product, anchor]) {
@@ -129,7 +129,7 @@ test('observes project usage locally and waits for a click before sorting every 
     let panel = await openPanel();
     const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
     await expect(panel.getByRole('switch')).toHaveCount(0);
-    await expect(panel.getByRole('button', { name: 'Sort all tabs', exact: true })).toBeEnabled();
+    await expect(panel.getByRole('button', { name: 'Sort tabs', exact: true })).toBeEnabled();
 
     // All five pages start ungrouped. The extension must discover the project
     // names from ordinary page titles and connect the same-store purchases
@@ -147,7 +147,7 @@ test('observes project usage locally and waits for a click before sorting every 
     await useTabsTogether(vex, cord);
     assert.ok((await memberships(originalTabs)).every((group) => group.id === -1), 'browsing alone cannot move tabs');
     panel = await openPanel();
-    const once = panel.getByRole('button', { name: 'Sort all tabs', exact: true });
+    const once = panel.getByRole('button', { name: 'Sort tabs', exact: true });
     await once.click();
     await expect.poll(async () => {
       const [a, b, c, d, e] = await memberships(originalTabs);
@@ -178,14 +178,26 @@ test('observes project usage locally and waits for a click before sorting every 
     await once.click();
     await expect.poll(async () => {
       const [a, b, c, d] = await memberships(pairs);
-      return a.id >= 0 && a.id === b.id && c.id >= 0 && c.id === d.id && a.id !== c.id;
-    }, { timeout: 30000, message: 'one click sorts eligible tabs in both normal windows' }).toBe(true);
+      return a.id >= 0 && a.id === b.id && c.id === -1 && d.id === -1;
+    }, { timeout: 30000, message: 'only the window containing the sidebar is sorted' }).toBe(true);
     await expect(once).toBeEnabled();
+    const firstGroups = await memberships(left);
+    assert.ok((await memberships(right)).every(group => group.id === -1));
     const [sortedCord, vexProject] = await memberships([cord, vex]);
     assert.ok(vexProject.id >= 0 && sortedCord.id === vexProject.id, 'the one-shot sort can reconsider the cord');
+    const [otherPanel] = await Promise.all([
+      context.waitForEvent('page'),
+      worker.evaluate(({windowId, url}) => chrome.tabs.create({windowId, url}), {windowId:secondWindow, url:panel.url()})
+    ]);
+    const otherButton = otherPanel.getByRole('button', {name:'Sort tabs'});
+    await otherButton.click();
+    await expect(otherButton).toBeEnabled({timeout:40000});
+    const [c, d] = await memberships(right);
+    assert.ok(c.id >= 0 && c.id === d.id);
+    assert.deepEqual(await memberships(left), firstGroups);
     await panel.reload();
     await expect(panel.getByRole('switch')).toHaveCount(0);
-    await expect(panel.getByRole('button', { name: 'Sort all tabs', exact: true })).toBeEnabled();
+    await expect(panel.getByRole('button', { name: 'Sort tabs', exact: true })).toBeEnabled();
   });
 });
 
@@ -193,7 +205,7 @@ test('an upgrade retires automatic sorting and a button press merges old topics 
   await withOfflineBrowser(async ({ worker, openPanel, addTab, memberships, coldStart }) => {
     const panel = await openPanel();
     const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
-    await expect(panel.getByRole('button', { name: 'Sort all tabs', exact: true })).toBeEnabled();
+    await expect(panel.getByRole('button', { name: 'Sort tabs', exact: true })).toBeEnabled();
     // Reproduce two gray groups produced by the old sorter. On upgrade an
     // existing window can have those groups with no per-tab ownership records.
     const historyPages = [
@@ -224,7 +236,7 @@ test('an upgrade retires automatic sorting and a button press merges old topics 
     await panel.close();
     worker = await coldStart();
     const updated = await openPanel();
-    const sort = updated.getByRole('button', {name: 'Sort all tabs'});
+    const sort = updated.getByRole('button', {name: 'Sort tabs'});
     await expect(sort).toBeEnabled();
     assert.deepEqual(await worker.evaluate(async () => ({
       oldSetting: Object.hasOwn(await chrome.storage.local.get('projectSortConfig'), 'projectSortConfig'),
@@ -265,7 +277,7 @@ test('separates History and Biology using visible page text despite identical ta
   await withOfflineBrowser(async ({openPanel, addTab, memberships}) => {
     const panel = await openPanel();
     const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
-    const once = panel.getByRole('button', {name: 'Sort all tabs'});
+    const once = panel.getByRole('button', {name: 'Sort tabs'});
     await expect(once).toBeEnabled();
 
     // Same origin, generic title and numeric paths. No preexisting groups,
@@ -298,7 +310,7 @@ test('groups an open Gmail research thread with medical physics and keeps the ma
   await withOfflineBrowser(async ({worker, openPanel, addTab, memberships}) => {
     const panel = await openPanel();
     const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
-    const sort = panel.getByRole('button', {name: 'Sort all tabs'});
+    const sort = panel.getByRole('button', {name: 'Sort tabs'});
     await expect(sort).toBeEnabled();
     const subject = 'A follow-up on your figure';
     const message = 'For our liver radioembolization study, compare the absorbed dose in the tumor to the surrounding tissue. The MIRD calculation uses Y-90 activity measured before treatment.';
@@ -373,7 +385,7 @@ test('one click reads a discarded background Gmail thread and reference without 
   await withOfflineBrowser(async ({worker, openPanel, addTab, memberships}) => {
     const panel = await openPanel();
     const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
-    const sort = panel.getByRole('button', {name: 'Sort all tabs'});
+    const sort = panel.getByRole('button', {name: 'Sort tabs'});
     await expect(sort).toBeEnabled();
     const base = `https://mail.google.com:${port}/mail/u/0/`;
     const title = 'Following up – student@example.invalid – Gmail';
@@ -431,7 +443,7 @@ test('a Spanish research conversation joins its English simulation reference on 
     const research = await mail('c1234aaaa1111', 'Para el proyecto de física médica, hay que comparar la distribución de la dosis de radiación absorbida en el tumor del hígado con los resultados de la simulación Monte Carlo.');
     const reference = await addTab(win, 'physics', 'Monte Carlo dose calculation', undefined, '<main><p>Medical physics research notebook. Calculate the absorbed dose and simulate radiation transport in the liver phantom.</p></main>');
     const billing = await mail('c1234bbbb2222', 'Su factura del hospital todavía está pendiente. Revise el importe y actualice su dirección de facturación antes de pagar con la tarjeta.');
-    const sort = panel.getByRole('button', {name: 'Sort all tabs'});
+    const sort = panel.getByRole('button', {name: 'Sort tabs'});
     await expect(sort).toBeEnabled();
     await sort.click();
     await expect(sort).toBeEnabled({timeout: 55000});
@@ -462,7 +474,7 @@ test('art market inventory and a school yearbook get separate native groups on t
     }
     const inbox = await addTab(win, 'mail', 'Inbox - Gmail', 'https://mail.google.com/mail/u/0/#inbox',
       '<div role="main"><div role="listitem">Other messages</div></div>');
-    const sort = panel.getByRole('button', {name:'Sort all tabs'});
+    const sort = panel.getByRole('button', {name:'Sort tabs'});
     await expect(sort).toBeEnabled();
     await sort.click();
     await expect(sort).toBeEnabled({timeout:55000});
@@ -491,7 +503,7 @@ test('one click groups recreational chess across activities and keeps coursework
     for (const [i, [title, body]] of pages.entries()) {
       ids.push(await addTab(win, 'site-' + i, title, undefined, '<main><p>' + body + '</p></main>'));
     }
-    const sort = panel.getByRole('button', {name:'Sort all tabs'});
+    const sort = panel.getByRole('button', {name:'Sort tabs'});
     await expect(sort).toBeEnabled();
     await sort.click();
     await expect.poll(async () => {
@@ -534,7 +546,7 @@ test('a second click corrects a generated Gmail placement when the body becomes 
   await withOfflineBrowser(async ({worker,context,openPanel,addTab,memberships}) => {
     const panel = await openPanel();
     const window = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
-    const sort = panel.getByRole('button',{name:'Sort all tabs'});
+    const sort = panel.getByRole('button',{name:'Sort tabs'});
     const url = 'https://mail.google.com/mail/u/0/#inbox/abcdef1234567890';
     const mail = await addTab(window,'mail','Follow up – Gmail',url,'<main role="main"><h2 class="hP">Follow up</h2></main>');
     const shopping = await addTab(window,'store','Canvas bag order',undefined,'<article>Cotton tote bags for the club fundraiser. View the shipping estimate and checkout.</article>');
@@ -570,7 +582,7 @@ test('editing a sorting prompt updates native groups and reports live stages', {
     const ids = [await addTab(windowId, 'build', 'Robotics controller'),
       await addTab(windowId, 'build', 'Robotics drivetrain')];
     const field = panel.getByLabel('Sorting instructions', {exact:false});
-    const sort = panel.getByRole('button', {name:'Sort all tabs'});
+    const sort = panel.getByRole('button', {name:'Sort tabs'});
     await expect(field).toBeEnabled();
     await panel.evaluate(() => {
       window.stages = [];
@@ -588,10 +600,14 @@ test('editing a sorting prompt updates native groups and reports live stages', {
       .toEqual(['Build Team', 'Build Team']);
     await expect(sort).toBeEnabled();
     const stages = await panel.evaluate(() => window.stages);
-    assert.ok(stages.some(stage => /Reading page|Comparing tab|Checking which tabs/.test(stage)), stages.join('\n'));
+    for (const pattern of [/Reading page content, tabs 1–2 of 2/, /MiniLM · \d+ of \d+/, /Applying 1 sorting instruction/,
+      /Group 1 of 1 · Build Team/, /Saving this window’s results/]) {
+      assert.ok(stages.some(stage => pattern.test(stage)), stages.join('\n'));
+    }
     const values = await panel.evaluate(() => window.barValues);
     assert.ok(values.some(value => value > 0 && value < 100), 'Visible progress from the running worker');
     assert.deepEqual(values, [...values].sort((a,b) => a-b));
+    assert.equal(values.at(-1), 100);
     await expect(panel.getByRole('progressbar', {name:'Sorting progress', includeHidden:true})).toBeHidden();
     await panel.reload();
     await expect(field).toHaveValue('Group robotics tabs into Build Team');
@@ -615,7 +631,7 @@ test('default sorting connects the VEX build to engineering references across si
       ['course', 'Civil engineering assignment', 'Submit the pedestrian bridge bending moment diagram for structural analysis class.'],
       ['reading', 'Poetry annotation', 'Identify the speaker in the poem.']
     ]) ids.push(await addTab(windowId, host, title, undefined, '<main><p>' + text + '</p></main>'));
-    const button = panel.getByRole('button', {name:'Sort all tabs'});
+    const button = panel.getByRole('button', {name:'Sort tabs'});
     await button.click();
     await expect(button).toBeEnabled({timeout:65000});
     const groups = await memberships(ids);
@@ -637,7 +653,7 @@ test('default sorting links engineering references to VEX when only the titles a
       ['class', 'Civil engineering homework: suspension bridge loading'],
       ['recipes', 'Fresh noodles for two']
     ]) ids.push(await addTab(windowId, host, title));
-    const button = panel.getByRole('button', {name:'Sort all tabs'});
+    const button = panel.getByRole('button', {name:'Sort tabs'});
     await button.click();
     await expect(button).toBeEnabled({timeout:65000});
     const groups = await memberships(ids);
@@ -658,7 +674,7 @@ test('the default sorter recognizes a robotics platform used in an engineering c
       ['design','Engineering design journal: sorting mechanism','Document the optical sensor, actuator, and control program for the automation lab.'],
       ['class','Industrial Revolution essay','Compare economic changes in the nineteenth century.']
     ]) ids.push(await addTab(win,site,title,undefined,'<main>'+body+'</main>'));
-    const sort = panel.getByRole('button',{name:'Sort all tabs'});
+    const sort = panel.getByRole('button',{name:'Sort tabs'});
     await sort.click();
     await expect(sort).toBeEnabled({timeout:65000});
     const groups = await memberships(ids);
@@ -677,7 +693,7 @@ test('a new default sort repairs an old generated VEX group', {timeout:90000}, a
       ids.push(await addTab(win, 'workspace', title));
     }
     const prompt = panel.getByLabel('Sorting instructions', {exact:false});
-    const sort = panel.getByRole('button',{name:'Sort all tabs'});
+    const sort = panel.getByRole('button',{name:'Sort tabs'});
     await prompt.fill('Group workspace tabs into VEX');
     await sort.click();
     await expect(sort).toBeEnabled({timeout:50000});

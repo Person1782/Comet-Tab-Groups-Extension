@@ -109,7 +109,7 @@ globalThis.LocalTabLanguage = (() => {
       cache.set(key, value);
       if (cache.size > 512) cache.delete(cache.keys().next().value);
     }
-    async function prepare(tabs) {
+    async function prepare(tabs, onTranslate) {
       const keys = tabs.map(tab => {
         if (tab.pinned || tab.incognito || !/^https?:\/\//i.test(tab.url || '')) return '';
         const title = (tab.title || '').replace(/\s*[-–—]\s*[^\s@]+@.*$/u, '').trim();
@@ -130,6 +130,8 @@ globalThis.LocalTabLanguage = (() => {
           try {
             for (let i = 0; i < group.length; i += 8) {
               const batch = group.slice(i, i + 8);
+              const name = {es:'Spanish', fr:'French', pt:'Portuguese'}[lang] || lang;
+              await onTranslate?.(name, i + 1, i + batch.length, group.length);
               const results = await convert(lang, batch);
               for (const [index, key] of batch.entries()) if (results[index]) {
                 translated.set(key, results[index]);

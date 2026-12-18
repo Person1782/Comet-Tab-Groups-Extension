@@ -169,6 +169,25 @@ def fit_heads(heads, bank):
     return fitted
 
 
+def export_trees(learner):
+    trees = []
+    for (predictor,) in learner._predictors:
+        trees.append(
+            [
+                [float(n["value"])]
+                if n["is_leaf"]
+                else [
+                    int(n["feature_idx"]),
+                    float(n["num_threshold"]),
+                    int(n["left"]),
+                    int(n["right"]),
+                ]
+                for n in predictor.nodes
+            ]
+        )
+    return {"intercept": float(learner._baseline_prediction[0, 0]), "trees": trees}
+
+
 def predict_trees(model, values):
     result = np.full(len(values), model["intercept"])
     for tree in model["trees"]:
@@ -187,7 +206,7 @@ def predict_trees(model, values):
     return result
 
 
-def topic_features(window, mini, heads, domains, urls):
+def topic_features(window, mini, heads, domains=None, urls=None):
     x = np.stack([mini[t] for t, _ in window[3]])
     left, right = np.triu_indices(len(x), 1)
     features = []
@@ -199,6 +218,8 @@ def topic_features(window, mini, heads, domains, urls):
         affinity = normalize(probs) @ normalize(probs).T
         agreement = np.minimum(scores[left, best[right]], scores[right, best[left]])
         features.extend([affinity[left, right], agreement, best[left] == best[right]])
+    if domains is None:
+        return np.stack(features, axis=1)
     activities = np.array(
         [
             domains.get(
@@ -318,28 +339,12 @@ def main(cache, out, encoder, extra_sessions):
     report["strength"] = strength
     out.mkdir(exist_ok=True, parents=True)
     (out / "topic-results.json").write_text(json.dumps(report, indent=2) + "\n")
-    trees = []
-    for (predictor,) in learner._predictors:
-        trees.append(
-            [
-                [float(n["value"])]
-                if n["is_leaf"]
-                else [
-                    int(n["feature_idx"]),
-                    float(n["num_threshold"]),
-                    int(n["left"]),
-                    int(n["right"]),
-                ]
-                for n in predictor.nodes
-            ]
-        )
     weights = {
         "encoder": encoder,
         "domains": domains,
         "strength": strength,
         "heads": [base64.b64encode(h.tobytes()).decode() for h in heads],
-        "intercept": float(learner._baseline_prediction[0, 0]),
-        "trees": trees,
+        **export_trees(learner),
     }
     (out / "topic-weights.json").write_text(
         json.dumps(weights, separators=(",", ":")) + "\n"

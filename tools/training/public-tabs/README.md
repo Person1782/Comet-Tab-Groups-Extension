@@ -17,21 +17,70 @@ This expansion adds 19,749 source records and 37,749 unique titles. Before sampl
 
 The 3.9.0 update fits topic and intent classifiers on 37,871 additional normalized records. MTOP supplies 9,299 English and 7,572 Spanish utterances with shared intent labels. The News Category Dataset supplies 21,000 HuffPost headlines with section labels, capped at 500 per section. Neither source supplies tab windows. The fitter uses these labels to learn which pages could relate, then learns how strongly to trust that signal from labeled Mozilla and TabCrew windows. The new records exclude duplicate titles and titles reserved by the earlier training, validation and test windows. [MTOP](https://huggingface.co/datasets/mteb/mtop_intent) · [News Category Dataset](https://huggingface.co/datasets/heegyu/news-category-dataset) · [Pinned inputs and checksums](train-topics.py)
 
-The next training run adds 2,335 unique labeled tabs in 112 more Mozilla windows. It uses 903 pages from the first synthetic set, 1,169 from the location-aware set and 263 from the augmented set. The fitter removes repeated normalized titles across the old splits and new sources, and only trains on windows with at least two remaining pages. These groups supply positive and negative pairs for the classifier. [First synthetic set](https://github.com/mozilla/smart-tab-grouping/blob/900df1a0c131ef612d3cb9cbe174ec9ddc5c4082/data/synthetic_datasets/gen_test_set_1__10_4.csv) · [Location-aware set](https://github.com/mozilla/smart-tab-grouping/blob/900df1a0c131ef612d3cb9cbe174ec9ddc5c4082/data/synthetic_datasets/gen_test_set_3_12_9_user_locs.csv) · [Augmented sessions](https://github.com/mozilla/smart-tab-grouping/blob/de912a2f6ff267024133787716fb7fded82e3ec6/data/augmented_processed.csv)
+Version 3.9.0 also adds 2,335 unique labeled tabs in 112 more Mozilla windows. It uses 903 pages from the first synthetic set, 1,169 from the location-aware set and 263 from the augmented set. The fitter removes repeated normalized titles across the old splits and new sources, and only trains on windows with at least two remaining pages. These groups supply positive and negative pairs for the classifier. [First synthetic set](https://github.com/mozilla/smart-tab-grouping/blob/900df1a0c131ef612d3cb9cbe174ec9ddc5c4082/data/synthetic_datasets/gen_test_set_1__10_4.csv) · [Location-aware set](https://github.com/mozilla/smart-tab-grouping/blob/900df1a0c131ef612d3cb9cbe174ec9ddc5c4082/data/synthetic_datasets/gen_test_set_3_12_9_user_locs.csv) · [Augmented sessions](https://github.com/mozilla/smart-tab-grouping/blob/de912a2f6ff267024133787716fb7fded82e3ec6/data/augmented_processed.csv)
+
+Version 3.10.0 adds **114,087 distinct topic and intent examples** from 12 public sources, including two subsets of TWEAC. The fitter reserves normalized titles across the existing sources and all tab splits before sampling, caps each label, and excludes repeated token sets. It uses the first subject category for arXiv, short text excerpts for news and newsgroups, and strips template fields from support requests. The examples teach subject and activity similarities. The tab grouping labels come from browsing windows. [Input revisions and SHA-256 checksums](subject-inputs.json) · [Filtering and sampling](subjects.py)
+
+| Source | Examples | Label |
+| --- | ---: | --- |
+| [AG News](https://huggingface.co/datasets/fancyzhx/ag_news) | 10,000 | News topic |
+| [DBpedia 14](https://huggingface.co/datasets/fancyzhx/dbpedia_14) | 8,400 | Entity type |
+| [SNIPS](https://huggingface.co/datasets/benayas/snips) | 4,900 | Request intent |
+| [20 Newsgroups](https://huggingface.co/datasets/SetFit/20_newsgroups) | 6,000 | Discussion group |
+| [Bitext](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) | 8,100 | Support intent |
+| [arXiv](https://huggingface.co/datasets/mteb/raw_arxiv) | 10,445 | Research area |
+| [bioRxiv](https://huggingface.co/datasets/mteb/raw_biorxiv) | 3,692 | Research area |
+| [medRxiv](https://huggingface.co/datasets/mteb/raw_medrxiv) | 5,539 | Research area |
+| [Amazon MASSIVE](https://huggingface.co/datasets/mteb/amazon_massive_intent) | 20,193 | Request intent in English, Spanish, French and German |
+| [Mozilla grouped titles](https://github.com/mozilla/smart-tab-grouping/blob/de912a2f6ff267024133787716fb7fded82e3ec6/data/topic_model_fine_tune/topic_fine_tuning_data__01_05__grouped_with_hints.csv) | 818 | Assigned topic |
+| [TWEAC Stack Exchange](https://github.com/UKPLab/TWEAC-qa-agent-selection) | 16,200 | Site community |
+| [TWEAC Reddit](https://github.com/UKPLab/TWEAC-qa-agent-selection) | 19,800 | Subreddit |
 
 ## Fit and evaluation
 
 Training keeps TabCrew’s published splits, hash-splits Mozilla by session and removes normalized title overlaps between partitions. The compact model learns 128-dimensional word vectors from terms in each labeled task. A second, 96-dimensional projection of MiniLM learns which differences separate tasks in the same window. A gradient-boosted classifier combines both with E5, word overlap and support from neighboring tabs. It also learns from domain matches, similarities between words in page paths and titles, and the distribution of title similarities in the current window. URL queries and fragments are excluded from these features. The trained weights also cover the case where E5 is unavailable. Prototype matching handles explicitly anchored projects such as VEX. The foundation encoders remain frozen. [Training script and exact dataset revisions](train.py)
 
-The merge policy uses offline reinforcement learning on 128 training windows. Each action sets a stopping threshold for average-link clustering. Its reward is the F1 of the resulting partition against the reference. The pilot pair classifier excludes the policy windows when generating rewards. The final pair classifier fits on all 491 calibration windows. All evaluation windows remain separate. [Weights and metrics](results.json)
+The merge policy uses offline reinforcement learning on 128 training windows. Each action sets a stopping threshold for average-link clustering. Its reward is the F1 of the resulting partition against the reference. The pilot pair classifier excludes the policy windows when generating rewards. The original pair classifier fits on all 491 calibration windows. All evaluation windows remain separate. [Weights and metrics](results.json)
 
-The optional whole-window reviewer uses th3nolo’s published supervised TabCrew adapter. This release trained the compact model and merge policy. It converted the upstream generative weights for local inference. The extension sends eligible titles, URLs stripped of credentials, query strings and fragments, optional readable excerpts and the user's grouping instructions to the helper over local stdio. Invalid or unavailable predictions fall back to the compact sorter. An exact saved page, a live user group or strong evidence of shared usage takes priority. [Model provenance](../../../vendor/tabcrew/NOTICE.md) · [Local helper](native/host.py)
+The 3.10.0 compact classifier learns from 785 training windows. Fourteen quantized topic classifiers use MiniLM representations from the 12 new sources, MTOP and HuffPost. A separate classifier learns nine browsing activities from Mozilla training titles, host names and URL paths. A 145-tree model scores each pair, then a 190-tree model checks which other pages support or contradict the match. The training process uses four folds by window for activity and pair predictions. For example, each training window receives scores from a pair classifier fitted on the other folds. [Training](train-context.py) · [Activity model](activity.py) · [Pair comparisons](neighborhood.py)
 
-The whole-window reviewer calibrates the generative assignments against compact pair scores. It measures candidate vote strengths and merge thresholds on 48 Mozilla and 48 TabCrew training windows. Validation compares the eight strongest training candidates and the original generative partition on 18 Mozilla and 20 TabCrew windows. A candidate must preserve both precision and recall relative to the generative partition on each source. The final choice maximizes mean source F1 among those candidates. The calibration includes windows with two to thirty titles. On the Mozilla validation windows, pair F1 rose from 88.3% to 91.1%. TabCrew validation precision was 99.1% and recall was 97.4% for both methods. These measurements cover the model comparison before archive and browser eligibility checks. [Validation results](review-results.json) · [Training observations](review-observations.json.gz) · [Rebuild observations](prepare-review.py)
+The second model compares up to three titles on each side of a possible change of topic. Mozilla groups often appear consecutively and TabCrew often interleaves tasks. Training adds shuffled Mozilla windows and contiguous copies of TabCrew tasks to teach both layouts. The browser computes changes from predicted similarities in tab order. The evaluator also shuffles the published order deterministically, preserving the same reference pairs. The compact and browser evaluators use independent permutations.
 
-The pair metrics count two pages together when their label agrees. Precision measures how many proposed joins were correct. Recall measures how many expected joins were recovered. The whole-window benchmark clicks **Sort all tabs** in offline, disposable Comet profiles and reads the resulting native group IDs. The evaluator gives the sorter page titles and URLs. References, synthetic intent text and teacher assignments remain in the evaluator. Closing each session also exercises reuse of archived groups in subsequent sessions. [Browser evaluator](evaluate-browser.cjs)
+The optional whole-window reviewer uses th3nolo’s published supervised TabCrew adapter, converted for local inference. The extension sends eligible titles, URLs stripped of credentials, query strings and fragments, optional readable excerpts and the user's grouping instructions to the helper over local stdio. Invalid or unavailable predictions fall back to the compact sorter. An exact saved page, a live user group or strong evidence of shared usage takes priority. [Model provenance](../../../vendor/tabcrew/NOTICE.md) · [Local helper](native/host.py)
 
-The second review runs when the compact classifier and the TabCrew assignment disagree on at least 5% of eligible pairs. It sends the same tabs and user instructions in reverse order and aligns the output by tab before combining the votes. Training tested disagreement thresholds and vote strengths on 96 windows. Final selection used another 38 windows and required each source to preserve both precision and recall. On those validation windows, Mozilla reached 89.9% precision and 96.4% recall. TabCrew reached 100% precision and 97.8% recall. The browser falls back to the first pass if the second one fails. [Calibration](fit-order.py) · [Validation metrics](review-results.json)
+The fitter compares vote strengths and merge thresholds on 48 Mozilla and 48 TabCrew training windows, keeping the two highest-scoring thresholds per vote strength. It selects a setting on 18 Mozilla and 20 TabCrew validation windows with two to thirty titles. Each step seeks higher mean F1 while preserving precision and recall for each source. [Fitter](fit-review.py) · [Calibration data](review-observations.json.gz) · [Rebuild observations](prepare-review.py)
+
+For eligible title-only windows without instructions, the sorter uses the compact model directly if the average probability of a match between adjacent tabs exceeds the average over all pairs by more than 0.35. This applied to 16 of 38 validation windows. Otherwise, when the two models disagree on at least 5% of pairs, the reviewer also checks reversed tab order. It aligns the results by tab and gives the second vote 25% of the combined vote weight. If this pass fails, the first pass still counts. After calibration, join F1 on the validation sample reached 97.11% on Mozilla and 99.69% on TabCrew. [Calibration](fit-order.py) · [Validation results](review-results.json)
+
+## Version 3.10.0 browser results
+
+The evaluator clicks **Sort tabs** in offline, disposable Comet profiles and reads native tab group IDs. The optional local TabCrew reviewer is installed. The synthetic fixtures supply titles and URLs. Only the evaluator sees the reference assignments. Closing each window's test pages also exercises reuse of archived groups within each run. The original 56 windows served as a regression benchmark and helped diagnose grouping rules. The additional sample uses 14 other test windows first evaluated in Comet after the changes. [Browser evaluator](evaluate-browser.cjs) · [Counts and model evaluations](context-results.json)
+
+Pair accuracy counts correct joins and correct separations over all pairs within windows. Large windows contribute more pairs. Precision measures how often a proposed join is correct, recall measures how many expected joins the sorter recovered, and F1 is their harmonic mean. A window is exact when every pair agrees with the reference, regardless of group names.
+
+Across the 70 distinct windows in their published order, the sorter made 17,323 correct pair decisions out of 17,792. The fresh 14-window sample had 190 errors, including 122 in two Mozilla windows with 24 and 44 tabs. Shuffling tests sensitivity to tab order and repeats the original 56 windows.
+
+| Test | Windows | Pairs | Pair accuracy | Precision | Recall | Join F1 | Exact windows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3.9.0 regression | 56 | 14,466 | 94.42% | 89.88% | 87.12% | 88.48% | 35 |
+| 3.10.0 original and additional | 70 | 17,792 | 97.36% | 95.10% | 94.71% | 94.91% | 50 |
+| Original combined | 56 | 14,466 | 98.07% | 96.83% | 95.28% | 96.05% | 40 |
+| Original Mozilla | 16 | 8,934 | 97.99% | 95.23% | 91.87% | 93.52% | 5 |
+| Original TabCrew | 40 | 5,532 | 98.21% | 97.85% | 97.53% | 97.69% | 35 |
+| Shuffled combined | 56 | 14,466 | 96.65% | 95.10% | 91.06% | 93.03% | 39 |
+| Shuffled Mozilla | 16 | 8,934 | 95.53% | 89.62% | 81.19% | 85.19% | 2 |
+| Shuffled TabCrew | 40 | 5,532 | 98.45% | 98.40% | 97.57% | 97.98% | 37 |
+| Additional combined | 14 | 3,326 | 94.29% | 89.59% | 92.81% | 91.17% | 10 |
+| Additional Mozilla | 4 | 1,253 | 90.26% | 65.99% | 81.09% | 72.77% | 2 |
+| Additional TabCrew | 10 | 2,073 | 96.72% | 96.46% | 95.56% | 96.01% | 8 |
+| Compact only, Mozilla original | 26 | 11,635 | 97.30% | 89.97% | 94.10% | 91.99% | 13 |
+| Compact only, Mozilla shuffled | 26 | 11,635 | 95.49% | 90.93% | 80.63% | 85.47% | 8 |
+| Compact only, TabCrew original | 369 | 66,630 | 88.54% | 84.09% | 87.86% | 85.93% | 192 |
+| Compact only, TabCrew shuffled | 369 | 66,630 | 88.52% | 84.24% | 87.58% | 85.88% | 190 |
+
+On the original 1,092 tabs, false joins fell from 349 to 111 and missed joins from 458 to 168. The 12-window multilingual regression subset went from 89 errors and 9 exact windows to 99 errors and 7 exact windows. Across all 40 TabCrew windows the error count fell from 103 to 99. The compact-only scores cover the complete test splits before the optional reviewer, archives and browser grouping rules. [Per-window measurements](context-results.json) · [Previous results](topic-results.json) · [Aggregation](browser-results.py)
+
+The original and shuffled runs preceded the window-only control and a final change to reject weak matches to project examples. Repeating the two Mozilla runs with potential project-name matches in both orders reproduced their counts. The 14 additional windows used the updated sorter.
 
 ## Version 3.9.0 browser results
 
@@ -88,20 +137,33 @@ Use a virtual environment with NumPy, SciPy, scikit-learn, ONNX Runtime and toke
 ```sh
 python tools/training/public-tabs/train.py /tmp/public-tab-data
 python tools/training/public-tabs/fit-examples.py /tmp/public-tab-data
-python tools/training/public-tabs/train-topics.py /tmp/public-tab-data /tmp/public-tab-topics --encoder minilm --extra-sessions
+python tools/training/public-tabs/train-context.py /tmp/public-tab-data /tmp/public-tab-topics
 cp /tmp/public-tab-topics/topic-affinity.js vendor/minilm/
 python tools/training/public-tabs/prepare-review.py /tmp/public-tab-data --reuse-proposals tools/training/public-tabs/review-observations.json.gz
 python tools/training/public-tabs/fit-review.py
 python tools/training/public-tabs/fit-order.py
 python3 tools/training/public-tabs/native/install.py
 export TAB_ARCHIVE_BROWSER_EXECUTABLE='/Applications/Comet.app/Contents/MacOS/Comet'
-node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/final_test.jsonl . 10
-TAB_ARCHIVE_MIXED=1 node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/final_test.jsonl . 12 30
 python tools/training/public-tabs/mozilla-eval.py /tmp/public-tab-data/mozilla.csv /tmp/public-tab-data/mozilla_test.jsonl
-export TAB_ARCHIVE_MIXED=1 TAB_ARCHIVE_SORT_TIMEOUT_MS=300000
-node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/mozilla_test.jsonl . 9 6
-node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/mozilla_test.jsonl . 1 15
-node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/mozilla_test.jsonl . 6 16
-node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/final_test.jsonl . 12 80
-node tools/training/public-tabs/evaluate-browser.cjs /tmp/public-tab-data/final_test.jsonl . 6 140
+export TAB_ARCHIVE_SORT_TIMEOUT_MS=300000
+run_sample() {
+  TAB_ARCHIVE_REPORT="/tmp/public-tab-topics/$1.json" TAB_ARCHIVE_MIXED="$2" \
+    node tools/training/public-tabs/evaluate-browser.cjs "/tmp/public-tab-data/$3.jsonl" . "$4" "$5"
+}
+for prefix in '' 'shuffled-'
+do
+  export TAB_ARCHIVE_SHUFFLE=0
+  if [ -n "$prefix" ]; then export TAB_ARCHIVE_SHUFFLE=1; fi
+  run_sample "${prefix}english" 0 final_test 10 0
+  run_sample "${prefix}multi" 1 final_test 12 30
+  run_sample "${prefix}moz9" 1 mozilla_test 9 6
+  run_sample "${prefix}moz1" 1 mozilla_test 1 15
+  run_sample "${prefix}moz6" 1 mozilla_test 6 16
+  run_sample "${prefix}multi80" 1 final_test 12 80
+  run_sample "${prefix}multi140" 1 final_test 6 140
+done
+export TAB_ARCHIVE_SHUFFLE=0
+run_sample moz22 1 mozilla_test 4 22
+run_sample multi200 1 final_test 10 200
+python tools/training/public-tabs/browser-results.py /tmp/public-tab-topics
 ```

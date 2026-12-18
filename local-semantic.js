@@ -107,6 +107,7 @@ globalThis.LocalSemantic = (() => {
       }
     }
     if (!missing.length) return result;
+    await onBatch?.(0, missing.length);
     initialized ??= load().catch((error) => { initialized = undefined; throw error; });
     const model = await initialized;
     for (let i = 0; i < missing.length; i += batchSize) {

@@ -1,6 +1,6 @@
 # Comet Tab Archive
 
-Sort the tabs in each browser window by what you’re working on, then save and restore groups from Comet’s side panel. **Sort all tabs** runs on one click. The language models and grouping run on your device. Already-loaded pages can be analyzed offline. Restoring a discarded tab may need a connection to its original website, just like opening it normally.
+Sort the tabs in your current window by what you’re working on, then save and restore groups from Comet’s side panel. **Sort tabs** runs on one click. The language models and grouping run on your device. Already-loaded pages can be analyzed offline. Restoring a discarded tab may need a connection to its original website, just like opening it normally.
 
 A hackathon registration, judging rules and an email about the demo can belong together across three websites. Two products on the same shopping site can belong to different projects. The sorter uses the page contents and how you move between tabs to make that call. Its hardest case is an unfamiliar project whose references are missing. [First-click accuracy](#first-click-accuracy) · [Test case index](tests/README.md) · [Training data](#training-data)
 
@@ -8,7 +8,11 @@ A hackathon registration, judging rules and an email about the demo can belong t
 
 1. Clone the repository or download and extract its GitHub ZIP. Keep the whole folder, including `vendor/`, which contains the offline models.
 2. Open `comet://extensions` in Comet or `chrome://extensions` in Chrome. Enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
-3. Open the extension from the toolbar. Click **Sort all tabs** to group eligible tabs in each regular browser window. Tabs stay in their original windows. An uncertain tab can stay ungrouped and be reconsidered on the next click. A later click can correct an earlier placement the sorter made when a Gmail message has since loaded and its body identifies a different open reference group.
+3. Open the extension from the toolbar. Click **Sort tabs** to group eligible tabs in the window where you clicked. Switching windows during sorting keeps the original target. An uncertain tab can stay ungrouped and be reconsidered on the next click. A later click can correct an earlier placement the sorter made when a Gmail message has since loaded and its body identifies a different open reference group.
+
+The progress bar tracks eight stages, from checking the window to saving the result. It shows the current operation, elapsed seconds on that operation, batch counts when available, and each group being updated.
+
+In **3.10.0**, the sorter learns from 114,087 additional examples across 12 public sources. It compares what each page is about, what you’re doing, and which other tabs support the same task. A shared hobby or a suggested archive name can apply to several projects, so the sorter checks those boundaries before combining groups. [Comet results in original and shuffled tab order](tools/training/public-tabs/README.md#version-3100-browser-results)
 
 In **3.9.0**, the sorter also learns from 37,871 new intent examples and headlines, plus 2,335 labeled tabs in 112 additional Mozilla windows. It uses these lessons alongside TabCrew and Mozilla tab groups to recognize related activities across sites. [Comet accuracy results](tools/training/public-tabs/README.md#version-390-browser-results)
 
@@ -18,13 +22,15 @@ In **3.7.1**, the sorter uses additional intent-labeled training data and a lear
 
 In **3.6.0**, the sorter also uses relationships learned from Mozilla and TabCrew sessions. A loading bar tracks the current window and stage, including batches of page reads and model comparisons. [Training sources and evaluation](tools/training/public-tabs/README.md)
 
-In **3.5.0**, enter optional instructions before clicking **Sort all tabs**. Try “Group robotics tabs into Build Team”, “Keep history and biology separate”, or “Group by website”. Use one instruction per line. Edit it and sort again to revise eligible groups. Clear the field and sort to return to default grouping. The sidebar remembers the last submitted instructions and shows progress as the sorter reads pages, compares topics, and updates groups.
+In **3.5.0**, enter optional instructions before clicking **Sort tabs**. Try “Group robotics tabs into Build Team”, “Keep history and biology separate”, or “Group by website”. Use one instruction per line. Edit it and sort again to revise eligible groups. Clear the field and sort to return to default grouping. The sidebar remembers the last submitted instructions.
 
 In **3.4.7**, the sorter prefers a one-word name when it identifies the interest. Chess puzzles and tournament pages can share **Chess**. A graded photography assignment and a personal photo album can go into separate groups even when both mention the same camera. The sorter reads titles and available page text on your device and can revise groups it created on a later click.
 
 The extension requires Chrome 114 or newer, or a Chromium-based browser that implements its tab-group, storage and side-panel APIs. Loading the unpacked extension requires no build step. The side panel follows the browser’s light or dark appearance, uses consistent rounded corners and respects reduced-motion settings.
 
 ## First-click accuracy
+
+In Comet, **3.10.0** reached **97.36% pair accuracy** across 1,357 tabs in 70 synthetic Mozilla and TabCrew windows. The sorter matched every grouping decision in 50 of 70 windows. Pair accuracy counts correct joins and separations. The original 56 windows improved from **94.42%** to **98.07%**. Shuffling those tabs gave **96.65%**. The 14 additional windows scored **94.29%**. These runs used titles and URLs with the optional TabCrew helper installed. [Browser and compact model results](tools/training/public-tabs/README.md#version-3100-browser-results)
 
 For **3.4.7**, we replayed the new interest-grouping step on the saved model recommendations from **1,506 fictional windows**. It reached **96.23% precision and 95.41% recall** on the 1,000 general windows and **95.23% precision and 90.54% recall** on the 200 Gmail-rich windows. The replay uses the original project labels for scoring, so a merge such as book-club reading with leisure reading can count as an error. Run `node tools/training/replay_interests.cjs` to see all seven sets. [Replay](tools/training/replay_interests.cjs)
 
@@ -63,7 +69,7 @@ Pinned tabs, private windows and browser settings pages are skipped. Page access
 
 ## Training data
 
-The datasets were built from authored page titles, excerpts and fictional emails. Generators assemble these into browsing windows, assign expected groups and singletons, and simulate recent visits, switches and opener links. A document can recur across different windows. The published case counts describe distinct scenarios, and all training runs use synthetic observations.
+The sorter learns from public tab sessions, topic and intent datasets, and authored page titles, excerpts and fictional emails. For the authored examples, generators assemble browsing windows, assign expected groups and singletons, and simulate recent visits, switches and opener links. A document can recur across different windows. The published case counts describe distinct scenarios. [Public sources, splits and benchmarks](tools/training/public-tabs/README.md)
 
 | Training stage | What was used | Data and method |
 | --- | --- | --- |
@@ -145,4 +151,4 @@ If automatic archiving cannot initialize, valid saved entries remain readable an
 
 ## Permissions
 
-The extension uses `tabs` and `tabGroups` to inspect and place open tabs and to save and restore groups. It uses `scripting` and HTTP(S) site access to read excerpts from permitted open pages, `sidePanel` for the interface, `storage` for the archive and session records, `alarms` for archive recovery, and `offscreen` to host the local GPU worker. Grouping runs when you click **Sort all tabs**. [Extension manifest](manifest.json)
+The extension uses `tabs` and `tabGroups` to inspect and place open tabs and to save and restore groups. It uses `scripting` and HTTP(S) site access to read excerpts from permitted open pages, `sidePanel` for the interface, `storage` for the archive and session records, `alarms` for archive recovery, and `offscreen` to host the local GPU worker. Grouping runs when you click **Sort tabs**. [Extension manifest](manifest.json)

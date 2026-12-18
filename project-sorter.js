@@ -14,8 +14,9 @@
   const interests = typeof module === 'object' && module.exports ? require('./interest-groups') : globalThis.InterestGroups;
   const instructions = typeof module === 'object' && module.exports ? require('./sorting-instructions') : globalThis.SortingInstructions;
   const CONTENT_BATCH_SIZE = 4;
-  const sortStep = Object.freeze({scan:0, read:1, prepare:2, embed:3, compare:4, apply:5});
-  const stepsPerWindow = Object.keys(sortStep).length;
+  const sortStep = Object.freeze({scan:'Check this window', read:'Read pages', prepare:'Prepare text',
+    embed:'Analyze topics', compare:'Compare tabs', review:'Review groups', apply:'Update groups', save:'Save results'});
+  const steps = Object.values(sortStep);
   const normalized = (name) => String(name || '').trim().normalize('NFKC').toLowerCase();
   const archivedNames = (groups, collections) => new Set(groups.concat(collections,
     collections.flatMap(collection => collection.groups || [])).map(entry => normalized(entry.title)));
@@ -82,18 +83,16 @@
     let initialization;
     let prompt = '';
     let rules = [];
-    let progress = '';
-    let progressPercent = 0;
-    let windowIndex = 0;
-    let windowCount = 0;
-    // Track stages reached across windows and completed batches within a stage.
-    // Rechecking a window after a navigation must not move the bar backwards.
+    let progress;
+    let sortingWindowId;
+    // Count workflow stages and completed batches, not elapsed time. A page
+    // changing mid-sort can require another pass through earlier stages.
     async function stage(message, step, fraction = 0) {
-      const windowLabel = windowCount > 1 ? `Window ${windowIndex + 1} of ${windowCount} · ` : '';
-      progress = windowLabel + message;
-      const completed = windowIndex * stepsPerWindow + step + fraction;
-      progressPercent = Math.max(progressPercent, Math.floor(100 * completed / (stepsPerWindow * windowCount + 1)));
-      await session.set({projectSortProgress:{message:progress, percent:progressPercent}});
+      const index = steps.indexOf(step);
+      const percent = Math.floor(100 * (index + fraction) / steps.length);
+      progress = {windowId:sortingWindowId, message, startedAt:now(),
+        label:`Step ${index + 1} of ${steps.length} · ${step}`, percent:Math.max(progress?.percent || 0, percent)};
+      await session.set({projectSortProgress:progress});
     }
     let working = false;
     let writes = Promise.resolve();
@@ -133,8 +132,12 @@
       writes = result.catch(() => {});
       return result;
     }
-    const status = () => ({...report, mode: 'on-demand', running: working, prompt,
-      progress: working ? progress : '', progressPercent: working ? progressPercent : 0});
+    function status(windowId) {
+      const other = working && sortingWindowId !== windowId;
+      const receipt = report.windowId === windowId ? report : emptyReport();
+      return {...receipt, mode:'on-demand', scope:'window', running:working, otherWindow:other, prompt,
+        stage:working && !other ? progress : undefined};
+    }
     async function setWorking(value) {
       if (working === value) return;
       working = value;
@@ -276,9 +279,10 @@
     async function readPages(input, pass, snippets) {
       const readable = input.tabs.filter((t) => !snippets.has(t.id) && !t.discarded && !t.autoSortExcluded);
       for (let i = 0; i < readable.length && current(pass); i += CONTENT_BATCH_SIZE) {
-        await stage(`Reading page content, tabs ${i + 1}–${Math.min(i + CONTENT_BATCH_SIZE, readable.length)} of ${readable.length}…`,
-          sortStep.read, i / readable.length);
-        await Promise.all(readable.slice(i, i + CONTENT_BATCH_SIZE).map(async (tab) => {
+        const batch = readable.slice(i, i + CONTENT_BATCH_SIZE);
+        const range = batch.length === 1 ? `tab ${i + 1}` : `tabs ${i + 1}–${i + batch.length}`;
+        await stage(`Reading page content, ${range} of ${readable.length}…`, sortStep.read, i / readable.length);
+        await Promise.all(batch.map(async (tab) => {
           try {
             const text = await pageContent.read(tab, {refresh: !pass.prepared.has(tab.id)});
             snippets.set(tab.id, typeof text === 'string' ? text.slice(0, 4096) : '');
@@ -508,13 +512,15 @@
       readingPages = {ids: null, changed};
       try {
         let input = await inputFor(windowId, Boolean(pageContent?.prepare));
-        if (!input) return;
+        if (!input) throw new Error('Use Sort tabs in a regular browser window.');
         const unreadMail = new Map(input.tabs.filter(tab => typeof pageContent?.messageStatus?.(tab) === 'boolean')
           .map(tab => [tab.id, tab.url]));
         let prepared = new Set();
-        const preparation = pageContent?.prepare?.(input.tabs);
+        const preparation = pageContent?.prepare?.(input.tabs, (done, total) => stage(
+          `Waiting for sleeping or loading pages and email threads · ${done} of ${total} checked`, sortStep.scan, done / total));
         if (preparation) {
           prepared = await preparation;
+          await stage('Checking which tabs finished loading in this window…', sortStep.scan);
           // A restored tab can change its title as Gmail renders the thread.
           // Read the actual window again before scoring any such changes.
           changed.clear();
@@ -545,6 +551,7 @@
             }
             return;
           }
+          await stage(`Rechecking this window after ${changed.size} tab${changed.size === 1 ? '' : 's'} changed…`, sortStep.scan);
           // If native state already changed, rank against the actual new
           // memberships. Each retry drops at least one original tab.
           if (moved.size > before) {
@@ -610,6 +617,7 @@
         const shorter = titles.shorten(titles.needsTopicLabel(source, members) ? source : group.title, members, available);
         if (shorter === group.title) continue;
         const replayed = input.replayedTitles.has(id);
+        await stage(`Checking whether “${group.title}” can be shortened to “${shorter}”…`, sortStep.review, .9);
         const renamed = await applySafely(async () => {
           const [live, actual, stored] = await Promise.all([
             api.tabGroups.query({windowId}), api.tabs.query({groupId:id}),
@@ -681,24 +689,39 @@
       }
       input.mailSources = mailSources;
       const modelTabs = mailSources.size ? input.tabs.map(tab => mailSources.has(tab.id) ? {...tab, groupId:-1} : tab) : input.tabs;
-      await stage('Preparing tab text for comparison…', sortStep.prepare);
-      const modelInput = {...input, reassessmentMailIds:[...mailSources.keys()], tabs:language ? await language.prepare(modelTabs) : modelTabs};
+      const excerpts = modelTabs.filter(tab => tab.pageContent).length;
+      const tabCount = `${modelTabs.length} tab${modelTabs.length === 1 ? '' : 's'}`;
+      await stage(`Checking languages for ${tabCount} · ${excerpts} with page text`, sortStep.prepare);
+      const translated = language ? await language.prepare(modelTabs, (lang, start, end, total) =>
+        stage(`Translating ${lang} text locally · samples ${start}–${end} of ${total}`, sortStep.prepare)) : modelTabs;
+      const modelInput = {...input, reassessmentMailIds:[...mailSources.keys()], tabs:translated};
       if (!current(pass)) return;
       const texts = model.texts(modelInput);
-      await stage('Comparing tab topics on this device…', sortStep.embed);
       if (rules.some(rule => rule.topic)) texts.push(...rules.filter(rule => rule.topic).map(rule => rule.topic), ...modelInput.tabs.map(instructions.documentText));
-      const vectors = texts.length ? await semantic.embed(texts, {onBatch: (done, total) =>
-        stage(`Analyzed ${done} of ${total} text samples on this device…`, sortStep.embed, done / total)}) : new Map();
+      await stage(`Checking cached text analysis for ${tabCount} on this device…`, sortStep.embed);
+      const multilingual = texts.e5Texts?.length || texts.e5Texts?.size;
+      const vectors = texts.length ? await semantic.embed(texts, {
+        onBatch:(done, total) => stage(done ? `MiniLM · ${done} of ${total} new text samples analyzed` :
+          `Preparing MiniLM to analyze ${total} new text samples…`, sortStep.embed, (multilingual ? .5 : 1) * done / total),
+        onSecondaryBatch:(done, total) => stage(done ? `Multilingual E5 · ${done} of ${total} new text samples analyzed` :
+          `Preparing multilingual E5 to analyze ${total} new text samples…`, sortStep.embed, .5 + .5 * done / total)
+      }) : new Map();
       if (!current(pass)) return;
       const readableBodies = new Map(modelTabs.filter(tab => tab.pageContent &&
         normalized(tab.pageContent) !== normalized(tab.title)).map(tab => [tab.id, tab.pageContent]));
       const evidence = {...modelInput, vectors, sortingIntent:pendingPrompt, readableBodies};
-      const review = {onWindowReview:(count, secondPass) => stage(
-        secondPass ? `Rechecking ${count} tabs in a different order…` : `Reading ${count} tabs together with the on-device TabCrew model…`, sortStep.compare), onProgress:(done, total) => stage(
-        `Checking related tabs · ${done} of ${total} comparisons…`, sortStep.compare, done / total)};
-      await stage('Checking which tabs belong together…', sortStep.compare);
+      const review = {
+        onWindowReview:(count, secondPass) => stage(secondPass ?
+          `TabCrew is rechecking ${count} tabs in reverse order on this device…` :
+          `Waiting for TabCrew to group ${count} tabs on this device…`, sortStep.review, secondPass ? .5 : 0),
+        onProgress:(done, total) => stage(done ? `Qwen · ${done} of ${total} tab pairs checked on this device` :
+          `Starting Qwen to check ${total} tab pairs on this device…`, sortStep.compare, done / total)
+      };
+      await stage(`Comparing topics and recent tab switches across ${tabCount}…`, sortStep.compare);
       const proposed = model.planAsync ? await model.planAsync(evidence, review) : model.plan(evidence);
       if (!current(pass)) return;
+      await stage(rules.length ? `Applying ${rules.length} sorting instruction${rules.length === 1 ? '' : 's'} to eligible tabs…` :
+        'Checking suggested groups against existing groups and saved names…', sortStep.review, .75);
       const contextTabs = mailSources.size ?
         modelInput.tabs.map(tab => ({...tab, groupId:candidates.get(tab.id)?.groupId ?? tab.groupId})) : modelInput.tabs;
       const defaults = interests.reconcile({...input, tabs:contextTabs}, resolvePreviousTitles(input, proposed));
@@ -733,70 +756,67 @@
       }
       let updated = 0;
       for (const [project, choices] of byProject) {
-        await stage(`Updating group ${updated + 1} of ${byProject.size} · ${project}…`, sortStep.apply, updated / byProject.size);
+        const group = `Group ${updated + 1} of ${byProject.size} · ${project}`;
+        await stage(`${group} · checking and grouping ${choices.length} tab${choices.length === 1 ? '' : 's'}…`,
+          sortStep.apply, updated / byProject.size);
         await writes;
         if (!current(pass)) return;
+        const before = result.sorted;
         await applySafely(() => applyProject(windowId, project, choices, input, pass, result, moved));
         updated++;
+        await stage(`${group} · ${result.sorted - before} of ${choices.length} tabs sorted`, sortStep.apply, updated / byProject.size);
       }
+      if (!byProject.size) await stage('No new tab moves needed.', sortStep.apply);
     }
 
-    async function run(nextPrompt) {
+    async function run(windowId, nextPrompt) {
       await writes;
-      const result = {...emptyReport(), windowsChecked: 0, considered: 0, reconsidered: 0, unreadGmail: 0};
+      const result = {...emptyReport(), windowId, windowsChecked: 0, considered: 0, reconsidered: 0, unreadGmail: 0};
       let failure;
       try {
+        progress = undefined;
+        await setWorking(true);
+        await stage('Finding eligible tabs and existing groups in this window…', sortStep.scan);
         if (nextPrompt !== prompt) {
           await local.set({projectSortPrompt:nextPrompt});
           prompt = nextPrompt;
         }
-        progressPercent = 0;
-        progress = 'Checking open windows…';
-        await setWorking(true);
-        const windows = await api.windows.getAll({windowTypes: ['normal']});
-        const regular = windows.filter(isWindow);
-        windowCount = regular.length;
-        for (const [index, win] of regular.entries()) {
-          windowIndex = index;
-          await stage('Finding eligible tabs and preparing pages…', sortStep.scan);
-          try {
-            await sortWindow(win.id, result);
-          } catch (error) {
-            // A closed window or a failed assignment must not skip later windows.
-            failure ||= error;
-          }
+        try {
+          await sortWindow(windowId, result);
+        } catch (error) {
+          failure = error;
         }
-        progress = 'Saving sorting results…';
-        progressPercent = Math.floor(100 * stepsPerWindow * windowCount / (stepsPerWindow * windowCount + 1));
-        await session.set({projectSortProgress:{message:progress, percent:progressPercent}});
-        const scope = result.windowsChecked > 1 ? ` across ${result.windowsChecked} windows` : '';
-        const reviewed = `Reviewed ${result.considered} tab${result.considered === 1 ? '' : 's'}${scope}.`;
-        result.summary = result.sorted ? `Sorted ${result.sorted} tab${result.sorted === 1 ? '' : 's'}${scope}.` :
-          result.considered ? `${reviewed} No new matches.` : `No eligible tabs to sort${scope}.`;
+        await stage(`Saving this window’s results · ${result.sorted} of ${result.considered} tabs sorted`, sortStep.save);
+        const reviewed = `Reviewed ${result.considered} tab${result.considered === 1 ? '' : 's'}.`;
+        result.summary = result.sorted ? `Sorted ${result.sorted} tab${result.sorted === 1 ? '' : 's'} in this window. ${reviewed}` :
+          result.considered ? `${reviewed} No new matches.` : 'No eligible tabs to sort.';
         if (result.renamed) result.summary += ` Shortened ${result.renamed} group name${result.renamed === 1 ? '' : 's'}.`;
         if (result.reconsidered) {
           result.summary += ` Included ${result.reconsidered} previously ungrouped tab${result.reconsidered === 1 ? '' : 's'}.`;
         }
-        if (failure) result.summary = `Sorting could not finish in one or more windows. Sorted ${result.sorted} before stopping. ${failure.message || failure}`;
+        if (failure) result.summary = `Sorting could not finish in this window. Sorted ${result.sorted} before stopping. ${failure.message || failure}`;
         if (result.unreadGmail) result.summary += ` Couldn’t read the message body in ${result.unreadGmail} Gmail conversation${result.unreadGmail === 1 ? '' : 's'}.`;
         if (result.usedBaseline) result.summary += ' Used the smaller local model where the deeper comparison couldn’t finish.';
         result.lastRun = now();
-        if (!result.assignments.length) result.assignments = report.assignments;
+        if (!result.assignments.length && report.windowId === windowId) result.assignments = report.assignments;
         report = result;
         await session.set({[REPORT]: result});
         if (failure) throw new Error(result.summary);
+        await stage(result.summary, sortStep.save, 1);
       } finally {
         await setWorking(false);
       }
     }
 
-    function requestSort(nextPrompt = prompt) {
+    function requestSort(windowId, nextPrompt = prompt) {
+      if (pending && sortingWindowId !== windowId) throw new Error('Sorting another window. Try again when it finishes.');
       if (pending && nextPrompt !== pendingPrompt) throw new Error('A sort is already running. Apply your new instructions when it finishes.');
       if (!pending) {
         rules = instructions.parse(nextPrompt);
+        sortingWindowId = windowId;
         pendingPrompt = nextPrompt;
         manualCorrections = new Set();
-        pending = run(nextPrompt).finally(() => {
+        pending = run(windowId, nextPrompt).finally(() => {
           manualCorrections = null;
           pending = undefined;
           pendingPrompt = undefined;
@@ -805,17 +825,19 @@
       return pending;
     }
 
-    async function handle(message) {
+    async function handle(message, sender) {
+      const windowId = sender?.tab?.windowId ?? message.windowId ?? (await api.windows.getLastFocused()).id;
+      if (!Number.isInteger(windowId) || windowId < 0) throw new Error('Reopen the sidebar in a regular browser window.');
       await ready();
       if (message.action === 'status') await writes;
-      else if (message.action === 'sortNow') await requestSort(message.prompt);
+      else if (message.action === 'sortNow') await requestSort(windowId, message.prompt);
       else throw new Error('Unknown local sorting command.');
-      return status();
+      return status(windowId);
     }
 
     api.runtime.onMessage.addListener((message, sender, respond) => {
       if (message?.type !== 'project-sort' || sender.id !== api.runtime.id) return false;
-      handle(message).then((result) => respond({ok: true, result}), (error) => respond({ok: false, error: error.message}));
+      handle(message, sender).then((result) => respond({ok: true, result}), (error) => respond({ok: false, error: error.message}));
       return true;
     });
     api.tabs.onActivated.addListener((event) => {

@@ -239,7 +239,7 @@ globalThis.LocalPageContent = (() => {
     // Prepare before the planner snapshots titles and memberships. A reload
     // legitimately emits loading, title and discarded events for the same tab.
     // A fresh snapshot after these events keeps the usual navigation-race checks.
-    function prepare(tabs) {
+    function prepare(tabs, onProgress) {
       if (!api.tabs?.get || !api.scripting?.executeScript) return;
       const candidates = tabs.filter(tab => !tab.incognito && !tab.pinned && !tab.pendingUrl &&
         !tab.autoSortExcluded && /^https?:\/\//i.test(tab.url) && (gmail(tab.url)
@@ -249,6 +249,7 @@ globalThis.LocalPageContent = (() => {
       const prepared = new Set();
       const end = Date.now() + windowTimeoutMs;
       let next = 0;
+      let checked = 0;
       async function attempt(original) {
         const until = Math.min(end, Date.now() + loadTimeoutMs);
         const sameTab = current => current && current.url === original.url && current.windowId === original.windowId &&
@@ -274,9 +275,10 @@ globalThis.LocalPageContent = (() => {
         while (next < candidates.length && Date.now() < end) {
           try { await attempt(candidates[next++]); }
           catch { /* A closed, protected or unavailable page can still use metadata. */ }
+          await onProgress?.(++checked, candidates.length);
         }
       }
-      return Promise.all([drain(), drain()]).then(() => prepared);
+      return Promise.resolve(onProgress?.(0, candidates.length)).then(() => Promise.all([drain(), drain()])).then(() => prepared);
     }
     return {read, prepare, rememberViewed, messageStatus, invalidate, remove: invalidate};
   }

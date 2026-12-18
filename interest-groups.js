@@ -178,6 +178,12 @@
         !family.some(row => row.topic));
       if (untouched) continue;
 
+      // A shared hobby word can occur in several independently named tasks.
+      // Preserve those partitions unless purpose or a project identity overrides them.
+      if (!explicit.size && !['VEX', 'Conrad', 'Hackathons'].includes(base) && family.some(row =>
+        !weakLabel.test(row.label) && key(row.label.replace(facets, '')) !== key(base) &&
+        byLabel.get(key(row.label))?.length >= 2)) continue;
+
       // Resolve uncertainty only from an exclusive, already-inferred project,
       // an opener, or strong direct switches within this same interest.
       const partitions = new Map();

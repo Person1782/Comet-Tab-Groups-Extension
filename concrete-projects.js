@@ -776,14 +776,28 @@
     }
   }
 
-  async function reviewedGroups(rows, labels, scorer, weights, intent, onProgress) {
+  async function reviewedGroups(rows, scorer, weights, intent, onProgress) {
     const score = scorer.windowScorer(rows);
     const matrix = new Map();
-    let conflicts = 0;
+    let adjacent = 0, total = 0;
     for (let i=0; i<rows.length; i++) for (let j=0; j<i; j++) {
       const raw = score(i,j);
       matrix.set(key(i,j),raw);
-      if ((raw >= 0) !== (labels[i] === labels[j])) conflicts++;
+      const probability = 1 / (1 + Math.exp(-raw));
+      total += probability;
+      if (i === j + 1) adjacent += probability;
+    }
+    // Use the compact partition directly when neighboring titles have much
+    // stronger support than typical pairs. Prompts and excerpts need the reviewer.
+    const gap = adjacent / (rows.length - 1) - total / matrix.size;
+    if (weights?.continuity && !intent && !rows.some(row => row.readableExcerpt) && gap > weights.continuity.gap) {
+      return clusters(rows, matrix, weights.continuity.cutoff, {split:new Set(), mergePenalty:0});
+    }
+    const labels = await globalThis.LocalTabCrew.partition(rows, intent, onProgress);
+    if (!labels) return null;
+    let conflicts = 0;
+    for (let i=0; i<rows.length; i++) for (let j=0; j<i; j++) {
+      if ((matrix.get(key(i,j)) >= 0) !== (labels[i] === labels[j])) conflicts++;
     }
     const order = weights.order;
     let other;
@@ -817,6 +831,7 @@
       if (group.title && !live.has(group.title)) archives.set(group.title, group.tabs || []);
     }
     const locked = new Set([...fixedNames].filter(name => !archives.has(name)));
+    const provisional = new Map(archives);
     const linked = new Set(Object.entries(usage?.edges || {}).filter(([,count]) => count >= 2)
       .flatMap(([ids]) => ids.split(':').map(Number)));
     const selected = [];
@@ -827,7 +842,10 @@
       const rich = Boolean(body);
       const vector = input.vectors.get(tab.title)?.foundation;
       const project = prior.get(tab.id);
-      if (rich && project) fixedNames.add(project);
+      if (rich && project) {
+        fixedNames.add(project);
+        provisional.delete(project);
+      }
       if (!vector || row.mail || doc.weakTitle || row.native && !generated.has(tab.groupId) ||
           row.explicit || linked.has(tab.id) || project && locked.has(project) ||
           archives.get(project)?.some(saved => saved.url === tab.url)) {
@@ -842,17 +860,18 @@
     // Short-window calibration used titles. If a small window has readable
     // pages, keep the planner's cross-page course and project evidence.
     const shortTitles = fresh.every(row => !row.readableExcerpt) && (rows.length >= 10 || fresh.length === rows.length);
-    if (fresh.length >= 2 && fresh.length <= 30 && (fresh.length >= 10 || shortTitles) &&
+    if (globalThis.LocalTabCrew && fresh.length >= 2 && fresh.length <= 30 && (fresh.length >= 10 || shortTitles) &&
         fresh.every(r => !r.native)) {
-      const labels = await globalThis.LocalTabCrew?.partition(fresh, input.sortingIntent, stats.onWindowReview);
-      if (labels) {
-        const groups = await reviewedGroups(fresh, labels, scorer, globalThis.WindowReviewWeights,
-          input.sortingIntent, stats.onWindowReview);
+      const groups = await reviewedGroups(fresh, scorer, globalThis.WindowReviewWeights,
+        input.sortingIntent, stats.onWindowReview);
+      if (groups) {
         archiveAnchors(groups, fresh, archives, scorer);
         return mergedPicks(fresh, groups, choices, makeName, [...fixedNames]);
       }
     }
-    const open = selected.filter(row => !fixedNames.has(row.prior) || row.native && generated.has(row.tab.groupId));
+    for (const name of locked) provisional.delete(name);
+    const open = selected.filter(row => !fixedNames.has(row.prior) || provisional.has(row.prior) ||
+      row.native && generated.has(row.tab.groupId));
     if (open.length < 2) return choices;
     const score = scorer.windowScorer(open);
     const scores = [];
@@ -861,10 +880,11 @@
       const a = open[i], b = open[j];
       const learned = score(i,j);
       scores.push(learned);
-      const agreement = a.prior && a.prior === b.prior ? 1.6 : 0;
+      const agreement = a.prior && a.prior === b.prior && !provisional.has(a.prior) ? 1.6 : 0;
       matrix.set(key(i,j), 2 * learned + agreement);
     }
     const grouping = clusters(open, matrix, 2*scorer.mergeCutoff(open.length, scores), {split:new Set(), mergePenalty:0});
+    archiveAnchors(grouping, open, provisional, scorer);
     return mergedPicks(open, grouping, choices, makeName, [...fixedNames]);
   }
 

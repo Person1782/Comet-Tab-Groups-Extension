@@ -542,6 +542,7 @@ def score_partitions(windows, x, y, model, policy):
         offset += length
     return {
         **measures(y, np.concatenate(predicted)),
+        "pairAccuracy": round(float(np.mean(y == np.concatenate(predicted))), 6),
         "windows": len(windows),
         "exact": int(exact),
     }

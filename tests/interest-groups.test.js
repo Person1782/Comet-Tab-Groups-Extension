@@ -6,6 +6,13 @@ const tab = (id, title, more = {}) => ({id, title, url:'https://example.test/' +
 const choice = (tabId, project, more) => ({tabId, project, ...more});
 const names = decisions => Object.fromEntries(decisions.map(p => [p.tabId, p.project]));
 
+test('a hobby keyword does not overwrite separate multi-page tasks', () => {
+  const tabs = [tab(1, 'Pasta recipes'), tab(2, 'Cooking photos'),
+    tab(3, 'Meal delivery recipes'), tab(4, 'Cooking box prices')];
+  const choices = tabs.map(t => choice(t.id, t.id < 3 ? 'Recipe blog' : 'Meal delivery'));
+  assert.deepEqual(names(reconcile({tabs}, choices)), names(choices));
+});
+
 test('a previously unlisted interest can be recovered from either project names or headings', () => {
   const tabs = [tab(1, 'Marquetry patterns'), tab(2, 'Marquetry tools')];
   for (const decisions of [[], [choice(1, 'Marquetry patterns'), choice(2, 'Marquetry tools')]]) {

@@ -59,7 +59,7 @@
     }
   }
 
-  async function attach(map, keys) {
+  async function attach(map, keys, onBatch) {
     const result = new Map();
     const missing = [];
     for (const key of new Set(keys)) {
@@ -71,6 +71,7 @@
       result.set(key, value);
     }
     if (missing.length) {
+      await onBatch?.(0, missing.length);
       engine ??= load().catch(error => { engine = undefined; throw error; });
       const model = await engine;
       for (let offset = 0; offset < missing.length; offset += 8) {
@@ -81,6 +82,7 @@
           result.set(key, vectors[i]);
           if (cache.size > limit) cache.delete(cache.keys().next().value);
         }
+        await onBatch?.(offset + batch.length, missing.length);
       }
     }
     for (const [key, e5] of result) {
@@ -96,7 +98,7 @@
   }
 
   globalThis.LocalSemantic = Object.freeze({
-    async embed(texts, {e5Texts = texts.e5Texts || [], onBatch} = {}) {
+    async embed(texts, {e5Texts = texts.e5Texts || [], onBatch, onSecondaryBatch} = {}) {
       const vectors = await base.embed(texts, {onBatch});
       if (!e5Texts.length && !(e5Texts instanceof Set && e5Texts.size)) return vectors;
       // A secondary model failure must leave the primary planner usable for
@@ -104,7 +106,7 @@
       const finished = queue.then(async () => {
         if (Date.now() < retryAfter) return vectors;
         try {
-          return await attach(new Map(vectors), e5Texts);
+          return await attach(new Map(vectors), e5Texts, onSecondaryBatch);
         } catch {
           retryAfter = Date.now() + 30_000;
           const previous = engine;

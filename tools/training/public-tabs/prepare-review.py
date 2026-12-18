@@ -12,6 +12,8 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import activity
+import neighborhood
 import numpy as np
 import train
 
@@ -103,6 +105,8 @@ def main(cache, host_dir, output, proposals=None):
             np.frombuffer(base64.b64decode(data), dtype="i1").reshape(-1, 384)
             for data in topics["heads"]
         ]
+        if "activity" in topics:
+            predict_activity = activity.predictor(topics["activity"])
     published = {}
     if proposals:
         published = {
@@ -151,12 +155,21 @@ def main(cache, host_dir, output, proposals=None):
                 window,
                 e5 if topics.get("encoder") == "e5" else mini,
                 heads,
-                topics["domains"],
+                topics.get("domains"),
                 paths[key],
             )
+            if "activity" in topics:
+                probs = predict_activity(window, mini, paths[key])
+                extra = np.column_stack([extra, activity.features(probs)])
             refined = topic_fit.predict_trees(
                 topics, np.column_stack([raw, values, extra])
             )
+            if "context" in topics:
+                graph = neighborhood.features(refined)
+                local = neighborhood.continuity(refined)
+                refined = topic_fit.predict_trees(
+                    topics["context"], np.column_stack([graph, local])
+                )
             odds = (
                 ((1 - topics["strength"]) * raw + topics["strength"] * refined)
                 .round(6)

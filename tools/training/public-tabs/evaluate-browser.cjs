@@ -15,6 +15,7 @@ async function evaluate(dataset, extension, count = 10, offset = 0) {
   const rows = (await fs.readFile(dataset, 'utf8')).trim().split('\n').map(JSON.parse);
   const hash = row => createHash('sha256').update(row.id).digest('hex');
   const mixed = process.env.TAB_ARCHIVE_MIXED === '1';
+  const shuffled = process.env.TAB_ARCHIVE_SHUFFLE === '1';
   const split = path.basename(dataset, '.jsonl');
   const eligible = rows.filter(row => row.split === split &&
     (mixed || row.locale === 'en' && row.tab_count <= 16)).sort((a,b) => hash(a).localeCompare(hash(b)));
@@ -44,6 +45,10 @@ async function evaluate(dataset, extension, count = 10, offset = 0) {
     await browser.setOffline(true);
     for (const row of selected) {
       // Only URL and title reach the sorter. Task IDs stay in this evaluator.
+      if (shuffled) {
+        const order = tab => createHash('sha256').update(row.id + '/' + tab.ref).digest('hex');
+        row.tabs.sort((a,b) => order(a).localeCompare(order(b)));
+      }
       const pages = [];
       const oldIds = await worker.evaluate(async () => (await chrome.tabs.query({})).map(tab => tab.id));
       for (const tab of row.tabs) {
@@ -60,7 +65,7 @@ async function evaluate(dataset, extension, count = 10, offset = 0) {
       }
       const initial = await worker.evaluate(() => globalThis.LocalTabCrew?.stats.completed || 0);
       const before = {...counts};
-      const button = panel.getByRole('button', {name:'Sort all tabs'});
+      const button = panel.getByRole('button', {name:'Sort tabs'});
       await button.click();
       await expect(button).toBeEnabled({timeout:Number(process.env.TAB_ARCHIVE_SORT_TIMEOUT_MS || 120000)});
       const report = await panel.locator('#sort-feedback').innerText();
@@ -85,7 +90,7 @@ async function evaluate(dataset, extension, count = 10, offset = 0) {
       await Promise.all(pages.map(page => page.close()));
       fixtures.clear();
     }
-    const result = {split, mixed, sessions:count, tabs:details.reduce((s,r) => s+r.tabs,0),
+    const result = {split, mixed, shuffled, sessions:count, tabs:details.reduce((s,r) => s+r.tabs,0),
       nativeSessions:used, exact, ...counts, precision:counts.correct / (counts.correct + counts.wrong),
       recall:counts.correct / (counts.correct + counts.missed), details};
     if (process.env.TAB_ARCHIVE_REPORT) await fs.writeFile(process.env.TAB_ARCHIVE_REPORT, JSON.stringify(result,null,2)+'\n');

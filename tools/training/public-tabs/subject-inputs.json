@@ -1,0 +1,374 @@
+{
+  "ag.parquet": [
+    "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/data/train-00000-of-00001.parquet",
+    "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee"
+  ],
+  "db.parquet": [
+    "https://huggingface.co/datasets/fancyzhx/dbpedia_14/resolve/9abd46cf7fc8b4c64290f26993c540b92aa145ac/dbpedia_14/train-00000-of-00001.parquet",
+    "0640e4664a99cc94c47db1d7b2e01c14455d5bbecb8183ad1f93bde59f3f28ee"
+  ],
+  "snips.parquet": [
+    "https://huggingface.co/datasets/benayas/snips/resolve/16915b895754dd4028068abe52b6851a904977d7/data/train-00000-of-00001.parquet",
+    "04ec11ec58c62dfa5d0c48c0f48f92e6c61d8fb56a575855c5b85d6a5625f058"
+  ],
+  "20ng.jsonl": [
+    "https://huggingface.co/datasets/SetFit/20_newsgroups/resolve/f1b91292074e7cfb69be58b642d583ec262f30ed/train.jsonl",
+    "b696a1d6a43a306b2ea21cdf20be62c1e56a04908053f24e606707454e84a728"
+  ],
+  "support.csv": [
+    "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset/resolve/430d1a89bd93bd1fa23c16f29dd53e73f0087443/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+    "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434"
+  ],
+  "arxiv.gz": [
+    "https://huggingface.co/datasets/mteb/raw_arxiv/resolve/b3d2e2bb154eae638f61999224f9ec1f7aff6c53/train_0.jsonl.gz",
+    "ef42eddaf9e119a1193a1886e799a94023385cadb21616b59e8b9ad881eec10a"
+  ],
+  "bio.gz": [
+    "https://huggingface.co/datasets/mteb/raw_biorxiv/resolve/7bf300a139a090f467fd09edea4d481bb2beb5b6/train_0.jsonl.gz",
+    "e46e22f805eb19212914150294f2544fb406f1d4c22382bbc1f1989b77b479e4"
+  ],
+  "med.gz": [
+    "https://huggingface.co/datasets/mteb/raw_medrxiv/resolve/75abecaa8174b06f2056ca6cd3616c79e09897b4/train_0.jsonl.gz",
+    "81558e472b0ea4f21a2bf9ecd21a27c0d8b39ea22d597ce3088b6640523ca89b"
+  ],
+  "massive-en.gz": [
+    "https://huggingface.co/datasets/mteb/amazon_massive_intent/resolve/940fd47a81eaa7f2cc7b129674d945d618ac38c2/train/en.json.gz",
+    "65e77f0f2596931671074e3d031a481bc798e5800daa2c886ce7aa26cc16cf22"
+  ],
+  "massive-es.gz": [
+    "https://huggingface.co/datasets/mteb/amazon_massive_intent/resolve/940fd47a81eaa7f2cc7b129674d945d618ac38c2/train/es.json.gz",
+    "3158ab2f6bca75887c8c6d0218199f5f1631bd86eb61605fa13442cf32fc88ae"
+  ],
+  "massive-fr.gz": [
+    "https://huggingface.co/datasets/mteb/amazon_massive_intent/resolve/940fd47a81eaa7f2cc7b129674d945d618ac38c2/train/fr.json.gz",
+    "358225d1825d0c0477922bae317994efe3a173059c26aa4dd3aa5ff8e4d3a646"
+  ],
+  "massive-de.gz": [
+    "https://huggingface.co/datasets/mteb/amazon_massive_intent/resolve/940fd47a81eaa7f2cc7b129674d945d618ac38c2/train/de.json.gz",
+    "293d8a6fa6557f9ef1ee003e4d28260b1b743b6161e25b7e61f71fe48c4b4c67"
+  ],
+  "hints.csv": [
+    "https://raw.githubusercontent.com/mozilla/smart-tab-grouping/de912a2f6ff267024133787716fb7fded82e3ec6/data/topic_model_fine_tune/topic_fine_tuning_data__01_05__grouped_with_hints.csv",
+    "5f4d858105937843ba64dcb88ea6bf201cff467a106367b1b93e060457688828"
+  ],
+  "stackexchange-academia.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/academia.stackexchange.com.txt",
+    "1e0f01a07b8f25a35b9a18aab3828f7f143bb5e2d9bd3e346af655f814a09c69"
+  ],
+  "stackexchange-ai.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/ai.stackexchange.com.txt",
+    "89e996156f9c2c8d8c2b10a8f1ece0eda36cf08bb72570044397268f063d5f39"
+  ],
+  "stackexchange-astronomy.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/astronomy.stackexchange.com.txt",
+    "fdc56d062417044b23e17dfe93535e6fc47e70b9a41e305476f64f519268fe38"
+  ],
+  "stackexchange-aviation.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/aviation.stackexchange.com.txt",
+    "0e74835585a6b4661e7a0d119c52567125886480e5350111716f4ed0f39d7368"
+  ],
+  "stackexchange-arduino.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/arduino.stackexchange.com.txt",
+    "10932ccd74d1734c55591415d982b95fe3dec4b5bcb4d570f80fca7aa76b2687"
+  ],
+  "stackexchange-bicycles.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/bicycles.stackexchange.com.txt",
+    "48a72562ba96633461bce58eb3ad1958be3a82e3c54c28fc4589a6259f113b45"
+  ],
+  "stackexchange-biology.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/biology.stackexchange.com.txt",
+    "1de1f7c1e4f3e21909989b70c4959fd4386221e93b2c98b2ab235f950da86fb8"
+  ],
+  "stackexchange-chemistry.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/chemistry.stackexchange.com.txt",
+    "23912f6683bf7f3b5a6864218d3fe66d996e7912a3ceac02d7c2c207597fd653"
+  ],
+  "stackexchange-cooking.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/cooking.stackexchange.com.txt",
+    "3c6fbb65a621c5baad5a98361681c80ac5a9d3fc8e3d1e54dc5f8229db455df9"
+  ],
+  "stackexchange-cs.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/cs.stackexchange.com.txt",
+    "5ace42e45351e8f1a7fed7fdd4becf0a7ac7063e7460c644ce3466e90083f79e"
+  ],
+  "stackexchange-earthscience.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/earthscience.stackexchange.com.txt",
+    "0cccdf67714de8435613cd69e8e52b550936d4920ccdb1ece9c8b8aca4d8ea0f"
+  ],
+  "stackexchange-electronics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/electronics.stackexchange.com.txt",
+    "45f52bf0f98121368aceb9e5226d26f61268c6abc2df8ec8cb14cc5742ef59f8"
+  ],
+  "stackexchange-engineering.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/engineering.stackexchange.com.txt",
+    "01721125639d2db1686c3d99247ef28d74ad9989704ade5aae8920eeff95d9de"
+  ],
+  "stackexchange-fitness.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/fitness.stackexchange.com.txt",
+    "27e10b76c6feaebf26a91a361dc006bd0f745eec425b9d8ab118460054e045dd"
+  ],
+  "stackexchange-gaming.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/gaming.stackexchange.com.txt",
+    "7dda64a43b473203dbeea0956cb3c1872f58de5ab16800fa2466c5bf7ab3ec01"
+  ],
+  "stackexchange-gardening.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/gardening.stackexchange.com.txt",
+    "a3771b654ef8e93d1a4946b3c096b92a9800df352bbd04422c876f28e6f954d9"
+  ],
+  "stackexchange-health.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/health.stackexchange.com.txt",
+    "26f726d9fda71d18f8c10577803b04ff65a727af68e6f1ad5da905a3285277a2"
+  ],
+  "stackexchange-history.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/history.stackexchange.com.txt",
+    "49bd53c0e7be1bbae0e2eee887ad624b43185733e4b9d3f61e32539776d704e1"
+  ],
+  "stackexchange-law.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/law.stackexchange.com.txt",
+    "7cb988fce1c8c431c95afda49ddbbfdaff011e0fc165f3a214df68da6b2ab60d"
+  ],
+  "stackexchange-literature.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/literature.stackexchange.com.txt",
+    "31db3a87b62c35bf0e51d5a3f7467fd9e4d72f5a79d31cd13694072951b40b34"
+  ],
+  "stackexchange-math.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/math.stackexchange.com.txt",
+    "99f6a4369a21734bf8a9a57394350ab9719a261c17c412c8966827310720677c"
+  ],
+  "stackexchange-money.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/money.stackexchange.com.txt",
+    "4e5cf8936c3c2fafb59f2651c707f2b6e9a6ba1436ccbe456bfab2eb1e6e739b"
+  ],
+  "stackexchange-movies.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/movies.stackexchange.com.txt",
+    "8b6013a868c55f09a620ba154a77363522caf609aa0eebfad353c0eb0766a59f"
+  ],
+  "stackexchange-music.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/music.stackexchange.com.txt",
+    "71d1469bdda724dee30aa9cef6fca99742791d93f2cdc67784cc9badd99456b1"
+  ],
+  "stackexchange-pets.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/pets.stackexchange.com.txt",
+    "edcb5df5acf610538c821a3756ccc08fb388bc1a38ac834829ee22b2dd7d34ef"
+  ],
+  "stackexchange-photo.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/photo.stackexchange.com.txt",
+    "6066b4b34b6edcd6ac50e451759388f7c0cb68c38d0e96caa4c0843fd5c0e996"
+  ],
+  "stackexchange-physics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/physics.stackexchange.com.txt",
+    "2ccf4d90a7c98ed2650fdbfd1afc75ef83c369c8b232b8c38bec89e362bda210"
+  ],
+  "stackexchange-politics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/politics.stackexchange.com.txt",
+    "dabbbe28354c34727b3a51a799d36e164d67e3886497065c473baec8c22aa54a"
+  ],
+  "stackexchange-robotics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/robotics.stackexchange.com.txt",
+    "6647228c4613ba874920dc79161f7ef18ce75b4057eda6f8872cb54c6a37faa8"
+  ],
+  "stackexchange-softwareengineering.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/softwareengineering.stackexchange.com.txt",
+    "9ce5f9c0bd75df0289a0249bb6e82035262e46cb2c849968fbb589dc6bf1bf6f"
+  ],
+  "stackexchange-space.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/space.stackexchange.com.txt",
+    "5a348de9b4266b992039392a9f26ba3fd0c7005c4ba16c7c8b4bf77a17e53340"
+  ],
+  "stackexchange-sports.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/sports.stackexchange.com.txt",
+    "3c69a6dfefd4eea96796be2c665b8b6c4ad93b1917864a87195cb6b6bab9e679"
+  ],
+  "stackexchange-sustainability.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/sustainability.stackexchange.com.txt",
+    "d5ea48e1e93dfd5aa629f43e929303b792a324c5891c7782d1fbb18719484dff"
+  ],
+  "stackexchange-travel.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/travel.stackexchange.com.txt",
+    "941cf39dc4b9a3cc999158e5b73c0eb2b8b15b473fb5b022b1d04838bcfe730e"
+  ],
+  "stackexchange-webapps.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/webapps.stackexchange.com.txt",
+    "b2216a9cc29bcbbf765b04bf59e033cba2c9062f5fd89325b9b7eb89df27a9fa"
+  ],
+  "stackexchange-woodworking.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/stackexchange/train/woodworking.stackexchange.com.txt",
+    "a8f372a0ef233a5cbf3d9e8521e4e90a2b4fd7c134765ce88d226a5d379b4769"
+  ],
+  "reddit-Art.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Art.txt",
+    "5bd429dcc70e11922a56348e34cc858d0736e61388fb1a71c844f242787be41d"
+  ],
+  "reddit-Astronomy.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Astronomy.txt",
+    "d71a4df2ca1945ca915b432b706662a448b031d0ce6dd8876b2f20edb9b6baed"
+  ],
+  "reddit-Coffee.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Coffee.txt",
+    "2999e6917720d3ce3f12abfa7ae296b046b98f11b6b366743b7376962d577ec8"
+  ],
+  "reddit-Cooking.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Cooking.txt",
+    "a02f937a64f9499b849f4f200c13b6c3407c80626ef6656ded7468cb9b2c1064"
+  ],
+  "reddit-DIY.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/DIY.txt",
+    "121d3bee271297eb12c3437f12286094becd204ce206689e5adb4d173f179a98"
+  ],
+  "reddit-Design.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Design.txt",
+    "064e1c25129e994266e66e841d871b291d61728edcc137183082c0c83a571b11"
+  ],
+  "reddit-Fitness.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Fitness.txt",
+    "b442fadc51a002b55855cf958b333ed8f12a2c3375db96a9f64da53f9d7a4820"
+  ],
+  "reddit-Games.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Games.txt",
+    "5957dc057620bd29009e93f7cc65a612758233f900ec7533dfbe395abeca1d66"
+  ],
+  "reddit-Guitar.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Guitar.txt",
+    "e24c4b6ca2d1a65000c0cefd013cd91597e9244d7581d767b2b5c2e7f5aabbe5"
+  ],
+  "reddit-Music.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Music.txt",
+    "322bf04eb5b421ce53bc22fddd310ce235fe1520cca3cac494c05680160f5c01"
+  ],
+  "reddit-Parenting.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Parenting.txt",
+    "5b46d7ad4277ecd9af47cd9265a8faff095f31bf31425480c160d9070d3d6d1e"
+  ],
+  "reddit-Pets.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Pets.txt",
+    "d02de2cfa917829ad03f0c558de87b50af49826cda32bf9b8b856405d8735f5f"
+  ],
+  "reddit-Physics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Physics.txt",
+    "c833a8a5a1cc0cd00f566bdeddca2ca160650acf6f6339f9cba2abb28625372a"
+  ],
+  "reddit-Python.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/Python.txt",
+    "bdc9cb64c62b42439422130f5ba00faa0fdf37d847179efbb759b4f2af00d3d3"
+  ],
+  "reddit-RealEstate.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/RealEstate.txt",
+    "cbf542800ece040a2168e940773786e1aa8c163c0f25ed08fbbb4485ec55cd2a"
+  ],
+  "reddit-architecture.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/architecture.txt",
+    "d3844d088c49ac4df19113e3b34bb805e11b6662e2ea1548c9627bff64701c21"
+  ],
+  "reddit-books.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/books.txt",
+    "aef89d4f01aea9d9b7e0c9e38b6f4ccafb156cdbd1ce39bcccc8620f8c56c3a6"
+  ],
+  "reddit-cars.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/cars.txt",
+    "5f5b230c4a8684a375ad3eac4994b067b92eb04432e69e98c3baebb9197cd20f"
+  ],
+  "reddit-college.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/college.txt",
+    "c5f7e17c2452d55e82d63f59e4808f8bb5c1946551473dbc8027da35fcc59024"
+  ],
+  "reddit-computers.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/computers.txt",
+    "b6f87bb998d8517419063a6839965796239bce3aa89fb7bcfdcefb3d220e179d"
+  ],
+  "reddit-economy.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/economy.txt",
+    "82c33f53212f7400cd96ddd2cf1db5219e6273287d190f24a2ef7feb3b350a9c"
+  ],
+  "reddit-electronics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/electronics.txt",
+    "3f20434d5f778a8f29f7472283085f36283c78c22661817356af5619908667fa"
+  ],
+  "reddit-engineering.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/engineering.txt",
+    "365993b83a61bcd7e74429d10994071f7570fa1040908082eecb2571c36dfe44"
+  ],
+  "reddit-finance.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/finance.txt",
+    "9c4103de8a0dcbeff3e59db3ba84882d09b02eceac9380f246005069f8979b41"
+  ],
+  "reddit-food.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/food.txt",
+    "d021c5b140764556bfdda0c6171e8e3f0ad9c131ef00bc4a6fb241e0de835fdb"
+  ],
+  "reddit-gaming.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/gaming.txt",
+    "abd26148466e0d7694c8cf55c567b18202cd30bcf79aa9e5b18c20efbd21b847"
+  ],
+  "reddit-gardening.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/gardening.txt",
+    "1f70156bb683e4b849bebb4e189ae57bf91000e09dc231c3f27c81cb0659151e"
+  ],
+  "reddit-hardware.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/hardware.txt",
+    "85616e4cd85bc42ef63ebec7811c10e4190b56794457b213fcd397c63e13b615"
+  ],
+  "reddit-history.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/history.txt",
+    "97afb96e7079257f8bc85bc1b5768291b58c4945ce0394f72a8f202f464c772c"
+  ],
+  "reddit-investing.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/investing.txt",
+    "bfc3e3ac10240618491cfc6ceb9686656945b1306855a39d831ac6ca2a00ef92"
+  ],
+  "reddit-jobs.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/jobs.txt",
+    "e69d324de327394c884744872a4babdaafd961a34090f1c0c17167b31f7cf7c7"
+  ],
+  "reddit-marketing.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/marketing.txt",
+    "2c0ea55cfcc98cd4ab8553d25ba0e5d2cd897ba24384b1d7e5095b3d98a646cf"
+  ],
+  "reddit-math.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/math.txt",
+    "0216f833f0444a4c273ee9c1615d29fd4702ff5dabaf3838b845f7c39cbb05d7"
+  ],
+  "reddit-medicine.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/medicine.txt",
+    "395309b77a649e66e69a73caee8ac5b7c153b07bed790cb398cdf50f0343c2a3"
+  ],
+  "reddit-mentalhealth.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/mentalhealth.txt",
+    "d672c961dab2e1b0917d893b96f4d1e6a6bae8820923d2014f58986a52297e73"
+  ],
+  "reddit-movies.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/movies.txt",
+    "db5156387402b27c789e3165940341a1f5458f0e7fed88b34bf037ec08ef77b8"
+  ],
+  "reddit-photography.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/photography.txt",
+    "32368c69b3ea16a28a7e5f96bf073917f4780a86cbf309e235d8febf259ba89c"
+  ],
+  "reddit-politics.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/politics.txt",
+    "fbb8bc8b06c893cfdea7659e5cb03a643704190a2e0b8ed804220e6af0c0fb6b"
+  ],
+  "reddit-software.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/software.txt",
+    "e838375ad7c153fc4b1369677ac4b495546afc9ee3a63c481f8ca8064fe7df20"
+  ],
+  "reddit-sports.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/sports.txt",
+    "ba45516b440bef2481fc9da16d64925fcc81dbadec852e1cd54b8b962edfb307"
+  ],
+  "reddit-technology.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/technology.txt",
+    "5747c409cb30dbf17503f77d87989ffa19a34472131dc40fbc6cb431fddf6092"
+  ],
+  "reddit-travel.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/travel.txt",
+    "1d2161d9d6f9ddc62ec2fba38ca091a61403a9d1849c8cda8d07e4fecafb364d"
+  ],
+  "reddit-writing.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/writing.txt",
+    "077f6c383a65039086f6db846784d2abd2104773385ed59872cb063eeb445961"
+  ],
+  "reddit-youtube.txt": [
+    "https://raw.githubusercontent.com/UKPLab/TWEAC-qa-agent-selection/ed4f0cafa87aefd4820cca0d7f4881d2de99a9f0/data/reddit/train/youtube.txt",
+    "dae0c9c296a43d9e208be201a5f7f9991455bc1ce51ce682856b00fed54eb044"
+  ]
+}

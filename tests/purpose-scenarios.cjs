@@ -6,7 +6,7 @@ const { expect } = require('playwright/test');
 module.exports = async function checkPurposes({ worker, openPanel, addTab, memberships }) {
   const panel = await openPanel();
   const windowId = await panel.evaluate(async () => (await chrome.windows.getCurrent()).id);
-  const sort = panel.getByRole('button', { name: 'Sort all tabs' });
+  const sort = panel.getByRole('button', { name: 'Sort tabs' });
   await expect(sort).toBeEnabled();
   const page = (url, title, html) => addTab(windowId, 'fixture', title, url, html);
 

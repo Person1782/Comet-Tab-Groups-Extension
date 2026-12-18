@@ -82,10 +82,10 @@ test('opening the worker preserves every existing window until the first explici
   await h.chrome.tabs.update(1, {title:'History'});
   await h.send('status');
   assert.ok([...h.liveTabs.values()].every((t) => t.groupId === -1));
-  assert.equal((await h.sort()).sorted, 4);
+  assert.equal((await h.sort()).sorted, 2);
   assert.equal(h.liveTabs.get(1).groupId,h.liveTabs.get(2).groupId);
-  assert.equal(h.liveTabs.get(3).groupId,h.liveTabs.get(4).groupId);
-  assert.notEqual(h.liveTabs.get(1).groupId,h.liveTabs.get(3).groupId);
+  assert.equal(h.liveTabs.get(3).groupId,-1);
+  assert.equal(h.liveTabs.get(4).groupId,-1);
 });
 
 test('an obsolete per-window failure is cleared before the sidebar reads its first status', async () => {
@@ -239,23 +239,78 @@ test('recent back-and-forth use outweighs an older task and native last-access t
   assert.equal(h.session.projectSortUsage.lastViewed[3], undefined);
 });
 
-test('one click sorts every regular window independently with one explicit request', async () => {
+test('the sidebar window stays the sole target through a focus change, including page reads', async () => {
+  const reads = [];
   const h = await fixture([page(1,{groupId:10}),page(2),page(3,{windowId:2,groupId:11}),page(4,{windowId:2}),page(5,{windowId:3})],
     [{id:10,title:'Optics'},{id:11,windowId:2,title:'Robotics'}],
-    (input) => input.tabs.filter((t) => t.groupId < 0).map((t) => verdict(t.id, input.groups[0].title)));
-  h.chrome.windows.getAll = async () => [{id:1,type:'normal'}, {id:2,type:'normal'}, {id:3,type:'normal',incognito:true}, {id:4,type:'popup'}];
-  const result = await h.sort();
-  assert.equal(result.sorted, 2);
-  assert.equal(result.windowsChecked, 2);
-  assert.match(result.summary, /2 tabs.*2 windows/);
+    (input) => input.tabs.filter((t) => t.groupId < 0).map((t) => verdict(t.id, input.groups[0].title)),
+    {pageContent:{read:async tab => {reads.push(tab.id); return '';}}});
+  h.chrome.windows.getAll = () => assert.fail('A sort should never enumerate windows');
+  const result = await h.send('sortNow', {windowId:2});
+  assert.deepEqual(reads,[3,4]);
+  assert.equal(result.sorted, 1);
+  assert.equal(result.windowsChecked, 1);
+  assert.match(result.summary, /1 tab in this window/);
   assert.equal(result.mode, 'on-demand');
-  assert.equal(h.liveTabs.get(2).groupId, 10);
+  assert.equal(h.liveTabs.get(2).groupId, -1);
   assert.equal(h.liveTabs.get(4).groupId, 11);
   assert.equal(h.liveTabs.get(5).groupId, -1);
-  assert.equal((await h.send('status')).summary, result.summary);
+  assert.equal((await h.send('status', {windowId:2})).summary, result.summary);
+  assert.equal((await h.send('status', {windowId:1})).summary, '');
+  await h.sort();
+  assert.equal(h.liveTabs.get(2).groupId, 10);
 });
 
-test('concurrent explicit clicks coalesce into one all-window pass', async () => {
+test('a closed or private window never redirects the request to the focused window', async () => {
+  const h = await fixture([page(1), page(2)], [], () => assert.fail('Wrong window'));
+  await assert.rejects(h.send('sortNow',{windowId:99}), /No window/);
+  await assert.rejects(h.send('sortNow',{windowId:-2}), /regular browser window/);
+  h.chrome.windows.get = async id => ({id, type:'normal', incognito:true});
+  await assert.rejects(h.send('sortNow',{windowId:2}), /regular browser window/);
+  assert.equal(h.liveGroups.size, 0);
+});
+
+test('progress reports actual batch sizes, model calls and verified group counts in the originating window', async () => {
+  const pages = Array.from({length:5}, (_,i) => page(i + 1));
+  const h = await fixture(pages, [], null, {
+    pageContent:{
+      async prepare(tabs, report) {
+        await report(0, 2);
+        await report(1, 2);
+        return new Set();
+      },
+      read:async tab => tab.id < 3 ? 'Page content' : ''
+    },
+    semantic:{async embed(texts, {onBatch, onSecondaryBatch}) {
+      await onBatch(3, texts.length);
+      await onBatch(texts.length, texts.length);
+      await onSecondaryBatch(2, 4);
+      return new Map();
+    }},
+    model:{
+      texts:({tabs}) => Object.assign(tabs.map(t => t.title), {e5Texts:tabs.slice(1).map(t => t.title)}),
+      async planAsync(input, {onProgress, onWindowReview}) {
+        await onProgress(3, 6);
+        await onWindowReview(5);
+        await onWindowReview(5, true);
+        return [verdict(1, 'Optics'), verdict(2, 'Optics')];
+      }
+    }
+  });
+  await h.sort();
+  const updates = h.calls.filter(call => call.name === 'storage.session.set')
+    .map(call => call.args[0].projectSortProgress).filter(Boolean);
+  const messages = updates.map(update => update.message).join('\n');
+  for (const text of ['1 of 2 checked', 'tab 5 of 5', '2 with page text', 'MiniLM · 3 of 5',
+    'Multilingual E5 · 2 of 4', '3 of 6 tab pairs', 'TabCrew to group 5 tabs', '5 tabs in reverse order',
+    'Group 1 of 1 · Optics · 2 of 2 tabs sorted', '2 of 5 tabs sorted']) assert.ok(messages.includes(text), messages);
+  const values = updates.map(update => update.percent);
+  assert.deepEqual(values, [...values].sort((a,b) => a-b));
+  assert.equal(values.at(-1), 100);
+  assert.ok(updates.every(update => update.windowId === 1 && update.startedAt && /^Step [1-8] of 8/.test(update.label)));
+});
+
+test('concurrent explicit clicks coalesce only in the same window', async () => {
   const started = deferred();
   const release = deferred();
   let models = 0;
@@ -266,6 +321,10 @@ test('concurrent explicit clicks coalesce into one all-window pass', async () =>
   await started.promise;
   h.chrome.alarms.onAlarm.emit({name:'project-sort-periodic'});
   assert.equal((await h.send('status')).running, true);
+  const other = await h.send('status', {windowId:2});
+  assert.equal(other.otherWindow, true);
+  assert.equal(other.stage, undefined);
+  await assert.rejects(h.send('sortNow',{windowId:2}), /another window/);
   release.resolve();
   const [first,second] = await Promise.all(both);
   assert.equal(first.sorted,1);

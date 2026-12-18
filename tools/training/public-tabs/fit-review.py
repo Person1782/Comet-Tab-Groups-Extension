@@ -51,9 +51,14 @@ def balanced(split, action):
     )
 
 
-candidates = sorted(
-    range(len(actions)), key=lambda a: balanced("train", a), reverse=True
-)[:8]
+# The compact model has seen some of the training windows. Shortlisting
+# globally can eliminate every strong generative vote before validation.
+candidates = []
+for vote in sorted({a[0] for a in actions if a}):
+    eligible = [i for i, a in enumerate(actions) if a and a[0] == vote]
+    candidates.extend(
+        sorted(eligible, key=lambda a: balanced("train", a), reverse=True)[:2]
+    )
 
 
 # Increasing precision by dropping valid joins would defeat the joint target.

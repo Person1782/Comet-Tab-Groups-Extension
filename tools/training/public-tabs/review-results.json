@@ -1,7 +1,7 @@
 {
   "trainingWindows": 96,
   "validationWindows": 38,
-  "vote": 2.5,
+  "vote": 4,
   "cutoff": -1.25,
   "validation": {
     "Mozilla": {
@@ -11,9 +11,9 @@
         "f1": 0.8832
       },
       "combined": {
-        "precision": 0.8856,
-        "recall": 0.943,
-        "f1": 0.9134
+        "precision": 0.9361,
+        "recall": 0.9695,
+        "f1": 0.9525
       }
     },
     "TabCrew": {
@@ -31,22 +31,41 @@
   },
   "orderReview": {
     "weights": {
-      "conflict": 0,
-      "vote": 2.5,
+      "conflict": 0.05,
+      "vote": 1.5,
       "fraction": 0.25,
       "cutoff": -1.25
     },
-    "attemptedWindows": 134,
+    "attemptedWindows": 62,
     "validation": {
       "Mozilla": {
-        "precision": 0.9288,
-        "recall": 0.9682,
-        "f1": 0.9481
+        "precision": 0.947,
+        "recall": 0.9695,
+        "f1": 0.9581
       },
       "TabCrew": {
-        "precision": 1.0,
-        "recall": 0.9781,
-        "f1": 0.9889
+        "precision": 0.9994,
+        "recall": 0.9944,
+        "f1": 0.9969
+      }
+    }
+  },
+  "continuity": {
+    "weights": {
+      "gap": 0.35,
+      "cutoff": 0.25
+    },
+    "validationWindowsUsingCompact": 16,
+    "validation": {
+      "Mozilla": {
+        "precision": 0.9635,
+        "recall": 0.9788,
+        "f1": 0.9711
+      },
+      "TabCrew": {
+        "precision": 0.9994,
+        "recall": 0.9944,
+        "f1": 0.9969
       }
     }
   }

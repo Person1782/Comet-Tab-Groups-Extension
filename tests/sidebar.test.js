@@ -4,12 +4,12 @@ const { createSidebar, actionButton, ready, deferred, group, choices, emptyState
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
-test('a newly opened sorter sidebar reloads a stale single-window worker before offering controls', async () => {
+test('a new sidebar reloads an old worker before offering window-scoped controls', async () => {
   const h = await ready(createSidebar());
   h.document.getElementById = h.get;
   let reloads = 0;
   h.chrome.runtime.reload = () => { reloads++; };
-  const oldStatus = {enabled: false, notes: [], assignments: [], summary: 'Choose a regular browser window.'};
+  const oldStatus = {mode:'on-demand', running:false, assignments:[], summary:''};
   h.respond(() => ({ok: true, result: oldStatus}));
   runInNewContext(readFileSync(require.resolve('../project-panel.js'), 'utf8'), {chrome: h.chrome, document: h.document});
   await h.flush();
@@ -23,12 +23,12 @@ test('a newly opened sorter sidebar reloads a stale single-window worker before 
   assert.equal(h.commands.some(({action}) => action === 'sortNow'), false);
 });
 
-test('sort is always visible and only a button click requests grouping', async () => {
-  const h = await ready(createSidebar());
+test('sort is always visible and a button click requests grouping in the current window', async () => {
+  const h = await ready(createSidebar({windowId:42}));
   h.document.getElementById = h.get;
   const pending = deferred();
   h.respond((message) => message.type === 'tab-archive' ? {ok: true, result: emptyState()} :
-    message.action === 'sortNow' ? pending.promise : {ok: true, result: {mode: 'on-demand', running: false, assignments: [], summary: ''}});
+    message.action === 'sortNow' ? pending.promise : {ok: true, result: {mode: 'on-demand', scope:'window', running: false, assignments: [], summary: ''}});
   runInNewContext(readFileSync(require.resolve('../project-panel.js'), 'utf8'), {chrome: h.chrome, document: h.document});
   await h.flush();
   assert.equal(h.get('sort-enabled'), null);
@@ -38,6 +38,13 @@ test('sort is always visible and only a button click requests grouping', async (
   assert.equal(h.commands.filter((m) => m.action === 'sortNow').length, 0);
   await h.fire(button);
   assert.equal(button.disabled, true);
+  assert.equal(h.commands.find(m => m.action === 'sortNow').windowId, 42);
+  const update = {windowId:42, label:'Step 2 of 8 · Read pages', message:'Reading page content, tabs 5–8 of 9…', percent:18};
+  h.changed({projectSortProgress:{newValue:update}},'session');
+  h.changed({projectSortProgress:{newValue:{...update, windowId:3, message:'Wrong window'}}},'session');
+  assert.equal(h.get('sort-feedback').textContent, update.message);
+  assert.equal(h.get('sort-step').textContent, update.label);
+  assert.equal(h.get('sort-progress').value, update.percent);
   await h.fire('refresh');
   assert.equal(button.disabled, true, 'an archive refresh cannot re-enable a busy sort');
   assert.equal(h.commands.filter((m) => m.action === 'sortNow').length, 1);

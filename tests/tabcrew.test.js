@@ -51,10 +51,15 @@ test('a provisional saved name can match only one newly recognized project', asy
   const archived = {title:'Museum',tabs:[{title:'Preparing museum staff',url:'https://archive.org/staff'}]};
   const choices = rows.map(row => ({tabId:row.id,project:'Museum'}));
   const input = {savedGroups:[archived], vectors:new Map(rows.map(row => [row.tab.title,{foundation:[1,0]}]))};
-  const reviewed = await context.LocalConcreteProjects.reviewTitles({
+  const review = () => context.LocalConcreteProjects.reviewTitles({
     rows, makeName:()=>'Guide prices',reserved:['Museum'],usage:{}
   },choices,input);
-  assert.deepEqual(Array.from(reviewed, p => p.project),[...Array(5).fill('Museum'),...Array(5).fill('Guide prices')]);
+  const expected = [...Array(5).fill('Museum'),...Array(5).fill('Guide prices')];
+  assert.deepEqual(Array.from(await review(), p => p.project),expected);
+  delete context.LocalTabCrew;
+  context.PublicTabAffinity.windowScorer = () => (i,j) => (i < 5) === (j < 5) ? 4 : -6;
+  context.PublicTabAffinity.mergeCutoff = () => 0;
+  assert.deepEqual(Array.from(await review(), p => p.project),expected);
   assert.deepEqual(archived.tabs,[{title:'Preparing museum staff',url:'https://archive.org/staff'}]);
 });
 
@@ -72,6 +77,30 @@ test('compact evidence can split a mistaken whole-window merge in a small window
     {vectors:new Map(titles.map(title => [title,{foundation:[1]}]))});
   const names = new Map(choices.map(choice => [choice.tabId,choice.project]));
   assert.deepEqual(rows.map(row => names.get(row.id)),['Robotics','Film audio','Robotics','Film audio']);
+});
+
+test('clear task boundaries can skip a title review while instructions and excerpts reach the reviewer', async () => {
+  const calls = [];
+  const context = {
+    WindowReviewWeights:{vote:1, cutoff:0, continuity:{gap:.35, cutoff:.25}},
+    PublicTabAffinity:{encode:() => ({vector:[1]}),
+      windowScorer:() => (i,j) => Math.floor(i/5) === Math.floor(j/5) ? 6 : -6},
+    LocalTabCrew:{partition:async (pages,intent) => {
+      calls.push([intent, pages[0].readableExcerpt]);
+      return pages.map(p => Math.floor(p.id/5));
+    }}
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../concrete-projects.js'),'utf8'),context);
+  const rows = Array.from({length:10}, (_,id) => ({id,doc:{},tab:{id,title:'Title '+id,groupId:-1}}));
+  const vectors = new Map(rows.map(r => [r.tab.title,{foundation:[1]}]));
+  const input = {rows,usage:{},reserved:[],makeName:members => members[0].id < 5 ? 'CAD' : 'Audio'};
+  const review = options => context.LocalConcreteProjects.reviewTitles(input,[],{vectors,...options});
+  const decisions = await review({});
+  assert.deepEqual(Array.from(decisions, p => p.project),[...Array(5).fill('CAD'),...Array(5).fill('Audio')]);
+  assert.deepEqual(calls,[]);
+  await review({sortingIntent:'Sort by subject'});
+  await review({readableBodies:new Map([[0,'Gear design']])});
+  assert.deepEqual(calls,[['Sort by subject',null],[undefined,'Gear design']]);
 });
 
 test('a second review maps reversed rows back to the original tabs and retains the first pass on failure', async () => {
